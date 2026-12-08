@@ -1,0 +1,73 @@
+mod packchem_maccs166_8lane_tanimoto
+
+// PackChem-MPC: 8-lane MACCS-166 full-64-bit ABY3 A2B + Division-Free Tanimoto (tau = 0.85 = 17/20)
+// 8 lanes x 8 bits = 64 bits (100% Z_{2^64} utilization; max c = 166 < 256 => 0 inter-lane carry bleed).
+// Overflow-free 63+1 split recovers exact (u_share + x2_share) mod 2^64 using 63 ANDs (7.875 ANDs/compound).
+// Under --mpc-split: 17*a is P0-local (L0.bristol) and all eight 17*b_r are P1-local (L1.bristol).
+// @party(u_share: 0, x2_share: 1, a_pop: 0, b_packed: 1)
+fn packchem_maccs166_8lane_tanimoto(u_share: u64, x2_share: u64, a_pop: u64, b_packed: u64) -> u64 with [pure]
+  req a_pop <= 166
+  req ((b_packed & 0xFF)) <= 166
+  req (((b_packed >> 8) & 0xFF)) <= 166
+  req (((b_packed >> 16) & 0xFF)) <= 166
+  req (((b_packed >> 24) & 0xFF)) <= 166
+  req (((b_packed >> 32) & 0xFF)) <= 166
+  req (((b_packed >> 40) & 0xFF)) <= 166
+  req (((b_packed >> 48) & 0xFF)) <= 166
+  req (((b_packed >> 56) & 0xFF)) <= 166
+  ens (ret & 1) == (if (((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) & 0xFF) << 5) + (((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) & 0xFF) << 2) + (((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) & 0xFF))) >= (((a_pop << 4) + a_pop) + (((b_packed & 0xFF) << 4) + (b_packed & 0xFF))) then { 1 } else { 0 })
+  ens ((ret >> 1) & 1) == (if ((((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 8) & 0xFF) << 5) + ((((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 8) & 0xFF) << 2) + ((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 8) & 0xFF))) >= (((a_pop << 4) + a_pop) + ((((b_packed >> 8) & 0xFF) << 4) + ((b_packed >> 8) & 0xFF))) then { 1 } else { 0 })
+  ens ((ret >> 2) & 1) == (if ((((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 16) & 0xFF) << 5) + ((((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 16) & 0xFF) << 2) + ((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 16) & 0xFF))) >= (((a_pop << 4) + a_pop) + ((((b_packed >> 16) & 0xFF) << 4) + ((b_packed >> 16) & 0xFF))) then { 1 } else { 0 })
+  ens ((ret >> 3) & 1) == (if ((((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 24) & 0xFF) << 5) + ((((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 24) & 0xFF) << 2) + ((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 24) & 0xFF))) >= (((a_pop << 4) + a_pop) + ((((b_packed >> 24) & 0xFF) << 4) + ((b_packed >> 24) & 0xFF))) then { 1 } else { 0 })
+  ens ((ret >> 4) & 1) == (if ((((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 32) & 0xFF) << 5) + ((((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 32) & 0xFF) << 2) + ((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 32) & 0xFF))) >= (((a_pop << 4) + a_pop) + ((((b_packed >> 32) & 0xFF) << 4) + ((b_packed >> 32) & 0xFF))) then { 1 } else { 0 })
+  ens ((ret >> 5) & 1) == (if ((((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 40) & 0xFF) << 5) + ((((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 40) & 0xFF) << 2) + ((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 40) & 0xFF))) >= (((a_pop << 4) + a_pop) + ((((b_packed >> 40) & 0xFF) << 4) + ((b_packed >> 40) & 0xFF))) then { 1 } else { 0 })
+  ens ((ret >> 6) & 1) == (if ((((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 48) & 0xFF) << 5) + ((((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 48) & 0xFF) << 2) + ((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 48) & 0xFF))) >= (((a_pop << 4) + a_pop) + ((((b_packed >> 48) & 0xFF) << 4) + ((b_packed >> 48) & 0xFF))) then { 1 } else { 0 })
+  ens ((ret >> 7) & 1) == (if (((((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 56) & 0x7F) ^ (((u_share >> 63) ^ (x2_share >> 63) ^ (((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 63)) << 7)) << 5) + (((((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 56) & 0x7F) ^ (((u_share >> 63) ^ (x2_share >> 63) ^ (((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 63)) << 7)) << 2) + (((((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 56) & 0x7F) ^ (((u_share >> 63) ^ (x2_share >> 63) ^ (((u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF)) >> 63)) << 7)))) >= (((a_pop << 4) + a_pop) + ((((b_packed >> 56) & 0xFF) << 4) + ((b_packed >> 56) & 0xFF))) then { 1 } else { 0 })
+  ens (ret >> 8) == 0 {
+  let lo63 = (u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF);
+  let top1 = (u_share >> 63) ^ (x2_share >> 63) ^ (lo63 >> 63);
+  let p = (lo63 & 0x7FFFFFFFFFFFFFFF) ^ (top1 << 63);
+  let a8 = a_pop & 0xFF;
+  let pa = (a8 << 4) + a8;
+  let c0 = p & 0xFF;
+  let b0 = b_packed & 0xFF;
+  let pb0 = (b0 << 4) + b0;
+  let lhs0 = (c0 << 5) + ((c0 << 2) + c0);
+  let h0: u64 = if lhs0 >= (pa + pb0) then { 1 } else { 0 };
+  let c1 = (p >> 8) & 0xFF;
+  let b1 = (b_packed >> 8) & 0xFF;
+  let pb1 = (b1 << 4) + b1;
+  let lhs1 = (c1 << 5) + ((c1 << 2) + c1);
+  let h1: u64 = if lhs1 >= (pa + pb1) then { 1 } else { 0 };
+  let c2 = (p >> 16) & 0xFF;
+  let b2 = (b_packed >> 16) & 0xFF;
+  let pb2 = (b2 << 4) + b2;
+  let lhs2 = (c2 << 5) + ((c2 << 2) + c2);
+  let h2: u64 = if lhs2 >= (pa + pb2) then { 1 } else { 0 };
+  let c3 = (p >> 24) & 0xFF;
+  let b3 = (b_packed >> 24) & 0xFF;
+  let pb3 = (b3 << 4) + b3;
+  let lhs3 = (c3 << 5) + ((c3 << 2) + c3);
+  let h3: u64 = if lhs3 >= (pa + pb3) then { 1 } else { 0 };
+  let c4 = (p >> 32) & 0xFF;
+  let b4 = (b_packed >> 32) & 0xFF;
+  let pb4 = (b4 << 4) + b4;
+  let lhs4 = (c4 << 5) + ((c4 << 2) + c4);
+  let h4: u64 = if lhs4 >= (pa + pb4) then { 1 } else { 0 };
+  let c5 = (p >> 40) & 0xFF;
+  let b5 = (b_packed >> 40) & 0xFF;
+  let pb5 = (b5 << 4) + b5;
+  let lhs5 = (c5 << 5) + ((c5 << 2) + c5);
+  let h5: u64 = if lhs5 >= (pa + pb5) then { 1 } else { 0 };
+  let c6 = (p >> 48) & 0xFF;
+  let b6 = (b_packed >> 48) & 0xFF;
+  let pb6 = (b6 << 4) + b6;
+  let lhs6 = (c6 << 5) + ((c6 << 2) + c6);
+  let h6: u64 = if lhs6 >= (pa + pb6) then { 1 } else { 0 };
+  let c7 = (p >> 56) & 0xFF;
+  let b7 = (b_packed >> 56) & 0xFF;
+  let pb7 = (b7 << 4) + b7;
+  let lhs7 = (c7 << 5) + ((c7 << 2) + c7);
+  let h7: u64 = if lhs7 >= (pa + pb7) then { 1 } else { 0 };
+  h0 ^ (h1 << 1) ^ (h2 << 2) ^ (h3 << 3) ^ (h4 << 4) ^ (h5 << 5) ^ (h6 << 6) ^ (h7 << 7)
+}

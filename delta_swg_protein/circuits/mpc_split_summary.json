@@ -1,0 +1,186 @@
+{
+  "dna_local_swg_minimap2_1x1": {
+    "party_map": "a:0,b:1,state:0",
+    "local_and_counts": {
+      "0": 13,
+      "1": 0
+    },
+    "total_local_ands": 13,
+    "joint_and_count": 26,
+    "joint_and_depth": 12,
+    "joint_xor_count": 83,
+    "joint_inv_count": 14,
+    "half_gates_monolithic_bytes": 1760,
+    "half_gates_split_bytes": 864,
+    "half_gates_reduction_pct": 50.90909090909091,
+    "protocol_bytes": {
+      "bgv-depth": 210.0,
+      "half-gates": 864.0,
+      "malicious-mt": 6691.25,
+      "malicious-vole": 1907.25,
+      "tetrad-4": 18.5,
+      "tfhe-4bit-lut": 417.0,
+      "three-halves": 672.25
+    },
+    "rep3_split": {
+      "free_xors": 83,
+      "joint_ands": 26,
+      "local_ands": 13,
+      "rep3_bits_per_party": 26,
+      "rep3_online_rounds": 12,
+      "rep3_simd_batch_width": 1,
+      "rep3_total_bits": 78
+    },
+    "tetrad4_or_tree": {
+      "binary_or_gates": 1,
+      "binary_or_rounds": 1,
+      "gates_2in": 1,
+      "gates_3in": 0,
+      "gates_4in": 0,
+      "input_leaves": 2,
+      "online_bits_ell1": 3,
+      "online_rounds": 1,
+      "prep_bits_ell1": 2,
+      "total_gates": 1
+    },
+    "split_vs_monolithic_verified": true
+  },
+  "protein_blosum62_o9_1x1": {
+    "party_map": "r_share:0,y_share:1,state:0",
+    "local_and_counts": {
+      "0": 8,
+      "1": 0
+    },
+    "total_local_ands": 8,
+    "joint_and_count": 41,
+    "joint_and_depth": 19,
+    "joint_xor_count": 153,
+    "joint_inv_count": 21,
+    "half_gates_monolithic_bytes": 2080,
+    "half_gates_split_bytes": 1376,
+    "half_gates_reduction_pct": 33.84615384615385,
+    "protocol_bytes": {
+      "bgv-depth": 332.0,
+      "half-gates": 1376.0,
+      "malicious-mt": 10562.0,
+      "malicious-vole": 3018.0,
+      "tetrad-4": 24.4375,
+      "tfhe-4bit-lut": 658.0,
+      "three-halves": 1073.625
+    },
+    "rep3_split": {
+      "free_xors": 153,
+      "joint_ands": 41,
+      "local_ands": 8,
+      "rep3_bits_per_party": 41,
+      "rep3_online_rounds": 19,
+      "rep3_simd_batch_width": 1,
+      "rep3_total_bits": 123
+    },
+    "tetrad4_or_tree": {
+      "binary_or_gates": 0,
+      "binary_or_rounds": 0,
+      "gates_2in": 0,
+      "gates_3in": 0,
+      "gates_4in": 0,
+      "input_leaves": 0,
+      "online_bits_ell1": 0,
+      "online_rounds": 0,
+      "prep_bits_ell1": 0,
+      "total_gates": 0
+    },
+    "split_vs_monolithic_verified": true
+  },
+  "protein_blosum62_local_swg_k6_1x1": {
+    "party_map": "r_share:0,y_share:1,state:0",
+    "local_and_counts": {
+      "0": 11,
+      "1": 0
+    },
+    "total_local_ands": 11,
+    "joint_and_count": 56,
+    "joint_and_depth": 23,
+    "joint_xor_count": 194,
+    "joint_inv_count": 28,
+    "half_gates_monolithic_bytes": 2656,
+    "half_gates_split_bytes": 1856,
+    "half_gates_reduction_pct": 30.120481927710845,
+    "protocol_bytes": {
+      "bgv-depth": 452.0,
+      "half-gates": 1856.0,
+      "malicious-mt": 14402.75,
+      "malicious-vole": 4098.75,
+      "tetrad-4": 32.5,
+      "tfhe-4bit-lut": 898.0,
+      "three-halves": 1443.0
+    },
+    "rep3_split": {
+      "free_xors": 194,
+      "joint_ands": 56,
+      "local_ands": 11,
+      "rep3_bits_per_party": 56,
+      "rep3_online_rounds": 23,
+      "rep3_simd_batch_width": 1,
+      "rep3_total_bits": 168
+    },
+    "tetrad4_or_tree": {
+      "binary_or_gates": 1,
+      "binary_or_rounds": 1,
+      "gates_2in": 1,
+      "gates_3in": 0,
+      "gates_4in": 0,
+      "input_leaves": 2,
+      "online_bits_ell1": 3,
+      "online_rounds": 1,
+      "prep_bits_ell1": 2,
+      "total_gates": 1
+    },
+    "split_vs_monolithic_verified": true
+  },
+  "blosum62_lut_split_demo": {
+    "party_map": "a:0,b:1",
+    "local_and_counts": {
+      "0": 30,
+      "1": 30
+    },
+    "total_local_ands": 60,
+    "joint_and_count": 72,
+    "joint_and_depth": 1,
+    "joint_xor_count": 77,
+    "joint_inv_count": 0,
+    "half_gates_monolithic_bytes": 4352,
+    "half_gates_split_bytes": 3264,
+    "half_gates_reduction_pct": 25.0,
+    "protocol_bytes": {
+      "bgv-depth": 636.0,
+      "half-gates": 3264.0,
+      "malicious-mt": 19407.0,
+      "malicious-vole": 6159.0,
+      "tetrad-4": 68.25,
+      "tfhe-4bit-lut": 1182.0,
+      "three-halves": 2733.0
+    },
+    "rep3_split": {
+      "free_xors": 77,
+      "joint_ands": 72,
+      "local_ands": 60,
+      "rep3_bits_per_party": 72,
+      "rep3_online_rounds": 1,
+      "rep3_simd_batch_width": 1,
+      "rep3_total_bits": 216
+    },
+    "tetrad4_or_tree": {
+      "binary_or_gates": 0,
+      "binary_or_rounds": 0,
+      "gates_2in": 0,
+      "gates_3in": 0,
+      "gates_4in": 0,
+      "input_leaves": 0,
+      "online_bits_ell1": 0,
+      "online_rounds": 0,
+      "prep_bits_ell1": 0,
+      "total_gates": 0
+    },
+    "split_vs_monolithic_verified": true
+  }
+}

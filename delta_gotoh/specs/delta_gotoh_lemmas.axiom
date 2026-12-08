@@ -1,0 +1,230 @@
+mod delta_gotoh_lemmas
+
+fn max2_u32(x: u32, y: u32) -> u32 with [pure] {
+  if x >= y then { x } else { y }
+}
+
+// ============================================================================
+// LEMMA 1: Self-Inductive Unbounded-Grid Range Invariant — DNA_Affine1 (+1/-1, o=1, e=1, q=2, M+2q=5)
+// Proves that for ANY cell (i,j) receiving edges obeying the local edge invariant:
+//   - Left edge  (u_l, p_l) with top-left ghost p_tl: u_l + p_l <= 5 - 1 + p_tl,  u_l + q_l >= q_tl + 1
+//   - Top edge   (v_t, q_t) with top-left ghost q_tl: v_t + q_t <= 5 - 1 + q_tl,  v_t + p_t >= p_tl + 1
+// the outgoing edges (u_out, p_out) and (v_out, q_out) preserve the EXACT same invariant
+// with ghosts p_t and q_l, AND all intermediates stay strictly within 3-bit / 1-bit bounds (0 overflow)!
+// ============================================================================
+fn lemma_inductive_range_invariant_affine1(
+  eq_bit: u32,
+  u_l: u32, p_l: u32, q_l: u32,
+  v_t: u32, q_t: u32, p_t: u32,
+  p_tl: u32, q_tl: u32
+) -> u32 with [pure]
+  req eq_bit <= (eq_bit & 0) + 1
+      && p_l <= (p_l & 0) + 1 && q_l <= (q_l & 0) + 1
+      && q_t <= (q_t & 0) + 1 && p_t <= (p_t & 0) + 1
+      && p_tl <= (p_tl & 0) + 1 && q_tl <= (q_tl & 0) + 1
+      && u_l <= (u_l & 0) + 5 && v_t <= (v_t & 0) + 5
+      && u_l + p_l <= ((u_l & 0) + 4) + p_tl
+      && v_t + q_t <= ((v_t & 0) + 4) + q_tl
+      && v_t + p_t >= p_tl + ((v_t & 0) + 1)
+      && u_l + q_l >= q_tl + ((u_l & 0) + 1)
+  ens ret == ((eq_bit & 0) + 1) {
+  let c0: u32 = eq_bit & 0;
+  let ep: u32 = u_l + p_l;
+  let fp: u32 = v_t + q_t;
+  let sp: u32 = if eq_bit == c0 + 1 then { c0 + 5 } else { c0 + 3 };
+  let z: u32 = max2_u32(sp, max2_u32(ep, fp));
+  let u_out: u32 = z - v_t;
+  let v_out: u32 = z - u_l;
+  let p_out: u32 = if ep + (c0 + 1) >= z then { ep + (c0 + 1) - z } else { c0 };
+  let q_out: u32 = if fp + (c0 + 1) >= z then { fp + (c0 + 1) - z } else { c0 };
+
+  let ok1: bool = (ep <= c0 + 5) && (fp <= c0 + 5) && (z >= c0 + 3) && (z <= c0 + 5);
+  let ok2: bool = (u_out <= c0 + 5) && (v_out <= c0 + 5) && (p_out <= c0 + 1) && (q_out <= c0 + 1);
+  let ok3: bool = (u_out + p_out <= (c0 + 4) + p_t) && (v_out + q_out <= (c0 + 4) + q_l);
+  let ok4: bool = (v_out + p_out >= p_l + (c0 + 1)) && (u_out + q_out >= q_t + (c0 + 1));
+  if ok1 && ok2 && ok3 && ok4 then { c0 + 1 } else { c0 }
+}
+
+// ============================================================================
+// LEMMA 2: Self-Inductive Unbounded-Grid Range Invariant — DNA_minimap2/2 (+1/-2, o=2, e=1, q=3, M+2q=7)
+// Exact 3-bit [0..7] U/V/Ep/Fp/Z and 2-bit [0..2] P/Q closure!
+// ============================================================================
+fn lemma_inductive_range_invariant_minimap2(
+  eq_bit: u32,
+  u_l: u32, p_l: u32, q_l: u32,
+  v_t: u32, q_t: u32, p_t: u32,
+  p_tl: u32, q_tl: u32
+) -> u32 with [pure]
+  req eq_bit <= (eq_bit & 0) + 1
+      && p_l <= (p_l & 0) + 2 && q_l <= (q_l & 0) + 2
+      && q_t <= (q_t & 0) + 2 && p_t <= (p_t & 0) + 2
+      && p_tl <= (p_tl & 0) + 2 && q_tl <= (q_tl & 0) + 2
+      && u_l <= (u_l & 0) + 7 && v_t <= (v_t & 0) + 7
+      && u_l + p_l <= ((u_l & 0) + 5) + p_tl
+      && v_t + q_t <= ((v_t & 0) + 5) + q_tl
+      && v_t + p_t >= p_tl + ((v_t & 0) + 2)
+      && u_l + q_l >= q_tl + ((u_l & 0) + 2)
+  ens ret == ((eq_bit & 0) + 1) {
+  let c0: u32 = eq_bit & 0;
+  let ep: u32 = u_l + p_l;
+  let fp: u32 = v_t + q_t;
+  let sp: u32 = if eq_bit == c0 + 1 then { c0 + 7 } else { c0 + 4 };
+  let z: u32 = max2_u32(sp, max2_u32(ep, fp));
+  let u_out: u32 = z - v_t;
+  let v_out: u32 = z - u_l;
+  let p_out: u32 = if ep + (c0 + 2) >= z then { ep + (c0 + 2) - z } else { c0 };
+  let q_out: u32 = if fp + (c0 + 2) >= z then { fp + (c0 + 2) - z } else { c0 };
+
+  let ok1: bool = (ep <= c0 + 7) && (fp <= c0 + 7) && (z >= c0 + 4) && (z <= c0 + 7);
+  let ok2: bool = (u_out <= c0 + 7) && (v_out <= c0 + 7) && (p_out <= c0 + 2) && (q_out <= c0 + 2);
+  let ok3: bool = (u_out + p_out <= (c0 + 5) + p_t) && (v_out + q_out <= (c0 + 5) + q_l);
+  let ok4: bool = (v_out + p_out >= p_l + (c0 + 2)) && (u_out + q_out >= q_t + (c0 + 2));
+  if ok1 && ok2 && ok3 && ok4 then { c0 + 1 } else { c0 }
+}
+
+// ============================================================================
+// LEMMA 3: Self-Inductive Unbounded-Grid Range Invariant — DNA_BWAMEM (+1/-4, o=6, e=1, q=7, M+2q=15)
+// Exact 4-bit [0..15] U/V/Ep/Fp/Z and 3-bit [0..6] P/Q closure!
+// ============================================================================
+fn lemma_inductive_range_invariant_bwamem(
+  eq_bit: u32,
+  u_l: u32, p_l: u32, q_l: u32,
+  v_t: u32, q_t: u32, p_t: u32,
+  p_tl: u32, q_tl: u32
+) -> u32 with [pure]
+  req eq_bit <= (eq_bit & 0) + 1
+      && p_l <= (p_l & 0) + 6 && q_l <= (q_l & 0) + 6
+      && q_t <= (q_t & 0) + 6 && p_t <= (p_t & 0) + 6
+      && p_tl <= (p_tl & 0) + 6 && q_tl <= (q_tl & 0) + 6
+      && u_l <= (u_l & 0) + 15 && v_t <= (v_t & 0) + 15
+      && u_l + p_l <= ((u_l & 0) + 9) + p_tl
+      && v_t + q_t <= ((v_t & 0) + 9) + q_tl
+      && v_t + p_t >= p_tl + ((v_t & 0) + 6)
+      && u_l + q_l >= q_tl + ((u_l & 0) + 6)
+  ens ret == ((eq_bit & 0) + 1) {
+  let c0: u32 = eq_bit & 0;
+  let ep: u32 = u_l + p_l;
+  let fp: u32 = v_t + q_t;
+  let sp: u32 = if eq_bit == c0 + 1 then { c0 + 15 } else { c0 + 10 };
+  let z: u32 = max2_u32(sp, max2_u32(ep, fp));
+  let u_out: u32 = z - v_t;
+  let v_out: u32 = z - u_l;
+  let p_out: u32 = if ep + (c0 + 6) >= z then { ep + (c0 + 6) - z } else { c0 };
+  let q_out: u32 = if fp + (c0 + 6) >= z then { fp + (c0 + 6) - z } else { c0 };
+
+  let ok1: bool = (ep <= c0 + 15) && (fp <= c0 + 15) && (z >= c0 + 10) && (z <= c0 + 15);
+  let ok2: bool = (u_out <= c0 + 15) && (v_out <= c0 + 15) && (p_out <= c0 + 6) && (q_out <= c0 + 6);
+  let ok3: bool = (u_out + p_out <= (c0 + 9) + p_t) && (v_out + q_out <= (c0 + 9) + q_l);
+  let ok4: bool = (v_out + p_out >= p_l + (c0 + 6)) && (u_out + q_out >= q_t + (c0 + 6));
+  if ok1 && ok2 && ok3 && ok4 then { c0 + 1 } else { c0 }
+}
+
+// ============================================================================
+// LEMMA 4: Zero-Special-Gate Banded Boundary Theorem (ALL 3 Scoring Matrices)
+// Proves that because lo + 2q >= o across all 3 matrices (3>=1, 4>=2, 10>=6),
+// feeding (u_l=0, p_l=0) on a left band edge (no left neighbor, E = -inf) yields:
+//   Z = max(Sp, Fp), U_out = Z - v_t, P_out = 0, Q_out = max(Fp+o-Z, 0),
+//   AND U_out + P_out = U_out <= M + 2q (with 0 extra boundary gates!).
+// Symmetrically feeding (v_t=0, q_t=0) on a top/right band edge yields exact F = -inf
+// with Q_out = 0 and V_out + Q_out <= M + 2q!
+// ============================================================================
+fn check_banded_edge_one(
+  eq_bit: u32, v_t: u32, q_t: u32, sp_lo: u32, sp_hi: u32, o_pen: u32
+) -> bool with [pure] {
+  let c0: u32 = eq_bit & 0;
+  let fp: u32 = v_t + q_t;
+  let sp: u32 = if eq_bit == c0 + 1 then { sp_hi } else { sp_lo };
+  // Unmodified Delta-Gotoh cell with u_l = 0, p_l = 0 -> ep = 0
+  let ep: u32 = c0;
+  let z_cell: u32 = max2_u32(sp, max2_u32(ep, fp));
+  let p_cell: u32 = if ep + o_pen >= z_cell then { ep + o_pen - z_cell } else { c0 };
+  let q_cell: u32 = if fp + o_pen >= z_cell then { fp + o_pen - z_cell } else { c0 };
+  let u_cell: u32 = z_cell - v_t;
+  // Exact left-band-edge semantics (E = -inf): Z = max(sp, fp), P = 0, Q = max(fp + o - Z, 0)
+  let z_exact: u32 = max2_u32(sp, fp);
+  let q_exact: u32 = if fp + o_pen >= z_exact then { fp + o_pen - z_exact } else { c0 };
+  (z_cell == z_exact) && (p_cell == c0) && (q_cell == q_exact)
+    && (u_cell + p_cell <= sp_hi)
+    && (u_cell + q_cell >= q_t + o_pen)
+}
+
+fn lemma_zero_gate_banded_boundary_all3(
+  eq_bit: u32,
+  v1: u32, q1: u32,
+  v2: u32, q2: u32,
+  v3: u32, q3: u32
+) -> u32 with [pure]
+  req eq_bit <= (eq_bit & 0) + 1
+      && v1 <= (v1 & 0) + 5 && q1 <= (q1 & 0) + 1 && v1 + q1 <= (v1 & 0) + 5
+      && v2 <= (v2 & 0) + 7 && q2 <= (q2 & 0) + 2 && v2 + q2 <= (v2 & 0) + 7
+      && v3 <= (v3 & 0) + 15 && q3 <= (q3 & 0) + 6 && v3 + q3 <= (v3 & 0) + 15
+  ens ret == ((eq_bit & 0) + 1) {
+  let c0: u32 = eq_bit & 0;
+  let ok1: bool = check_banded_edge_one(eq_bit, v1, q1, c0 + 3, c0 + 5, c0 + 1);
+  let ok2: bool = check_banded_edge_one(eq_bit, v2, q2, c0 + 4, c0 + 7, c0 + 2);
+  let ok3: bool = check_banded_edge_one(eq_bit, v3, q3, c0 + 10, c0 + 15, c0 + 6);
+  if ok1 && ok2 && ok3 then { c0 + 1 } else { c0 }
+}
+
+// ============================================================================
+// LEMMA 5: Semi-Global Read-to-Locus Boundary & Telescoping Theorem (ALL 3 Matrices)
+// Proves:
+//   (a) Initializing row-0 horizontal edges V_{0,j} = q, Q_{0,j} = 0 satisfies the
+//       self-inductive range invariant (V_{0,j} + Q_{0,j} <= M + 2q - o and V_{0,j} >= o)
+//       AND matches exact free-prefix Gotoh H_{0,j} = 0 (E_{0,j} = F_{0,j} = -inf).
+//   (b) Diagonal telescoping: H_{k,k} - H_{k-1,k-1} == Z_{k,k} - 2q.
+//   (c) Bottom-row horizontal telescoping: H_{m,j} - H_{m,j-1} == V_{m,j} - q.
+// ============================================================================
+fn check_semiglobal_one(
+  eq_bit: u32, u_l: u32, p_l: u32, h_prev: u32,
+  sp_lo: u32, sp_hi: u32, o_pen: u32, e_pen: u32
+) -> bool with [pure] {
+  let c0: u32 = eq_bit & 0;
+  let q_pen: u32 = o_pen + e_pen;
+  // Semi-global top row: H[0,j-1] = h_prev, H[0,j] = h_prev (free prefix!), F[0,j] = -inf
+  // Delta-Gotoh top edge: v_t = q_pen, q_t = 0
+  let v_t: u32 = q_pen;
+  let q_t: u32 = c0;
+  // Boundary invariant holds with p_tl = 0, p_t = 0, q_tl = 0:
+  let inv_top: bool = (v_t + q_t + o_pen <= sp_hi) && (v_t >= o_pen);
+
+  // Textbook Gotoh at cell (1, j) starting from H[0,j-1]=H[0,j]=h_prev, H[1,j-1]=h_prev + u_l - q_pen, E[1,j-1]=H[1,j-1] + p_l - o_pen
+  let h_left: u32 = h_prev + u_l - q_pen;
+  let e_cur: u32 = h_left + p_l - q_pen; // = max(E[1,j-1]-e, H[1,j-1]-q) since p_l = max(E-H+o,0)
+  let f_cur: u32 = h_prev - q_pen;       // since F[0,j] = -inf -> F[1,j] = H[0,j] - q
+  let s_add: u32 = if eq_bit == c0 + 1 then { sp_hi } else { sp_lo };
+  let h_diag: u32 = h_prev + s_add - q_pen - q_pen;
+  let h_cur: u32 = max2_u32(h_diag, max2_u32(e_cur, f_cur));
+
+  // Delta-Gotoh cell at (1, j) with v_t = q_pen, q_t = 0:
+  let ep: u32 = u_l + p_l;
+  let fp: u32 = v_t + q_t;
+  let z: u32 = max2_u32(s_add, max2_u32(ep, fp));
+  let u_out: u32 = z - v_t;
+  let v_out: u32 = z - u_l;
+
+  // Verify exact score parity + diagonal & horizontal telescoping!
+  let diag_ok: bool = (h_cur + q_pen + q_pen) == (h_prev + z);
+  let horiz_ok: bool = (h_cur + q_pen) == (h_left + v_out);
+  let vert_ok: bool = (h_cur + q_pen) == (h_prev + u_out);
+  inv_top && diag_ok && horiz_ok && vert_ok
+}
+
+fn lemma_semiglobal_telescoping_all3(
+  eq_bit: u32,
+  u1: u32, p1: u32,
+  u2: u32, p2: u32,
+  u3: u32, p3: u32
+) -> u32 with [pure]
+  req eq_bit <= (eq_bit & 0) + 1
+      && u1 <= (u1 & 0) + 5 && p1 <= (p1 & 0) + 1 && u1 + p1 <= (u1 & 0) + 4
+      && u2 <= (u2 & 0) + 7 && p2 <= (p2 & 0) + 2 && u2 + p2 <= (u2 & 0) + 5
+      && u3 <= (u3 & 0) + 15 && p3 <= (p3 & 0) + 6 && u3 + p3 <= (u3 & 0) + 9
+  ens ret == ((eq_bit & 0) + 1) {
+  let c0: u32 = eq_bit & 0;
+  let h0: u32 = c0 + 128;
+  let ok1: bool = check_semiglobal_one(eq_bit, u1, p1, h0, c0 + 3, c0 + 5, c0 + 1, c0 + 1);
+  let ok2: bool = check_semiglobal_one(eq_bit, u2, p2, h0, c0 + 4, c0 + 7, c0 + 2, c0 + 1);
+  let ok3: bool = check_semiglobal_one(eq_bit, u3, p3, h0, c0 + 10, c0 + 15, c0 + 6, c0 + 1);
+  if ok1 && ok2 && ok3 then { c0 + 1 } else { c0 }
+}

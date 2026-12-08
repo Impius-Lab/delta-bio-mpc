@@ -1,0 +1,56 @@
+{
+  "protein_benchmarks": [
+    {
+      "tag": "hbb_m64_n500",
+      "m": 64,
+      "n": 500,
+      "swg_o9_hit": 283,
+      "swg_o9_nohit": 23,
+      "sg_o9_hit": 281,
+      "sg_o11_hit": 279
+    },
+    {
+      "tag": "lyz_m64_n1000",
+      "m": 64,
+      "n": 1000,
+      "swg_o9_hit": 286,
+      "swg_o9_nohit": 32,
+      "sg_o9_hit": 286,
+      "sg_o11_hit": 284
+    },
+    {
+      "tag": "pka_m96_n500",
+      "m": 96,
+      "n": 500,
+      "swg_o9_hit": 377,
+      "swg_o9_nohit": 38,
+      "sg_o9_hit": 374,
+      "sg_o11_hit": 372
+    },
+    {
+      "tag": "pka_m96_n1000",
+      "m": 96,
+      "n": 1000,
+      "swg_o9_hit": 418,
+      "swg_o9_nohit": 38,
+      "sg_o9_hit": 418,
+      "sg_o11_hit": 416
+    }
+  ],
+  "dna_benchmarks": [
+    {
+      "tag": "znf717_m100_n1000",
+      "m": 100,
+      "n": 1000,
+      "swg_hit": 83,
+      "swg_nohit": 9
+    },
+    {
+      "tag": "znf717_m150_n1000",
+      "m": 150,
+      "n": 1000,
+      "swg_hit": 124,
+      "swg_nohit": 9
+    }
+  ]
+}

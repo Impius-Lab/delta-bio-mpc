@@ -1,0 +1,180 @@
+mod delta_gotoh_affine1_2x2
+
+fn spec_max2_u32(x: u32, y: u32) -> u32 with [pure] {
+  if x >= y then { x } else { y }
+}
+
+// 100% genuine textbook Gotoh H, E, F DP on a 2x2 tile (H[0,0] = 64 so all scores >= 0, zero wraparound!)
+fn spec_gotoh_affine1_2x2(a: u32, b: u32, state: u32) -> u32 with [pure] {
+  let c0: u32 = a & 0;
+  let q: u32 = c0 + 2;
+  let o: u32 = c0 + 1;
+  let e: u32 = c0 + 1;
+  let a0: u32 = a & (c0 + 3);
+  let a1: u32 = (a >> 2) & (c0 + 3);
+  let b0: u32 = b & (c0 + 3);
+  let b1: u32 = (b >> 2) & (c0 + 3);
+
+  let u10: u32 = state & (c0 + 7);
+  let p10: u32 = (state >> 3) & (c0 + 1);
+  let u20: u32 = (state >> 4) & (c0 + 7);
+  let p20: u32 = (state >> 7) & (c0 + 1);
+  let v01: u32 = (state >> 8) & (c0 + 7);
+  let q01: u32 = (state >> 11) & (c0 + 1);
+  let v02: u32 = (state >> 12) & (c0 + 7);
+  let q02: u32 = (state >> 15) & (c0 + 1);
+
+  let h00: u32 = c0 + 64;
+  let h01: u32 = h00 + v01 - q;
+  let h02: u32 = h01 + v02 - q;
+  let h10: u32 = h00 + u10 - q;
+  let h20: u32 = h10 + u20 - q;
+  let e10: u32 = h10 + p10 - o;
+  let e20: u32 = h20 + p20 - o;
+  let f01: u32 = h01 + q01 - o;
+  let f02: u32 = h02 + q02 - o;
+
+  // Cell (1,1)
+  let e11: u32 = spec_max2_u32(e10 - e, h10 - q);
+  let f11: u32 = spec_max2_u32(f01 - e, h01 - q);
+  let h11: u32 = spec_max2_u32(if a0 == b0 then { h00 + (c0 + 1) } else { h00 - (c0 + 1) }, spec_max2_u32(e11, f11));
+
+  // Cell (1,2)
+  let e12: u32 = spec_max2_u32(e11 - e, h11 - q);
+  let f12: u32 = spec_max2_u32(f02 - e, h02 - q);
+  let h12: u32 = spec_max2_u32(if a0 == b1 then { h01 + (c0 + 1) } else { h01 - (c0 + 1) }, spec_max2_u32(e12, f12));
+
+  // Cell (2,1)
+  let e21: u32 = spec_max2_u32(e20 - e, h20 - q);
+  let f21: u32 = spec_max2_u32(f11 - e, h11 - q);
+  let h21: u32 = spec_max2_u32(if a1 == b0 then { h10 + (c0 + 1) } else { h10 - (c0 + 1) }, spec_max2_u32(e21, f21));
+
+  // Cell (2,2)
+  let e22: u32 = spec_max2_u32(e21 - e, h21 - q);
+  let f22: u32 = spec_max2_u32(f12 - e, h12 - q);
+  let h22: u32 = spec_max2_u32(if a1 == b1 then { h11 + (c0 + 1) } else { h11 - (c0 + 1) }, spec_max2_u32(e22, f22));
+
+  let u12: u32 = h12 + q - h02;
+  let p12: u32 = if e12 + o >= h12 then { e12 + o - h12 } else { c0 };
+  let u22: u32 = h22 + q - h12;
+  let p22: u32 = if e22 + o >= h22 then { e22 + o - h22 } else { c0 };
+  let v21: u32 = h21 + q - h20;
+  let q21: u32 = if f21 + o >= h21 then { f21 + o - h21 } else { c0 };
+  let v22: u32 = h22 + q - h21;
+  let q22: u32 = if f22 + o >= h22 then { f22 + o - h22 } else { c0 };
+  let z11: u32 = h11 + q + q - h00;
+  let z22: u32 = h22 + q + q - h11;
+
+  u12 ^ (p12 << 3) ^ (u22 << 4) ^ (p22 << 7)
+    ^ (v21 << 8) ^ (q21 << 11) ^ (v22 << 12) ^ (q22 << 15)
+    ^ (z11 << 16) ^ (z22 << 19)
+}
+
+fn cell_affine1_u32(a_base: u32, b_base: u32, up: u32, vq: u32) -> u32 with [pure] {
+  let c0: u32 = a_base & 0;
+  let c1: u32 = c0 + 1;
+  let a0: u32 = a_base & c1;
+  let a1: u32 = (a_base >> 1) & c1;
+  let b0: u32 = b_base & c1;
+  let b1: u32 = (b_base >> 1) & c1;
+  let eq: u32 = ((a0 ^ b0) ^ c1) & ((a1 ^ b1) ^ c1);
+
+  let u0: u32 = up & c1;
+  let u1: u32 = (up >> 1) & c1;
+  let u2: u32 = (up >> 2) & c1;
+  let pl0: u32 = (up >> 3) & c1;
+  let v0: u32 = vq & c1;
+  let v1: u32 = (vq >> 1) & c1;
+  let v2: u32 = (vq >> 2) & c1;
+  let qt0: u32 = (vq >> 3) & c1;
+
+  let e0: u32 = u0 ^ pl0;
+  let ce0: u32 = u0 & pl0;
+  let e1: u32 = u1 ^ ce0;
+  let ce1: u32 = u1 & ce0;
+  let e2: u32 = u2 ^ ce1;
+
+  let f0: u32 = v0 ^ qt0;
+  let cf0: u32 = v0 & qt0;
+  let f1: u32 = v1 ^ cf0;
+  let cf1: u32 = v1 & cf0;
+  let f2: u32 = v2 ^ cf1;
+
+  let g0: u32 = (c1 ^ e2) & (eq ^ e2);
+  let g1: u32 = (c1 ^ e0 ^ e1 ^ e2) & (c1 ^ eq ^ e2 ^ g0);
+  let g2: u32 = (c1 ^ f0 ^ g0) & (c1 ^ eq ^ f0 ^ f2 ^ g0);
+  let g3: u32 = (c1 ^ e0 ^ e1 ^ e2 ^ f2 ^ g1) & (c1 ^ eq ^ e0 ^ e1 ^ f0 ^ g1 ^ g2);
+  let g4: u32 = (eq ^ f2) & (e2 ^ f0);
+  let z0: u32 = c1 ^ eq ^ e2 ^ f2 ^ g0 ^ g3;
+  let z2: u32 = c1 ^ e2 ^ f0 ^ g2 ^ g4;
+  let z1: u32 = c1 ^ z2;
+
+  let uo0: u32 = z0 ^ v0;
+  let bu0: u32 = (z0 ^ c1) & v0;
+  let uo1: u32 = z1 ^ v1 ^ bu0;
+  let bu1: u32 = bu0 ^ (((z1 ^ c1) ^ bu0) & (v1 ^ bu0));
+  let uo2: u32 = z2 ^ v2 ^ bu1;
+
+  let vo0: u32 = z0 ^ u0;
+  let bv0: u32 = (z0 ^ c1) & u0;
+  let vo1: u32 = z1 ^ u1 ^ bv0;
+  let bv1: u32 = bv0 ^ (((z1 ^ c1) ^ bv0) & (u1 ^ bv0));
+  let vo2: u32 = z2 ^ u2 ^ bv1;
+
+  let po0: u32 = (((z0 ^ e0) ^ c1) & ((z1 ^ e1) ^ c1)) & ((z2 ^ e2) ^ c1);
+  let qo0: u32 = (((z0 ^ f0) ^ c1) & ((z1 ^ f1) ^ c1)) & ((z2 ^ f2) ^ c1);
+
+  uo0 ^ (uo1 << 1) ^ (uo2 << 2) ^ (po0 << 3)
+    ^ (vo0 << 4) ^ (vo1 << 5) ^ (vo2 << 6) ^ (qo0 << 7)
+    ^ (z0 << 8) ^ (z1 << 9) ^ (z2 << 10)
+}
+
+fn delta_gotoh_affine1_2x2(a: u32 @party0, b: u32 @party1, state: u32) -> u32 with [pure]
+  req a <= (a & 0) + 15 && b <= (b & 0) + 15 && state <= (state & 0) + 65535
+      && ((state & ((state & 0) + 7)) + ((state >> 3) & ((state & 0) + 1))) <= (state & 0) + 5
+      && (((state >> 4) & ((state & 0) + 7)) + ((state >> 7) & ((state & 0) + 1))) <= (state & 0) + 5
+      && (((state >> 8) & ((state & 0) + 7)) + ((state >> 11) & ((state & 0) + 1))) <= (state & 0) + 5
+      && (((state >> 12) & ((state & 0) + 7)) + ((state >> 15) & ((state & 0) + 1))) <= (state & 0) + 5
+      && ((state & ((state & 0) + 7)) + ((state >> 3) & ((state & 0) + 1)) + ((state & 0) + 1)) <= ((state & 0) + 5) + ((state >> 8) & ((state & 0) + 7))
+      && (((state >> 8) & ((state & 0) + 7)) + ((state >> 11) & ((state & 0) + 1)) + ((state & 0) + 1)) <= ((state & 0) + 5) + (state & ((state & 0) + 7))
+      && (((state >> 4) & ((state & 0) + 7)) + ((state >> 7) & ((state & 0) + 1))) <= ((state & 0) + 4) + ((state >> 3) & ((state & 0) + 1))
+      && (((state >> 12) & ((state & 0) + 7)) + ((state >> 15) & ((state & 0) + 1))) <= ((state & 0) + 4) + ((state >> 11) & ((state & 0) + 1))
+  ens (ret & ((a & 0) + 15)) == (spec_gotoh_affine1_2x2(a, b, state) & ((a & 0) + 15))
+  ens ((ret >> 4) & ((a & 0) + 15)) == ((spec_gotoh_affine1_2x2(a, b, state) >> 4) & ((a & 0) + 15))
+  ens ((ret >> 8) & ((a & 0) + 15)) == ((spec_gotoh_affine1_2x2(a, b, state) >> 8) & ((a & 0) + 15))
+  ens ((ret >> 12) & ((a & 0) + 15)) == ((spec_gotoh_affine1_2x2(a, b, state) >> 12) & ((a & 0) + 15))
+  ens ((ret >> 16) & ((a & 0) + 63)) == ((spec_gotoh_affine1_2x2(a, b, state) >> 16) & ((a & 0) + 63))
+  ens (ret >> 22) == (a & 0) {
+  let c0: u32 = a & 0;
+  let m3: u32 = c0 + 3;
+  let m15: u32 = c0 + 15;
+  let a0: u32 = a & m3;
+  let a1: u32 = (a >> 2) & m3;
+  let b0: u32 = b & m3;
+  let b1: u32 = (b >> 2) & m3;
+
+  let up10: u32 = state & m15;
+  let up20: u32 = (state >> 4) & m15;
+  let vq01: u32 = (state >> 8) & m15;
+  let vq02: u32 = (state >> 12) & m15;
+
+  let r11: u32 = cell_affine1_u32(a0, b0, up10, vq01);
+  let up11: u32 = r11 & m15;
+  let vq11: u32 = (r11 >> 4) & m15;
+  let z11: u32 = (r11 >> 8) & (c0 + 7);
+
+  let r12: u32 = cell_affine1_u32(a0, b1, up11, vq02);
+  let up12: u32 = r12 & m15;
+  let vq12: u32 = (r12 >> 4) & m15;
+
+  let r21: u32 = cell_affine1_u32(a1, b0, up20, vq11);
+  let up21: u32 = r21 & m15;
+  let vq21: u32 = (r21 >> 4) & m15;
+
+  let r22: u32 = cell_affine1_u32(a1, b1, up21, vq12);
+  let up22: u32 = r22 & m15;
+  let vq22: u32 = (r22 >> 4) & m15;
+  let z22: u32 = (r22 >> 8) & (c0 + 7);
+
+  up12 ^ (up22 << 4) ^ (vq21 << 8) ^ (vq22 << 12) ^ (z11 << 16) ^ (z22 << 19)
+}

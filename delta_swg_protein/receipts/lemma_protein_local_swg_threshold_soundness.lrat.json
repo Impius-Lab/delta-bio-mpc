@@ -1,0 +1,35 @@
+{
+  "binwire_fn_hash_hex": "2f15df9daf6834d105c94e8866ecb7909f9fcb5adf74899b25c4ab050b44bb49",
+  "certification_level": "Tier3BvLratZeroTrust",
+  "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave4d_delta_swg_protein\\specs\\delta_swg_lemmas.axiom",
+  "function": "lemma_protein_local_swg_threshold_soundness",
+  "hash_verified": true,
+  "mode": "certify",
+  "obligations_certified": 1,
+  "ok": true,
+  "receipt_blake3_hex": "949d2139b08b11876d8da787a4aa4f6acc1fe394fd935962364d9b4a1b7f15de",
+  "receipt_checked": false,
+  "receipts": [
+    {
+      "binwire_fn_hash_hex": "2f15df9daf6834d105c94e8866ecb7909f9fcb5adf74899b25c4ab050b44bb49",
+      "clauses_added": 9949,
+      "cnf_hash_hex": "fc5f47c979814deab6002a457eb228f2c202a630378c7a2b237694af244f8eea",
+      "fn_name": "lemma_protein_local_swg_threshold_soundness::lemma_protein_local_swg_threshold_soundness_ensures_0",
+      "lrat_hash_hex": "f827cdbaad3c835f5c6037907ff91d5205874b479b0a63ba9cfad1eadb06b8a3",
+      "num_orig_clauses": 21172,
+      "num_vars": 6610,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "98b5ab39a00fc901d149680fc0c52d04f8f94c33ae533762379ebab3b25dafd5",
+      "rup_steps": 9949,
+      "vc_hash_hex": "309d00da67dda06c5f219560e0101aae93c8072de9399e97dce7f7eabddc30c9"
+    }
+  ],
+  "solver_used": "cadical_lrat",
+  "status": "VERIFIED_LRAT",
+  "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+  "tcb_verify_latency_us": 24031,
+  "total_orig_clauses": 21172,
+  "total_rat_steps": 0,
+  "total_rup_steps": 9949,
+  "total_vars": 6610
+}

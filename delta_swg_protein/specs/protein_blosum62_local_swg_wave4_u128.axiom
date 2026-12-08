@@ -1,0 +1,193 @@
+mod protein_blosum62_local_swg_wave4_u128
+
+fn spec_max2_u128(x: u128, y: u128) -> u128 with [pure] {
+  if x >= y then { x } else { y }
+}
+
+fn spec_cell_u128(r_l: u128, y_l: u128, st: u128) -> u128 with [pure] {
+  let c0: u128 = r_l & 0;
+  let s_p: u128 = (r_l ^ y_l) & (c0 + 15);
+  let u_l: u128 = st & (c0 + 31);
+  let p_l: u128 = (st >> 5) & (c0 + 15);
+  let v_t: u128 = (st >> 9) & (c0 + 31);
+  let q_t: u128 = (st >> 14) & (c0 + 15);
+  let h_d: u128 = (st >> 18) & (c0 + 63);
+  let hit_in: u128 = (st >> 24) & (c0 + 1);
+  let ep: u128 = u_l + p_l;
+  let fp: u128 = v_t + q_t;
+  let fl: u128 = if h_d < (c0 + 20) then { (c0 + 20) - h_d } else { c0 };
+  let z: u128 = spec_max2_u128(fl, spec_max2_u128((c0 + 16) + s_p, spec_max2_u128(ep, fp)));
+  let u_out: u128 = z - v_t;
+  let v_out: u128 = z - u_l;
+  let p_out: u128 = if ep + (c0 + 9) >= z then { ep + (c0 + 9) - z } else { c0 };
+  let q_out: u128 = if fp + (c0 + 9) >= z then { fp + (c0 + 9) - z } else { c0 };
+  let h_raw: u128 = h_d + z - (c0 + 20);
+  let hit_cell: u128 = if h_raw >= (c0 + 64) then { c0 + 1 } else { c0 };
+  let h_mod: u128 = h_raw & (c0 + 63);
+  let hit_out: u128 = if (hit_in == (c0 + 1)) || (hit_cell == (c0 + 1)) then { c0 + 1 } else { c0 };
+  u_out ^ (p_out << 5) ^ (v_out << 9) ^ (q_out << 14) ^ (h_mod << 18) ^ (hit_out << 24)
+}
+
+fn cell_u128(r_l: u128, y_l: u128, st: u128) -> u128 with [pure] {
+  let c0: u128 = r_l & 0;
+  let c1: u128 = c0 + 1;
+  let s_raw: u128 = r_l ^ y_l;
+  let s0: u128 = s_raw & c1;
+  let s1: u128 = (s_raw >> 1) & c1;
+  let s2: u128 = (s_raw >> 2) & c1;
+  let s3: u128 = (s_raw >> 3) & c1;
+  let u0: u128 = st & c1;
+  let u1: u128 = (st >> 1) & c1;
+  let u2: u128 = (st >> 2) & c1;
+  let u3: u128 = (st >> 3) & c1;
+  let u4: u128 = (st >> 4) & c1;
+  let pl0: u128 = (st >> 5) & c1;
+  let pl1: u128 = (st >> 6) & c1;
+  let pl2: u128 = (st >> 7) & c1;
+  let pl3: u128 = (st >> 8) & c1;
+  let v0: u128 = (st >> 9) & c1;
+  let v1: u128 = (st >> 10) & c1;
+  let v2: u128 = (st >> 11) & c1;
+  let v3: u128 = (st >> 12) & c1;
+  let v4: u128 = (st >> 13) & c1;
+  let qt0: u128 = (st >> 14) & c1;
+  let qt1: u128 = (st >> 15) & c1;
+  let qt2: u128 = (st >> 16) & c1;
+  let qt3: u128 = (st >> 17) & c1;
+  let h0: u128 = (st >> 18) & c1;
+  let h1: u128 = (st >> 19) & c1;
+  let h2: u128 = (st >> 20) & c1;
+  let h3: u128 = (st >> 21) & c1;
+  let h4: u128 = (st >> 22) & c1;
+  let h5: u128 = (st >> 23) & c1;
+  let hi_in: u128 = (st >> 24) & c1;
+  let hz: u128 = ((h2 ^ c1) & (h3 ^ c1)) & ((h4 ^ c1) & (h5 ^ c1));
+  let nz32: u128 = (s3 ^ c1) & (s2 ^ c1);
+  let act: u128 = hz & nz32;
+  let lf_g0: u128 = h1 & (c1 ^ s1 ^ h1);
+  let lf_g1: u128 = (s1 ^ h1 ^ act) & lf_g0;
+  let lf_g2: u128 = (s1 ^ h0 ^ h1) & (c1 ^ s1 ^ h0 ^ h1 ^ act ^ lf_g1);
+  let lf_g3: u128 = (c1 ^ act ^ lf_g1) & (c1 ^ s0 ^ s1 ^ h1 ^ act ^ lf_g2);
+  let lf_g4: u128 = (c1 ^ h1 ^ act ^ lf_g0 ^ lf_g1) & (s1 ^ act ^ lf_g1 ^ lf_g2);
+  let lf_se0: u128 = c1 ^ s1 ^ h1 ^ act ^ lf_g2 ^ lf_g3;
+  let lf_se1: u128 = s1 ^ lf_g2;
+  let lf_dz2: u128 = s1 ^ act ^ lf_g1 ^ lf_g2 ^ lf_g4;
+  let se0: u128 = lf_se0;
+  let se1: u128 = lf_se1;
+  let se2: u128 = s2 ^ lf_dz2;
+  let se3: u128 = s3;
+  let e0: u128 = u0 ^ pl0; let ce0: u128 = u0 & pl0;
+  let ea1: u128 = u1 ^ ce0; let e1: u128 = ea1 ^ pl1; let ce1: u128 = ce0 ^ (ea1 & (pl1 ^ ce0));
+  let ea2: u128 = u2 ^ ce1; let e2: u128 = ea2 ^ pl2; let ce2: u128 = ce1 ^ (ea2 & (pl2 ^ ce1));
+  let ea3: u128 = u3 ^ ce2; let e3: u128 = ea3 ^ pl3; let ce3: u128 = ce2 ^ (ea3 & (pl3 ^ ce2));
+  let e4: u128 = u4 ^ ce3;
+  let f0: u128 = v0 ^ qt0; let cf0: u128 = v0 & qt0;
+  let fa1: u128 = v1 ^ cf0; let f1: u128 = fa1 ^ qt1; let cf1: u128 = cf0 ^ (fa1 & (qt1 ^ cf0));
+  let fa2: u128 = v2 ^ cf1; let f2: u128 = fa2 ^ qt2; let cf2: u128 = cf1 ^ (fa2 & (qt2 ^ cf1));
+  let fa3: u128 = v3 ^ cf2; let f3: u128 = fa3 ^ qt3; let cf3: u128 = cf2 ^ (fa3 & (qt3 ^ cf2));
+  let f4: u128 = v4 ^ cf3;
+  let bz1: u128 = e0 ^ (((se1 ^ c1) ^ e0) & (e1 ^ e0));
+  let bz2: u128 = bz1 ^ (((se2 ^ c1) ^ bz1) & (e2 ^ bz1));
+  let bz3: u128 = bz2 ^ (((se3 ^ c1) ^ bz2) & (e3 ^ bz2));
+  let epw: u128 = e4 & bz3;
+  let z1_0: u128 = se0 ^ (epw & (se0 ^ e0));
+  let z1_1: u128 = se1 ^ (epw & (se1 ^ e1));
+  let z1_2: u128 = se2 ^ (epw & (se2 ^ e2));
+  let z1_3: u128 = se3 ^ (epw & (se3 ^ e3));
+  let df0: u128 = z1_0 ^ f0; let bf0: u128 = (z1_0 ^ c1) & f0;
+  let df1: u128 = z1_1 ^ f1 ^ bf0; let bf1: u128 = bf0 ^ (((z1_1 ^ c1) ^ bf0) & (f1 ^ bf0));
+  let df2: u128 = z1_2 ^ f2 ^ bf1; let bf2: u128 = bf1 ^ (((z1_2 ^ c1) ^ bf1) & (f2 ^ bf1));
+  let df3: u128 = z1_3 ^ f3 ^ bf2; let bf3: u128 = bf2 ^ (((z1_3 ^ c1) ^ bf2) & (f3 ^ bf2));
+  let fpw: u128 = f4 & bf3;
+  let z0: u128 = z1_0 ^ (fpw & (z1_0 ^ f0));
+  let z1: u128 = z1_1 ^ (fpw & (z1_1 ^ f1));
+  let z2: u128 = z1_2 ^ (fpw & (z1_2 ^ f2));
+  let z3: u128 = z1_3 ^ (fpw & (z1_3 ^ f3));
+  let uo0: u128 = z0 ^ v0; let bu0: u128 = (z0 ^ c1) & v0;
+  let uo1: u128 = z1 ^ v1 ^ bu0; let bu1: u128 = bu0 ^ (((z1 ^ c1) ^ bu0) & (v1 ^ bu0));
+  let uo2: u128 = z2 ^ v2 ^ bu1; let bu2: u128 = bu1 ^ (((z2 ^ c1) ^ bu1) & (v2 ^ bu1));
+  let uo3: u128 = z3 ^ v3 ^ bu2; let bu3: u128 = bu2 ^ (((z3 ^ c1) ^ bu2) & (v3 ^ bu2));
+  let uo4: u128 = (v4 ^ bu3) ^ c1;
+  let vo0: u128 = z0 ^ u0; let bv0: u128 = (z0 ^ c1) & u0;
+  let vo1: u128 = z1 ^ u1 ^ bv0; let bv1: u128 = bv0 ^ (((z1 ^ c1) ^ bv0) & (u1 ^ bv0));
+  let vo2: u128 = z2 ^ u2 ^ bv1; let bv2: u128 = bv1 ^ (((z2 ^ c1) ^ bv1) & (u2 ^ bv1));
+  let vo3: u128 = z3 ^ u3 ^ bv2; let bv3: u128 = bv2 ^ (((z3 ^ c1) ^ bv2) & (u3 ^ bv2));
+  let vo4: u128 = (u4 ^ bv3) ^ c1;
+  let de0: u128 = z0 ^ e0; let be0: u128 = (z0 ^ c1) & e0;
+  let de1: u128 = z1 ^ e1 ^ be0; let be1: u128 = be0 ^ (((z1 ^ c1) ^ be0) & (e1 ^ be0));
+  let de2: u128 = z2 ^ e2 ^ be1; let be2: u128 = be1 ^ (((z2 ^ c1) ^ be1) & (e2 ^ be1));
+  let de3: u128 = z3 ^ e3 ^ be2; let be3: u128 = be2 ^ (((z3 ^ c1) ^ be2) & (e3 ^ be2));
+  let ve: u128 = e4 ^ be3;
+  let cp_g0: u128 = (c1 ^ ve) & (c1 ^ de1 ^ de2 ^ de3 ^ ve);
+  let cp_g1: u128 = (de1 ^ de2 ^ ve ^ cp_g0) & de3;
+  let cp_g2: u128 = (de2 ^ de3 ^ ve) & (de1 ^ cp_g0);
+  let cp_g3: u128 = (c1 ^ de3 ^ cp_g0) & (ve ^ cp_g2);
+  let cp_g4: u128 = (de2 ^ de3) & (de1 ^ ve ^ cp_g0 ^ cp_g3);
+  let cp_o1: u128 = cp_g1 ^ cp_g2 ^ cp_g4;
+  let cp_o2: u128 = c1 ^ de1 ^ de2 ^ de3 ^ ve ^ cp_g0 ^ cp_g1;
+  let cp_o3: u128 = c1 ^ de1 ^ de2 ^ de3 ^ ve ^ cp_g0 ^ cp_g2 ^ cp_g3 ^ cp_g4;
+  let cp_ok: u128 = cp_g1 ^ cp_g2 ^ cp_g3;
+  let po0: u128 = cp_ok & (de0 ^ c1);
+  let vf: u128 = f4 ^ bf3;
+  let cq_g0: u128 = (c1 ^ vf) & (c1 ^ df1 ^ df2 ^ df3 ^ vf);
+  let cq_g1: u128 = (df1 ^ df2 ^ vf ^ cq_g0) & df3;
+  let cq_g2: u128 = (df2 ^ df3 ^ vf) & (df1 ^ cq_g0);
+  let cq_g3: u128 = (c1 ^ df3 ^ cq_g0) & (vf ^ cq_g2);
+  let cq_g4: u128 = (df2 ^ df3) & (df1 ^ vf ^ cq_g0 ^ cq_g3);
+  let cq_o1: u128 = cq_g1 ^ cq_g2 ^ cq_g4;
+  let cq_o2: u128 = c1 ^ df1 ^ df2 ^ df3 ^ vf ^ cq_g0 ^ cq_g1;
+  let cq_o3: u128 = c1 ^ df1 ^ df2 ^ df3 ^ vf ^ cq_g0 ^ cq_g2 ^ cq_g3 ^ cq_g4;
+  let cq_ok: u128 = cq_g1 ^ cq_g2 ^ cq_g3;
+  let qo0: u128 = fpw ^ (cq_ok & (df0 ^ c1));
+  let qo3: u128 = fpw ^ cq_o3;
+  let sg: u128 = (z3 ^ c1) & (z2 ^ c1);
+  let dh2: u128 = z2 ^ c1;
+  let dh3: u128 = (z3 ^ z2) ^ c1;
+  let ho0: u128 = h0 ^ z0; let ch0: u128 = h0 & z0;
+  let ha1: u128 = h1 ^ ch0; let ho1: u128 = ha1 ^ z1; let ch1: u128 = ch0 ^ (ha1 & (z1 ^ ch0));
+  let ha2: u128 = h2 ^ ch1; let ho2: u128 = ha2 ^ dh2; let ch2: u128 = ch1 ^ (ha2 & (dh2 ^ ch1));
+  let ha3: u128 = h3 ^ ch2; let ho3: u128 = ha3 ^ dh3; let ch3: u128 = ch2 ^ (ha3 & (dh3 ^ ch2));
+  let ha4: u128 = h4 ^ ch3; let ho4: u128 = ha4 ^ sg; let ch4: u128 = ch3 ^ (ha4 & (sg ^ ch3));
+  let ha5: u128 = h5 ^ ch4; let ho5: u128 = ha5 ^ sg; let ch5: u128 = ch4 ^ (ha5 & (sg ^ ch4));
+  let hcell: u128 = ch5 ^ sg;
+  let hito: u128 = ((hi_in ^ c1) & (hcell ^ c1)) ^ c1;
+  uo0 ^ (uo1 << 1) ^ (uo2 << 2) ^ (uo3 << 3) ^ (uo4 << 4) ^ (po0 << 5) ^ (cp_o1 << 6) ^ (cp_o2 << 7) ^ (cp_o3 << 8) ^ (vo0 << 9) ^ (vo1 << 10) ^ (vo2 << 11) ^ (vo3 << 12) ^ (vo4 << 13) ^ (qo0 << 14) ^ (cq_o1 << 15) ^ (cq_o2 << 16) ^ (qo3 << 17) ^ (ho0 << 18) ^ (ho1 << 19) ^ (ho2 << 20) ^ (ho3 << 21) ^ (ho4 << 22) ^ (ho5 << 23) ^ (hito << 24)
+}
+
+fn spec_wave4_u128(r_vec: u128, y_vec: u128, state: u128) -> u128 with [pure] {
+  let c0: u128 = r_vec & 0;
+  let m25: u128 = c0 + 33554431;
+  let o0: u128 = spec_cell_u128(r_vec, y_vec, state & m25);
+  let o1: u128 = spec_cell_u128(r_vec >> 4, y_vec >> 4, (state >> 25) & m25);
+  let o2: u128 = spec_cell_u128(r_vec >> 8, y_vec >> 8, (state >> 50) & m25);
+  let o3: u128 = spec_cell_u128(r_vec >> 12, y_vec >> 12, (state >> 75) & m25);
+  o0 ^ (o1 << 25) ^ (o2 << 50) ^ (o3 << 75)
+}
+
+fn protein_blosum62_local_swg_wave4_u128(r_vec: u128 @party0, y_vec: u128 @party1, state: u128) -> u128 with [pure]
+  req r_vec <= (r_vec & 0) + 65535 && y_vec <= (y_vec & 0) + 65535
+      && ((state >> 5) & ((state & 0) + 15)) <= (state & 0) + 9
+      && ((state >> 14) & ((state & 0) + 15)) <= (state & 0) + 9
+      && ((state & ((state & 0) + 31)) + ((state >> 5) & ((state & 0) + 15))) <= (state & 0) + 31
+      && (((state >> 9) & ((state & 0) + 31)) + ((state >> 14) & ((state & 0) + 15))) <= (state & 0) + 31
+      && (((state >> 25) >> 5) & ((state & 0) + 15)) <= (state & 0) + 9
+      && (((state >> 25) >> 14) & ((state & 0) + 15)) <= (state & 0) + 9
+      && (((state >> 25) & ((state & 0) + 31)) + (((state >> 25) >> 5) & ((state & 0) + 15))) <= (state & 0) + 31
+      && ((((state >> 25) >> 9) & ((state & 0) + 31)) + (((state >> 25) >> 14) & ((state & 0) + 15))) <= (state & 0) + 31
+      && (((state >> 50) >> 5) & ((state & 0) + 15)) <= (state & 0) + 9
+      && (((state >> 50) >> 14) & ((state & 0) + 15)) <= (state & 0) + 9
+      && (((state >> 50) & ((state & 0) + 31)) + (((state >> 50) >> 5) & ((state & 0) + 15))) <= (state & 0) + 31
+      && ((((state >> 50) >> 9) & ((state & 0) + 31)) + (((state >> 50) >> 14) & ((state & 0) + 15))) <= (state & 0) + 31
+      && (((state >> 75) >> 5) & ((state & 0) + 15)) <= (state & 0) + 9
+      && (((state >> 75) >> 14) & ((state & 0) + 15)) <= (state & 0) + 9
+      && (((state >> 75) & ((state & 0) + 31)) + (((state >> 75) >> 5) & ((state & 0) + 15))) <= (state & 0) + 31
+      && ((((state >> 75) >> 9) & ((state & 0) + 31)) + (((state >> 75) >> 14) & ((state & 0) + 15))) <= (state & 0) + 31
+  ens ret == spec_wave4_u128(r_vec, y_vec, state) {
+  let c0: u128 = r_vec & 0;
+  let m25: u128 = c0 + 33554431;
+  let o0: u128 = cell_u128(r_vec, y_vec, state & m25);
+  let o1: u128 = cell_u128(r_vec >> 4, y_vec >> 4, (state >> 25) & m25);
+  let o2: u128 = cell_u128(r_vec >> 8, y_vec >> 8, (state >> 50) & m25);
+  let o3: u128 = cell_u128(r_vec >> 12, y_vec >> 12, (state >> 75) & m25);
+  o0 ^ (o1 << 25) ^ (o2 << 50) ^ (o3 << 75)
+}

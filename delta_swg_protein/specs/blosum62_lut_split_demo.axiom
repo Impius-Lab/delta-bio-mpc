@@ -1,0 +1,401 @@
+mod blosum62_lut_split_demo
+
+fn spec_b62_row_0(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 8 } else { if b == (c0 + 1) then { c0 + 3 } else { if b == (c0 + 2) then { c0 + 2 } else { if b == (c0 + 3) then { c0 + 2 } else { if b == (c0 + 4) then { c0 + 4 } else { if b == (c0 + 5) then { c0 + 3 } else { if b == (c0 + 6) then { c0 + 3 } else { if b == (c0 + 7) then { c0 + 4 } else { if b == (c0 + 8) then { c0 + 2 } else { if b == (c0 + 9) then { c0 + 3 } else { if b == (c0 + 10) then { c0 + 3 } else { if b == (c0 + 11) then { c0 + 3 } else { if b == (c0 + 12) then { c0 + 3 } else { if b == (c0 + 13) then { c0 + 2 } else { if b == (c0 + 14) then { c0 + 3 } else { if b == (c0 + 15) then { c0 + 5 } else { if b == (c0 + 16) then { c0 + 4 } else { if b == (c0 + 17) then { c0 + 1 } else { if b == (c0 + 18) then { c0 + 2 } else { c0 + 4 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_1(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 3 } else { if b == (c0 + 1) then { c0 + 9 } else { if b == (c0 + 2) then { c0 + 4 } else { if b == (c0 + 3) then { c0 + 2 } else { if b == (c0 + 4) then { c0 + 1 } else { if b == (c0 + 5) then { c0 + 5 } else { if b == (c0 + 6) then { c0 + 4 } else { if b == (c0 + 7) then { c0 + 2 } else { if b == (c0 + 8) then { c0 + 4 } else { if b == (c0 + 9) then { c0 + 1 } else { if b == (c0 + 10) then { c0 + 2 } else { if b == (c0 + 11) then { c0 + 6 } else { if b == (c0 + 12) then { c0 + 3 } else { if b == (c0 + 13) then { c0 + 1 } else { if b == (c0 + 14) then { c0 + 2 } else { if b == (c0 + 15) then { c0 + 3 } else { if b == (c0 + 16) then { c0 + 3 } else { if b == (c0 + 17) then { c0 + 1 } else { if b == (c0 + 18) then { c0 + 2 } else { c0 + 1 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_2(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 2 } else { if b == (c0 + 1) then { c0 + 4 } else { if b == (c0 + 2) then { c0 + 10 } else { if b == (c0 + 3) then { c0 + 5 } else { if b == (c0 + 4) then { c0 + 1 } else { if b == (c0 + 5) then { c0 + 4 } else { if b == (c0 + 6) then { c0 + 4 } else { if b == (c0 + 7) then { c0 + 4 } else { if b == (c0 + 8) then { c0 + 5 } else { if b == (c0 + 9) then { c0 + 1 } else { if b == (c0 + 10) then { c0 + 1 } else { if b == (c0 + 11) then { c0 + 4 } else { if b == (c0 + 12) then { c0 + 2 } else { if b == (c0 + 13) then { c0 + 1 } else { if b == (c0 + 14) then { c0 + 2 } else { if b == (c0 + 15) then { c0 + 5 } else { if b == (c0 + 16) then { c0 + 4 } else { if b == (c0 + 17) then { c0 + 0 } else { if b == (c0 + 18) then { c0 + 2 } else { c0 + 1 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_3(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 2 } else { if b == (c0 + 1) then { c0 + 2 } else { if b == (c0 + 2) then { c0 + 5 } else { if b == (c0 + 3) then { c0 + 10 } else { if b == (c0 + 4) then { c0 + 1 } else { if b == (c0 + 5) then { c0 + 4 } else { if b == (c0 + 6) then { c0 + 6 } else { if b == (c0 + 7) then { c0 + 3 } else { if b == (c0 + 8) then { c0 + 3 } else { if b == (c0 + 9) then { c0 + 1 } else { if b == (c0 + 10) then { c0 + 0 } else { if b == (c0 + 11) then { c0 + 3 } else { if b == (c0 + 12) then { c0 + 1 } else { if b == (c0 + 13) then { c0 + 1 } else { if b == (c0 + 14) then { c0 + 3 } else { if b == (c0 + 15) then { c0 + 4 } else { if b == (c0 + 16) then { c0 + 3 } else { if b == (c0 + 17) then { c0 + 0 } else { if b == (c0 + 18) then { c0 + 1 } else { c0 + 1 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_4(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 4 } else { if b == (c0 + 1) then { c0 + 1 } else { if b == (c0 + 2) then { c0 + 1 } else { if b == (c0 + 3) then { c0 + 1 } else { if b == (c0 + 4) then { c0 + 13 } else { if b == (c0 + 5) then { c0 + 1 } else { if b == (c0 + 6) then { c0 + 0 } else { if b == (c0 + 7) then { c0 + 1 } else { if b == (c0 + 8) then { c0 + 1 } else { if b == (c0 + 9) then { c0 + 3 } else { if b == (c0 + 10) then { c0 + 3 } else { if b == (c0 + 11) then { c0 + 1 } else { if b == (c0 + 12) then { c0 + 3 } else { if b == (c0 + 13) then { c0 + 2 } else { if b == (c0 + 14) then { c0 + 1 } else { if b == (c0 + 15) then { c0 + 3 } else { if b == (c0 + 16) then { c0 + 3 } else { if b == (c0 + 17) then { c0 + 2 } else { if b == (c0 + 18) then { c0 + 2 } else { c0 + 3 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_5(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 3 } else { if b == (c0 + 1) then { c0 + 5 } else { if b == (c0 + 2) then { c0 + 4 } else { if b == (c0 + 3) then { c0 + 4 } else { if b == (c0 + 4) then { c0 + 1 } else { if b == (c0 + 5) then { c0 + 9 } else { if b == (c0 + 6) then { c0 + 6 } else { if b == (c0 + 7) then { c0 + 2 } else { if b == (c0 + 8) then { c0 + 4 } else { if b == (c0 + 9) then { c0 + 1 } else { if b == (c0 + 10) then { c0 + 2 } else { if b == (c0 + 11) then { c0 + 5 } else { if b == (c0 + 12) then { c0 + 4 } else { if b == (c0 + 13) then { c0 + 1 } else { if b == (c0 + 14) then { c0 + 3 } else { if b == (c0 + 15) then { c0 + 4 } else { if b == (c0 + 16) then { c0 + 3 } else { if b == (c0 + 17) then { c0 + 2 } else { if b == (c0 + 18) then { c0 + 3 } else { c0 + 2 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_6(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 3 } else { if b == (c0 + 1) then { c0 + 4 } else { if b == (c0 + 2) then { c0 + 4 } else { if b == (c0 + 3) then { c0 + 6 } else { if b == (c0 + 4) then { c0 + 0 } else { if b == (c0 + 5) then { c0 + 6 } else { if b == (c0 + 6) then { c0 + 9 } else { if b == (c0 + 7) then { c0 + 2 } else { if b == (c0 + 8) then { c0 + 4 } else { if b == (c0 + 9) then { c0 + 1 } else { if b == (c0 + 10) then { c0 + 1 } else { if b == (c0 + 11) then { c0 + 5 } else { if b == (c0 + 12) then { c0 + 2 } else { if b == (c0 + 13) then { c0 + 1 } else { if b == (c0 + 14) then { c0 + 3 } else { if b == (c0 + 15) then { c0 + 4 } else { if b == (c0 + 16) then { c0 + 3 } else { if b == (c0 + 17) then { c0 + 1 } else { if b == (c0 + 18) then { c0 + 2 } else { c0 + 2 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_7(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 4 } else { if b == (c0 + 1) then { c0 + 2 } else { if b == (c0 + 2) then { c0 + 4 } else { if b == (c0 + 3) then { c0 + 3 } else { if b == (c0 + 4) then { c0 + 1 } else { if b == (c0 + 5) then { c0 + 2 } else { if b == (c0 + 6) then { c0 + 2 } else { if b == (c0 + 7) then { c0 + 10 } else { if b == (c0 + 8) then { c0 + 2 } else { if b == (c0 + 9) then { c0 + 0 } else { if b == (c0 + 10) then { c0 + 0 } else { if b == (c0 + 11) then { c0 + 2 } else { if b == (c0 + 12) then { c0 + 1 } else { if b == (c0 + 13) then { c0 + 1 } else { if b == (c0 + 14) then { c0 + 2 } else { if b == (c0 + 15) then { c0 + 4 } else { if b == (c0 + 16) then { c0 + 2 } else { if b == (c0 + 17) then { c0 + 2 } else { if b == (c0 + 18) then { c0 + 1 } else { c0 + 1 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_8(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 2 } else { if b == (c0 + 1) then { c0 + 4 } else { if b == (c0 + 2) then { c0 + 5 } else { if b == (c0 + 3) then { c0 + 3 } else { if b == (c0 + 4) then { c0 + 1 } else { if b == (c0 + 5) then { c0 + 4 } else { if b == (c0 + 6) then { c0 + 4 } else { if b == (c0 + 7) then { c0 + 2 } else { if b == (c0 + 8) then { c0 + 12 } else { if b == (c0 + 9) then { c0 + 1 } else { if b == (c0 + 10) then { c0 + 1 } else { if b == (c0 + 11) then { c0 + 3 } else { if b == (c0 + 12) then { c0 + 2 } else { if b == (c0 + 13) then { c0 + 3 } else { if b == (c0 + 14) then { c0 + 2 } else { if b == (c0 + 15) then { c0 + 3 } else { if b == (c0 + 16) then { c0 + 2 } else { if b == (c0 + 17) then { c0 + 2 } else { if b == (c0 + 18) then { c0 + 6 } else { c0 + 1 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_9(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 3 } else { if b == (c0 + 1) then { c0 + 1 } else { if b == (c0 + 2) then { c0 + 1 } else { if b == (c0 + 3) then { c0 + 1 } else { if b == (c0 + 4) then { c0 + 3 } else { if b == (c0 + 5) then { c0 + 1 } else { if b == (c0 + 6) then { c0 + 1 } else { if b == (c0 + 7) then { c0 + 0 } else { if b == (c0 + 8) then { c0 + 1 } else { if b == (c0 + 9) then { c0 + 8 } else { if b == (c0 + 10) then { c0 + 6 } else { if b == (c0 + 11) then { c0 + 1 } else { if b == (c0 + 12) then { c0 + 5 } else { if b == (c0 + 13) then { c0 + 4 } else { if b == (c0 + 14) then { c0 + 1 } else { if b == (c0 + 15) then { c0 + 2 } else { if b == (c0 + 16) then { c0 + 3 } else { if b == (c0 + 17) then { c0 + 1 } else { if b == (c0 + 18) then { c0 + 3 } else { c0 + 7 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_10(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 3 } else { if b == (c0 + 1) then { c0 + 2 } else { if b == (c0 + 2) then { c0 + 1 } else { if b == (c0 + 3) then { c0 + 0 } else { if b == (c0 + 4) then { c0 + 3 } else { if b == (c0 + 5) then { c0 + 2 } else { if b == (c0 + 6) then { c0 + 1 } else { if b == (c0 + 7) then { c0 + 0 } else { if b == (c0 + 8) then { c0 + 1 } else { if b == (c0 + 9) then { c0 + 6 } else { if b == (c0 + 10) then { c0 + 8 } else { if b == (c0 + 11) then { c0 + 2 } else { if b == (c0 + 12) then { c0 + 6 } else { if b == (c0 + 13) then { c0 + 4 } else { if b == (c0 + 14) then { c0 + 1 } else { if b == (c0 + 15) then { c0 + 2 } else { if b == (c0 + 16) then { c0 + 3 } else { if b == (c0 + 17) then { c0 + 2 } else { if b == (c0 + 18) then { c0 + 3 } else { c0 + 5 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_11(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 3 } else { if b == (c0 + 1) then { c0 + 6 } else { if b == (c0 + 2) then { c0 + 4 } else { if b == (c0 + 3) then { c0 + 3 } else { if b == (c0 + 4) then { c0 + 1 } else { if b == (c0 + 5) then { c0 + 5 } else { if b == (c0 + 6) then { c0 + 5 } else { if b == (c0 + 7) then { c0 + 2 } else { if b == (c0 + 8) then { c0 + 3 } else { if b == (c0 + 9) then { c0 + 1 } else { if b == (c0 + 10) then { c0 + 2 } else { if b == (c0 + 11) then { c0 + 9 } else { if b == (c0 + 12) then { c0 + 3 } else { if b == (c0 + 13) then { c0 + 1 } else { if b == (c0 + 14) then { c0 + 3 } else { if b == (c0 + 15) then { c0 + 4 } else { if b == (c0 + 16) then { c0 + 3 } else { if b == (c0 + 17) then { c0 + 1 } else { if b == (c0 + 18) then { c0 + 2 } else { c0 + 2 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_12(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 3 } else { if b == (c0 + 1) then { c0 + 3 } else { if b == (c0 + 2) then { c0 + 2 } else { if b == (c0 + 3) then { c0 + 1 } else { if b == (c0 + 4) then { c0 + 3 } else { if b == (c0 + 5) then { c0 + 4 } else { if b == (c0 + 6) then { c0 + 2 } else { if b == (c0 + 7) then { c0 + 1 } else { if b == (c0 + 8) then { c0 + 2 } else { if b == (c0 + 9) then { c0 + 5 } else { if b == (c0 + 10) then { c0 + 6 } else { if b == (c0 + 11) then { c0 + 3 } else { if b == (c0 + 12) then { c0 + 9 } else { if b == (c0 + 13) then { c0 + 4 } else { if b == (c0 + 14) then { c0 + 2 } else { if b == (c0 + 15) then { c0 + 3 } else { if b == (c0 + 16) then { c0 + 3 } else { if b == (c0 + 17) then { c0 + 3 } else { if b == (c0 + 18) then { c0 + 3 } else { c0 + 5 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_13(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 2 } else { if b == (c0 + 1) then { c0 + 1 } else { if b == (c0 + 2) then { c0 + 1 } else { if b == (c0 + 3) then { c0 + 1 } else { if b == (c0 + 4) then { c0 + 2 } else { if b == (c0 + 5) then { c0 + 1 } else { if b == (c0 + 6) then { c0 + 1 } else { if b == (c0 + 7) then { c0 + 1 } else { if b == (c0 + 8) then { c0 + 3 } else { if b == (c0 + 9) then { c0 + 4 } else { if b == (c0 + 10) then { c0 + 4 } else { if b == (c0 + 11) then { c0 + 1 } else { if b == (c0 + 12) then { c0 + 4 } else { if b == (c0 + 13) then { c0 + 10 } else { if b == (c0 + 14) then { c0 + 0 } else { if b == (c0 + 15) then { c0 + 2 } else { if b == (c0 + 16) then { c0 + 2 } else { if b == (c0 + 17) then { c0 + 5 } else { if b == (c0 + 18) then { c0 + 7 } else { c0 + 3 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_14(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 3 } else { if b == (c0 + 1) then { c0 + 2 } else { if b == (c0 + 2) then { c0 + 2 } else { if b == (c0 + 3) then { c0 + 3 } else { if b == (c0 + 4) then { c0 + 1 } else { if b == (c0 + 5) then { c0 + 3 } else { if b == (c0 + 6) then { c0 + 3 } else { if b == (c0 + 7) then { c0 + 2 } else { if b == (c0 + 8) then { c0 + 2 } else { if b == (c0 + 9) then { c0 + 1 } else { if b == (c0 + 10) then { c0 + 1 } else { if b == (c0 + 11) then { c0 + 3 } else { if b == (c0 + 12) then { c0 + 2 } else { if b == (c0 + 13) then { c0 + 0 } else { if b == (c0 + 14) then { c0 + 11 } else { if b == (c0 + 15) then { c0 + 3 } else { if b == (c0 + 16) then { c0 + 3 } else { if b == (c0 + 17) then { c0 + 0 } else { if b == (c0 + 18) then { c0 + 1 } else { c0 + 2 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_15(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 5 } else { if b == (c0 + 1) then { c0 + 3 } else { if b == (c0 + 2) then { c0 + 5 } else { if b == (c0 + 3) then { c0 + 4 } else { if b == (c0 + 4) then { c0 + 3 } else { if b == (c0 + 5) then { c0 + 4 } else { if b == (c0 + 6) then { c0 + 4 } else { if b == (c0 + 7) then { c0 + 4 } else { if b == (c0 + 8) then { c0 + 3 } else { if b == (c0 + 9) then { c0 + 2 } else { if b == (c0 + 10) then { c0 + 2 } else { if b == (c0 + 11) then { c0 + 4 } else { if b == (c0 + 12) then { c0 + 3 } else { if b == (c0 + 13) then { c0 + 2 } else { if b == (c0 + 14) then { c0 + 3 } else { if b == (c0 + 15) then { c0 + 8 } else { if b == (c0 + 16) then { c0 + 5 } else { if b == (c0 + 17) then { c0 + 1 } else { if b == (c0 + 18) then { c0 + 2 } else { c0 + 2 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_16(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 4 } else { if b == (c0 + 1) then { c0 + 3 } else { if b == (c0 + 2) then { c0 + 4 } else { if b == (c0 + 3) then { c0 + 3 } else { if b == (c0 + 4) then { c0 + 3 } else { if b == (c0 + 5) then { c0 + 3 } else { if b == (c0 + 6) then { c0 + 3 } else { if b == (c0 + 7) then { c0 + 2 } else { if b == (c0 + 8) then { c0 + 2 } else { if b == (c0 + 9) then { c0 + 3 } else { if b == (c0 + 10) then { c0 + 3 } else { if b == (c0 + 11) then { c0 + 3 } else { if b == (c0 + 12) then { c0 + 3 } else { if b == (c0 + 13) then { c0 + 2 } else { if b == (c0 + 14) then { c0 + 3 } else { if b == (c0 + 15) then { c0 + 5 } else { if b == (c0 + 16) then { c0 + 9 } else { if b == (c0 + 17) then { c0 + 2 } else { if b == (c0 + 18) then { c0 + 2 } else { c0 + 4 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_17(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 1 } else { if b == (c0 + 1) then { c0 + 1 } else { if b == (c0 + 2) then { c0 + 0 } else { if b == (c0 + 3) then { c0 + 0 } else { if b == (c0 + 4) then { c0 + 2 } else { if b == (c0 + 5) then { c0 + 2 } else { if b == (c0 + 6) then { c0 + 1 } else { if b == (c0 + 7) then { c0 + 2 } else { if b == (c0 + 8) then { c0 + 2 } else { if b == (c0 + 9) then { c0 + 1 } else { if b == (c0 + 10) then { c0 + 2 } else { if b == (c0 + 11) then { c0 + 1 } else { if b == (c0 + 12) then { c0 + 3 } else { if b == (c0 + 13) then { c0 + 5 } else { if b == (c0 + 14) then { c0 + 0 } else { if b == (c0 + 15) then { c0 + 1 } else { if b == (c0 + 16) then { c0 + 2 } else { if b == (c0 + 17) then { c0 + 15 } else { if b == (c0 + 18) then { c0 + 6 } else { c0 + 1 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_18(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 2 } else { if b == (c0 + 1) then { c0 + 2 } else { if b == (c0 + 2) then { c0 + 2 } else { if b == (c0 + 3) then { c0 + 1 } else { if b == (c0 + 4) then { c0 + 2 } else { if b == (c0 + 5) then { c0 + 3 } else { if b == (c0 + 6) then { c0 + 2 } else { if b == (c0 + 7) then { c0 + 1 } else { if b == (c0 + 8) then { c0 + 6 } else { if b == (c0 + 9) then { c0 + 3 } else { if b == (c0 + 10) then { c0 + 3 } else { if b == (c0 + 11) then { c0 + 2 } else { if b == (c0 + 12) then { c0 + 3 } else { if b == (c0 + 13) then { c0 + 7 } else { if b == (c0 + 14) then { c0 + 1 } else { if b == (c0 + 15) then { c0 + 2 } else { if b == (c0 + 16) then { c0 + 2 } else { if b == (c0 + 17) then { c0 + 6 } else { if b == (c0 + 18) then { c0 + 11 } else { c0 + 3 } } } } } } } } } } } } } } } } } } }
+}
+fn spec_b62_row_19(b: u8) -> u8 with [pure] {
+  let c0: u8 = b & 0;
+  if b == (c0 + 0) then { c0 + 4 } else { if b == (c0 + 1) then { c0 + 1 } else { if b == (c0 + 2) then { c0 + 1 } else { if b == (c0 + 3) then { c0 + 1 } else { if b == (c0 + 4) then { c0 + 3 } else { if b == (c0 + 5) then { c0 + 2 } else { if b == (c0 + 6) then { c0 + 2 } else { if b == (c0 + 7) then { c0 + 1 } else { if b == (c0 + 8) then { c0 + 1 } else { if b == (c0 + 9) then { c0 + 7 } else { if b == (c0 + 10) then { c0 + 5 } else { if b == (c0 + 11) then { c0 + 2 } else { if b == (c0 + 12) then { c0 + 5 } else { if b == (c0 + 13) then { c0 + 3 } else { if b == (c0 + 14) then { c0 + 2 } else { if b == (c0 + 15) then { c0 + 2 } else { if b == (c0 + 16) then { c0 + 4 } else { if b == (c0 + 17) then { c0 + 1 } else { if b == (c0 + 18) then { c0 + 3 } else { c0 + 8 } } } } } } } } } } } } } } } } } } }
+}
+
+fn spec_blosum62_shifted(a: u8, b: u8) -> u8 with [pure] {
+  let c0: u8 = a & 0;
+  if a == (c0 + 0) then { spec_b62_row_0(b) } else { if a == (c0 + 1) then { spec_b62_row_1(b) } else { if a == (c0 + 2) then { spec_b62_row_2(b) } else { if a == (c0 + 3) then { spec_b62_row_3(b) } else { if a == (c0 + 4) then { spec_b62_row_4(b) } else { if a == (c0 + 5) then { spec_b62_row_5(b) } else { if a == (c0 + 6) then { spec_b62_row_6(b) } else { if a == (c0 + 7) then { spec_b62_row_7(b) } else { if a == (c0 + 8) then { spec_b62_row_8(b) } else { if a == (c0 + 9) then { spec_b62_row_9(b) } else { if a == (c0 + 10) then { spec_b62_row_10(b) } else { if a == (c0 + 11) then { spec_b62_row_11(b) } else { if a == (c0 + 12) then { spec_b62_row_12(b) } else { if a == (c0 + 13) then { spec_b62_row_13(b) } else { if a == (c0 + 14) then { spec_b62_row_14(b) } else { if a == (c0 + 15) then { spec_b62_row_15(b) } else { if a == (c0 + 16) then { spec_b62_row_16(b) } else { if a == (c0 + 17) then { spec_b62_row_17(b) } else { if a == (c0 + 18) then { spec_b62_row_18(b) } else { spec_b62_row_19(b) } } } } } } } } } } } } } } } } } } }
+}
+
+// @party(a:0, b:1)
+// Exact 20x20 -> 4b shifted BLOSUM62+4 lookup table factorized over GF(2) into rank [18,18,18,18] = 72 joint ANDs!
+// AXIOM v12.0.1 --mpc-split offloads ALL a-decoding ANDs to L0.bristol and ALL b-decoding ANDs to L1.bristol,
+// leaving EXACTLY 72 depth-1 bilinear ANDs in joint.bristol!
+fn blosum62_lut_split_demo(a: u8 @party0, b: u8 @party1) -> u8 with [pure]
+  req a <= (a & 0) + 19 && b <= (b & 0) + 19
+  ens ret == spec_blosum62_shifted(a, b) {
+  let c0: u8 = a & 0;
+  let c1: u8 = c0 + 1;
+  let pa_b0: u8 = a & c1;
+  let pa_b1: u8 = (a >> 1) & c1;
+  let pa_b2: u8 = (a >> 2) & c1;
+  let pa_b3: u8 = (a >> 3) & c1;
+  let pa_b4: u8 = (a >> 4) & c1;
+  let pa_n0: u8 = pa_b0 ^ c1;
+  let pa_n1: u8 = pa_b1 ^ c1;
+  let pa_n2: u8 = pa_b2 ^ c1;
+  let pa_n3: u8 = pa_b3 ^ c1;
+  let pa_n4: u8 = pa_b4 ^ c1;
+  let pa_lo0: u8 = pa_n1 & pa_n0;
+  let pa_lo1: u8 = pa_n1 & pa_b0;
+  let pa_lo2: u8 = pa_b1 & pa_n0;
+  let pa_lo3: u8 = pa_b1 & pa_b0;
+  let pa_hi0: u8 = (pa_n4 & pa_n3) & pa_n2;
+  let pa_hi1: u8 = (pa_n4 & pa_n3) & pa_b2;
+  let pa_hi2: u8 = (pa_n4 & pa_b3) & pa_n2;
+  let pa_hi3: u8 = (pa_n4 & pa_b3) & pa_b2;
+  let pa_hi4: u8 = pa_b4;
+  let pa_oh0: u8 = pa_hi0 & pa_lo0;
+  let pa_oh1: u8 = pa_hi0 & pa_lo1;
+  let pa_oh2: u8 = pa_hi0 & pa_lo2;
+  let pa_oh3: u8 = pa_hi0 & pa_lo3;
+  let pa_oh4: u8 = pa_hi1 & pa_lo0;
+  let pa_oh5: u8 = pa_hi1 & pa_lo1;
+  let pa_oh6: u8 = pa_hi1 & pa_lo2;
+  let pa_oh7: u8 = pa_hi1 & pa_lo3;
+  let pa_oh8: u8 = pa_hi2 & pa_lo0;
+  let pa_oh9: u8 = pa_hi2 & pa_lo1;
+  let pa_oh10: u8 = pa_hi2 & pa_lo2;
+  let pa_oh11: u8 = pa_hi2 & pa_lo3;
+  let pa_oh12: u8 = pa_hi3 & pa_lo0;
+  let pa_oh13: u8 = pa_hi3 & pa_lo1;
+  let pa_oh14: u8 = pa_hi3 & pa_lo2;
+  let pa_oh15: u8 = pa_hi3 & pa_lo3;
+  let pa_oh16: u8 = pa_hi4 & pa_lo0;
+  let pa_oh17: u8 = pa_hi4 & pa_lo1;
+  let pa_oh18: u8 = pa_hi4 & pa_lo2;
+  let pa_oh19: u8 = pa_hi4 & pa_lo3;
+  let pb_b0: u8 = b & c1;
+  let pb_b1: u8 = (b >> 1) & c1;
+  let pb_b2: u8 = (b >> 2) & c1;
+  let pb_b3: u8 = (b >> 3) & c1;
+  let pb_b4: u8 = (b >> 4) & c1;
+  let pb_n0: u8 = pb_b0 ^ c1;
+  let pb_n1: u8 = pb_b1 ^ c1;
+  let pb_n2: u8 = pb_b2 ^ c1;
+  let pb_n3: u8 = pb_b3 ^ c1;
+  let pb_n4: u8 = pb_b4 ^ c1;
+  let pb_lo0: u8 = pb_n1 & pb_n0;
+  let pb_lo1: u8 = pb_n1 & pb_b0;
+  let pb_lo2: u8 = pb_b1 & pb_n0;
+  let pb_lo3: u8 = pb_b1 & pb_b0;
+  let pb_hi0: u8 = (pb_n4 & pb_n3) & pb_n2;
+  let pb_hi1: u8 = (pb_n4 & pb_n3) & pb_b2;
+  let pb_hi2: u8 = (pb_n4 & pb_b3) & pb_n2;
+  let pb_hi3: u8 = (pb_n4 & pb_b3) & pb_b2;
+  let pb_hi4: u8 = pb_b4;
+  let pb_oh0: u8 = pb_hi0 & pb_lo0;
+  let pb_oh1: u8 = pb_hi0 & pb_lo1;
+  let pb_oh2: u8 = pb_hi0 & pb_lo2;
+  let pb_oh3: u8 = pb_hi0 & pb_lo3;
+  let pb_oh4: u8 = pb_hi1 & pb_lo0;
+  let pb_oh5: u8 = pb_hi1 & pb_lo1;
+  let pb_oh6: u8 = pb_hi1 & pb_lo2;
+  let pb_oh7: u8 = pb_hi1 & pb_lo3;
+  let pb_oh8: u8 = pb_hi2 & pb_lo0;
+  let pb_oh9: u8 = pb_hi2 & pb_lo1;
+  let pb_oh10: u8 = pb_hi2 & pb_lo2;
+  let pb_oh11: u8 = pb_hi2 & pb_lo3;
+  let pb_oh12: u8 = pb_hi3 & pb_lo0;
+  let pb_oh13: u8 = pb_hi3 & pb_lo1;
+  let pb_oh14: u8 = pb_hi3 & pb_lo2;
+  let pb_oh15: u8 = pb_hi3 & pb_lo3;
+  let pb_oh16: u8 = pb_hi4 & pb_lo0;
+  let pb_oh17: u8 = pb_hi4 & pb_lo1;
+  let pb_oh18: u8 = pb_hi4 & pb_lo2;
+  let pb_oh19: u8 = pb_hi4 & pb_lo3;
+  let u_0_0: u8 = pa_oh1 ^ pa_oh5 ^ pa_oh6 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh12 ^ pa_oh14 ^ pa_oh15 ^ pa_oh17;
+  let v_0_0: u8 = pb_oh0;
+  let p_0_0: u8 = u_0_0 & v_0_0;
+  let u_0_1: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh4 ^ pa_oh5 ^ pa_oh9 ^ pa_oh12 ^ pa_oh13 ^ pa_oh15 ^ pa_oh16 ^ pa_oh17 ^ pa_oh19;
+  let v_0_1: u8 = pb_oh1;
+  let p_0_1: u8 = u_0_1 & v_0_1;
+  let u_0_2: u8 = pa_oh3 ^ pa_oh4 ^ pa_oh8 ^ pa_oh9 ^ pa_oh10 ^ pa_oh13 ^ pa_oh15 ^ pa_oh19;
+  let v_0_2: u8 = pb_oh2;
+  let p_0_2: u8 = u_0_2 & v_0_2;
+  let u_0_3: u8 = pa_oh2 ^ pa_oh4 ^ pa_oh7 ^ pa_oh8 ^ pa_oh9 ^ pa_oh11 ^ pa_oh12 ^ pa_oh13 ^ pa_oh14 ^ pa_oh16 ^ pa_oh18 ^ pa_oh19;
+  let v_0_3: u8 = pb_oh3;
+  let p_0_3: u8 = u_0_3 & v_0_3;
+  let u_0_4: u8 = pa_oh1 ^ pa_oh2 ^ pa_oh3 ^ pa_oh4 ^ pa_oh5 ^ pa_oh7 ^ pa_oh8 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh12 ^ pa_oh14 ^ pa_oh15 ^ pa_oh16 ^ pa_oh19;
+  let v_0_4: u8 = pb_oh4;
+  let p_0_4: u8 = u_0_4 & v_0_4;
+  let u_0_5: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh4 ^ pa_oh5 ^ pa_oh9 ^ pa_oh11 ^ pa_oh13 ^ pa_oh14 ^ pa_oh16 ^ pa_oh18;
+  let v_0_5: u8 = pb_oh5;
+  let p_0_5: u8 = u_0_5 & v_0_5;
+  let u_0_6: u8 = pa_oh0 ^ pa_oh6 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh13 ^ pa_oh14 ^ pa_oh16 ^ pa_oh17;
+  let v_0_6: u8 = pb_oh6 ^ pb_oh18;
+  let p_0_6: u8 = u_0_6 & v_0_6;
+  let u_0_7: u8 = pa_oh3 ^ pa_oh4 ^ pa_oh12 ^ pa_oh13 ^ pa_oh18 ^ pa_oh19;
+  let v_0_7: u8 = pb_oh7 ^ pb_oh18;
+  let p_0_7: u8 = u_0_7 & v_0_7;
+  let u_0_8: u8 = pa_oh2 ^ pa_oh3 ^ pa_oh4 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh13 ^ pa_oh15 ^ pa_oh19;
+  let v_0_8: u8 = pb_oh8 ^ pb_oh19;
+  let p_0_8: u8 = u_0_8 & v_0_8;
+  let u_0_9: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh2 ^ pa_oh3 ^ pa_oh4 ^ pa_oh5 ^ pa_oh6 ^ pa_oh8 ^ pa_oh11 ^ pa_oh12 ^ pa_oh14 ^ pa_oh16 ^ pa_oh17 ^ pa_oh18 ^ pa_oh19;
+  let v_0_9: u8 = pb_oh9 ^ pb_oh18;
+  let p_0_9: u8 = u_0_9 & v_0_9;
+  let u_0_10: u8 = pa_oh0 ^ pa_oh2 ^ pa_oh4 ^ pa_oh6 ^ pa_oh8 ^ pa_oh14 ^ pa_oh16 ^ pa_oh18 ^ pa_oh19;
+  let v_0_10: u8 = pb_oh10 ^ pb_oh18 ^ pb_oh19;
+  let p_0_10: u8 = u_0_10 & v_0_10;
+  let u_0_11: u8 = pa_oh0 ^ pa_oh3 ^ pa_oh4 ^ pa_oh5 ^ pa_oh6 ^ pa_oh8 ^ pa_oh9 ^ pa_oh11 ^ pa_oh12 ^ pa_oh13 ^ pa_oh14 ^ pa_oh16 ^ pa_oh17;
+  let v_0_11: u8 = pb_oh11 ^ pb_oh19;
+  let p_0_11: u8 = u_0_11 & v_0_11;
+  let u_0_12: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh3 ^ pa_oh4 ^ pa_oh7 ^ pa_oh9 ^ pa_oh11 ^ pa_oh12 ^ pa_oh15 ^ pa_oh16 ^ pa_oh17 ^ pa_oh18 ^ pa_oh19;
+  let v_0_12: u8 = pb_oh12 ^ pb_oh18;
+  let p_0_12: u8 = u_0_12 & v_0_12;
+  let u_0_13: u8 = pa_oh1 ^ pa_oh2 ^ pa_oh3 ^ pa_oh5 ^ pa_oh6 ^ pa_oh7 ^ pa_oh8 ^ pa_oh11 ^ pa_oh17 ^ pa_oh18 ^ pa_oh19;
+  let v_0_13: u8 = pb_oh13 ^ pb_oh19;
+  let p_0_13: u8 = u_0_13 & v_0_13;
+  let u_0_14: u8 = pa_oh0 ^ pa_oh3 ^ pa_oh4 ^ pa_oh5 ^ pa_oh6 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh14 ^ pa_oh15 ^ pa_oh16 ^ pa_oh18;
+  let v_0_14: u8 = pb_oh14 ^ pb_oh18 ^ pb_oh19;
+  let p_0_14: u8 = u_0_14 & v_0_14;
+  let u_0_15: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh2 ^ pa_oh4 ^ pa_oh8 ^ pa_oh12 ^ pa_oh14 ^ pa_oh16 ^ pa_oh17;
+  let v_0_15: u8 = pb_oh15;
+  let p_0_15: u8 = u_0_15 & v_0_15;
+  let u_0_16: u8 = pa_oh1 ^ pa_oh3 ^ pa_oh4 ^ pa_oh5 ^ pa_oh6 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh12 ^ pa_oh14 ^ pa_oh15 ^ pa_oh16;
+  let v_0_16: u8 = pb_oh16 ^ pb_oh18 ^ pb_oh19;
+  let p_0_16: u8 = u_0_16 & v_0_16;
+  let u_0_17: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh6 ^ pa_oh9 ^ pa_oh11 ^ pa_oh12 ^ pa_oh13 ^ pa_oh15 ^ pa_oh17 ^ pa_oh19;
+  let v_0_17: u8 = pb_oh17 ^ pb_oh18 ^ pb_oh19;
+  let p_0_17: u8 = u_0_17 & v_0_17;
+  let y0: u8 = p_0_0 ^ p_0_1 ^ p_0_2 ^ p_0_3 ^ p_0_4 ^ p_0_5 ^ p_0_6 ^ p_0_7 ^ p_0_8 ^ p_0_9 ^ p_0_10 ^ p_0_11 ^ p_0_12 ^ p_0_13 ^ p_0_14 ^ p_0_15 ^ p_0_16 ^ p_0_17;
+  let u_1_0: u8 = pa_oh2 ^ pa_oh3 ^ pa_oh8 ^ pa_oh13 ^ pa_oh15 ^ pa_oh17 ^ pa_oh18;
+  let v_1_0: u8 = pb_oh0 ^ pb_oh16 ^ pb_oh19;
+  let p_1_0: u8 = u_1_0 & v_1_0;
+  let u_1_1: u8 = pa_oh1 ^ pa_oh3 ^ pa_oh4 ^ pa_oh5 ^ pa_oh7 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh13 ^ pa_oh14 ^ pa_oh17 ^ pa_oh18 ^ pa_oh19;
+  let v_1_1: u8 = pb_oh1 ^ pb_oh16;
+  let p_1_1: u8 = u_1_1 & v_1_1;
+  let u_1_2: u8 = pa_oh0 ^ pa_oh2 ^ pa_oh3 ^ pa_oh4 ^ pa_oh8 ^ pa_oh9 ^ pa_oh10 ^ pa_oh12 ^ pa_oh13 ^ pa_oh14 ^ pa_oh15 ^ pa_oh18 ^ pa_oh19;
+  let v_1_2: u8 = pb_oh2 ^ pb_oh16;
+  let p_1_2: u8 = u_1_2 & v_1_2;
+  let u_1_3: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh2 ^ pa_oh3 ^ pa_oh4 ^ pa_oh6 ^ pa_oh9 ^ pa_oh12 ^ pa_oh13 ^ pa_oh18 ^ pa_oh19;
+  let v_1_3: u8 = pb_oh3;
+  let p_1_3: u8 = u_1_3 & v_1_3;
+  let u_1_4: u8 = pa_oh1 ^ pa_oh2 ^ pa_oh3 ^ pa_oh4 ^ pa_oh5 ^ pa_oh7 ^ pa_oh8 ^ pa_oh11 ^ pa_oh13 ^ pa_oh14 ^ pa_oh17 ^ pa_oh18;
+  let v_1_4: u8 = pb_oh4 ^ pb_oh16;
+  let p_1_4: u8 = u_1_4 & v_1_4;
+  let u_1_5: u8 = pa_oh1 ^ pa_oh4 ^ pa_oh5 ^ pa_oh6 ^ pa_oh7 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh13 ^ pa_oh17 ^ pa_oh19;
+  let v_1_5: u8 = pb_oh5;
+  let p_1_5: u8 = u_1_5 & v_1_5;
+  let u_1_6: u8 = pa_oh3 ^ pa_oh5 ^ pa_oh6 ^ pa_oh7 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh12 ^ pa_oh13 ^ pa_oh17 ^ pa_oh18 ^ pa_oh19;
+  let v_1_6: u8 = pb_oh6 ^ pb_oh19;
+  let p_1_6: u8 = u_1_6 & v_1_6;
+  let u_1_7: u8 = pa_oh1 ^ pa_oh4 ^ pa_oh5 ^ pa_oh6 ^ pa_oh7 ^ pa_oh8 ^ pa_oh11 ^ pa_oh12 ^ pa_oh13 ^ pa_oh14 ^ pa_oh16 ^ pa_oh17 ^ pa_oh18 ^ pa_oh19;
+  let v_1_7: u8 = pb_oh7;
+  let p_1_7: u8 = u_1_7 & v_1_7;
+  let u_1_8: u8 = pa_oh0 ^ pa_oh2 ^ pa_oh4 ^ pa_oh7 ^ pa_oh9 ^ pa_oh10 ^ pa_oh12 ^ pa_oh14 ^ pa_oh16 ^ pa_oh17 ^ pa_oh18 ^ pa_oh19;
+  let v_1_8: u8 = pb_oh8 ^ pb_oh16;
+  let p_1_8: u8 = u_1_8 & v_1_8;
+  let u_1_9: u8 = pa_oh1 ^ pa_oh2 ^ pa_oh3 ^ pa_oh5 ^ pa_oh6 ^ pa_oh8 ^ pa_oh10 ^ pa_oh11 ^ pa_oh12 ^ pa_oh14 ^ pa_oh15 ^ pa_oh17;
+  let v_1_9: u8 = pb_oh9 ^ pb_oh16;
+  let p_1_9: u8 = u_1_9 & v_1_9;
+  let u_1_10: u8 = pa_oh1 ^ pa_oh2 ^ pa_oh5 ^ pa_oh6 ^ pa_oh8 ^ pa_oh9 ^ pa_oh11 ^ pa_oh12 ^ pa_oh14 ^ pa_oh15 ^ pa_oh17 ^ pa_oh19;
+  let v_1_10: u8 = pb_oh10 ^ pb_oh16 ^ pb_oh19;
+  let p_1_10: u8 = u_1_10 & v_1_10;
+  let u_1_11: u8 = pa_oh1 ^ pa_oh4 ^ pa_oh5 ^ pa_oh6 ^ pa_oh7 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh13 ^ pa_oh17 ^ pa_oh18 ^ pa_oh19;
+  let v_1_11: u8 = pb_oh11 ^ pb_oh16;
+  let p_1_11: u8 = u_1_11 & v_1_11;
+  let u_1_12: u8 = pa_oh2 ^ pa_oh3 ^ pa_oh6 ^ pa_oh7 ^ pa_oh8 ^ pa_oh9 ^ pa_oh10 ^ pa_oh12 ^ pa_oh14 ^ pa_oh19;
+  let v_1_12: u8 = pb_oh12;
+  let p_1_12: u8 = u_1_12 & v_1_12;
+  let u_1_13: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh2 ^ pa_oh3 ^ pa_oh4 ^ pa_oh5 ^ pa_oh6 ^ pa_oh7 ^ pa_oh11 ^ pa_oh13 ^ pa_oh15 ^ pa_oh16 ^ pa_oh17;
+  let v_1_13: u8 = pb_oh13 ^ pb_oh16 ^ pb_oh19;
+  let p_1_13: u8 = u_1_13 & v_1_13;
+  let u_1_14: u8 = pa_oh1 ^ pa_oh2 ^ pa_oh4 ^ pa_oh7 ^ pa_oh8 ^ pa_oh9 ^ pa_oh10 ^ pa_oh12 ^ pa_oh18 ^ pa_oh19;
+  let v_1_14: u8 = pb_oh14 ^ pb_oh19;
+  let p_1_14: u8 = u_1_14 & v_1_14;
+  let u_1_15: u8 = pa_oh0 ^ pa_oh2 ^ pa_oh9 ^ pa_oh10 ^ pa_oh13 ^ pa_oh16 ^ pa_oh17 ^ pa_oh18 ^ pa_oh19;
+  let v_1_15: u8 = pb_oh15 ^ pb_oh16 ^ pb_oh19;
+  let p_1_15: u8 = u_1_15 & v_1_15;
+  let u_1_16: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh4 ^ pa_oh5 ^ pa_oh6 ^ pa_oh7 ^ pa_oh8 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh13 ^ pa_oh15 ^ pa_oh16 ^ pa_oh18 ^ pa_oh19;
+  let v_1_16: u8 = pb_oh17;
+  let p_1_16: u8 = u_1_16 & v_1_16;
+  let u_1_17: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh2 ^ pa_oh3 ^ pa_oh4 ^ pa_oh6 ^ pa_oh7 ^ pa_oh8 ^ pa_oh11 ^ pa_oh14 ^ pa_oh15 ^ pa_oh16 ^ pa_oh17;
+  let v_1_17: u8 = pb_oh18;
+  let p_1_17: u8 = u_1_17 & v_1_17;
+  let y1: u8 = p_1_0 ^ p_1_1 ^ p_1_2 ^ p_1_3 ^ p_1_4 ^ p_1_5 ^ p_1_6 ^ p_1_7 ^ p_1_8 ^ p_1_9 ^ p_1_10 ^ p_1_11 ^ p_1_12 ^ p_1_13 ^ p_1_14 ^ p_1_15 ^ p_1_16 ^ p_1_17;
+  let u_2_0: u8 = pa_oh4 ^ pa_oh7 ^ pa_oh15 ^ pa_oh16 ^ pa_oh19;
+  let v_2_0: u8 = pb_oh0 ^ pb_oh17;
+  let p_2_0: u8 = u_2_0 & v_2_0;
+  let u_2_1: u8 = pa_oh2 ^ pa_oh5 ^ pa_oh6 ^ pa_oh8 ^ pa_oh11;
+  let v_2_1: u8 = pb_oh1;
+  let p_2_1: u8 = u_2_1 & v_2_1;
+  let u_2_2: u8 = pa_oh1 ^ pa_oh3 ^ pa_oh5 ^ pa_oh6 ^ pa_oh7 ^ pa_oh8 ^ pa_oh11 ^ pa_oh15 ^ pa_oh16;
+  let v_2_2: u8 = pb_oh2 ^ pb_oh17;
+  let p_2_2: u8 = u_2_2 & v_2_2;
+  let u_2_3: u8 = pa_oh2 ^ pa_oh5 ^ pa_oh6 ^ pa_oh15;
+  let v_2_3: u8 = pb_oh3;
+  let p_2_3: u8 = u_2_3 & v_2_3;
+  let u_2_4: u8 = pa_oh0 ^ pa_oh4;
+  let v_2_4: u8 = pb_oh4 ^ pb_oh17;
+  let p_2_4: u8 = u_2_4 & v_2_4;
+  let u_2_5: u8 = pa_oh1 ^ pa_oh2 ^ pa_oh3 ^ pa_oh6 ^ pa_oh8 ^ pa_oh11 ^ pa_oh12 ^ pa_oh15;
+  let v_2_5: u8 = pb_oh5 ^ pb_oh17;
+  let p_2_5: u8 = u_2_5 & v_2_5;
+  let u_2_6: u8 = pa_oh1 ^ pa_oh2 ^ pa_oh3 ^ pa_oh5 ^ pa_oh8 ^ pa_oh11 ^ pa_oh15;
+  let v_2_6: u8 = pb_oh6;
+  let p_2_6: u8 = u_2_6 & v_2_6;
+  let u_2_7: u8 = pa_oh0 ^ pa_oh2 ^ pa_oh15;
+  let v_2_7: u8 = pb_oh7 ^ pb_oh17;
+  let p_2_7: u8 = u_2_7 & v_2_7;
+  let u_2_8: u8 = pa_oh1 ^ pa_oh2 ^ pa_oh5 ^ pa_oh6 ^ pa_oh8 ^ pa_oh18;
+  let v_2_8: u8 = pb_oh8;
+  let p_2_8: u8 = u_2_8 & v_2_8;
+  let u_2_9: u8 = pa_oh10 ^ pa_oh12 ^ pa_oh13 ^ pa_oh19;
+  let v_2_9: u8 = pb_oh9;
+  let p_2_9: u8 = u_2_9 & v_2_9;
+  let u_2_10: u8 = pa_oh9 ^ pa_oh12 ^ pa_oh13 ^ pa_oh19;
+  let v_2_10: u8 = pb_oh10;
+  let p_2_10: u8 = u_2_10 & v_2_10;
+  let u_2_11: u8 = pa_oh1 ^ pa_oh2 ^ pa_oh5 ^ pa_oh6 ^ pa_oh15;
+  let v_2_11: u8 = pb_oh11;
+  let p_2_11: u8 = u_2_11 & v_2_11;
+  let u_2_12: u8 = pa_oh5 ^ pa_oh9 ^ pa_oh10 ^ pa_oh13 ^ pa_oh19;
+  let v_2_12: u8 = pb_oh12 ^ pb_oh17;
+  let p_2_12: u8 = u_2_12 & v_2_12;
+  let u_2_13: u8 = pa_oh9 ^ pa_oh10 ^ pa_oh12 ^ pa_oh17 ^ pa_oh18;
+  let v_2_13: u8 = pb_oh13 ^ pb_oh17;
+  let p_2_13: u8 = u_2_13 & v_2_13;
+  let u_2_14: u8 = pa_oh0 ^ pa_oh2 ^ pa_oh3 ^ pa_oh5 ^ pa_oh6 ^ pa_oh7 ^ pa_oh11 ^ pa_oh16;
+  let v_2_14: u8 = pb_oh15;
+  let p_2_14: u8 = u_2_14 & v_2_14;
+  let u_2_15: u8 = pa_oh0 ^ pa_oh2 ^ pa_oh15 ^ pa_oh19;
+  let v_2_15: u8 = pb_oh16;
+  let p_2_15: u8 = u_2_15 & v_2_15;
+  let u_2_16: u8 = pa_oh8 ^ pa_oh13 ^ pa_oh17;
+  let v_2_16: u8 = pb_oh18;
+  let p_2_16: u8 = u_2_16 & v_2_16;
+  let u_2_17: u8 = pa_oh0 ^ pa_oh9 ^ pa_oh10 ^ pa_oh12 ^ pa_oh16;
+  let v_2_17: u8 = pb_oh19;
+  let p_2_17: u8 = u_2_17 & v_2_17;
+  let y2: u8 = p_2_0 ^ p_2_1 ^ p_2_2 ^ p_2_3 ^ p_2_4 ^ p_2_5 ^ p_2_6 ^ p_2_7 ^ p_2_8 ^ p_2_9 ^ p_2_10 ^ p_2_11 ^ p_2_12 ^ p_2_13 ^ p_2_14 ^ p_2_15 ^ p_2_16 ^ p_2_17;
+  let u_3_0: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh2 ^ pa_oh3 ^ pa_oh5 ^ pa_oh6 ^ pa_oh8 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh12 ^ pa_oh13 ^ pa_oh14 ^ pa_oh18;
+  let v_3_0: u8 = pb_oh0 ^ pb_oh17 ^ pb_oh19;
+  let p_3_0: u8 = u_3_0 & v_3_0;
+  let u_3_1: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh3 ^ pa_oh7 ^ pa_oh10 ^ pa_oh11 ^ pa_oh12 ^ pa_oh14 ^ pa_oh15 ^ pa_oh16 ^ pa_oh18;
+  let v_3_1: u8 = pb_oh1 ^ pb_oh17;
+  let p_3_1: u8 = u_3_1 & v_3_1;
+  let u_3_2: u8 = pa_oh0 ^ pa_oh12 ^ pa_oh14 ^ pa_oh18;
+  let v_3_2: u8 = pb_oh2 ^ pb_oh17 ^ pb_oh19;
+  let p_3_2: u8 = u_3_2 & v_3_2;
+  let u_3_3: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh6 ^ pa_oh7 ^ pa_oh8 ^ pa_oh11 ^ pa_oh14 ^ pa_oh16;
+  let v_3_3: u8 = pb_oh3 ^ pb_oh17 ^ pb_oh19;
+  let p_3_3: u8 = u_3_3 & v_3_3;
+  let u_3_4: u8 = pa_oh4 ^ pa_oh9 ^ pa_oh10 ^ pa_oh12 ^ pa_oh13 ^ pa_oh15 ^ pa_oh16 ^ pa_oh17 ^ pa_oh18 ^ pa_oh19;
+  let v_3_4: u8 = pb_oh4;
+  let p_3_4: u8 = u_3_4 & v_3_4;
+  let u_3_5: u8 = pa_oh0 ^ pa_oh5 ^ pa_oh6 ^ pa_oh7 ^ pa_oh10 ^ pa_oh14 ^ pa_oh16 ^ pa_oh17 ^ pa_oh18 ^ pa_oh19;
+  let v_3_5: u8 = pb_oh5 ^ pb_oh17;
+  let p_3_5: u8 = u_3_5 & v_3_5;
+  let u_3_6: u8 = pa_oh0 ^ pa_oh3 ^ pa_oh5 ^ pa_oh6 ^ pa_oh7 ^ pa_oh12 ^ pa_oh14 ^ pa_oh16 ^ pa_oh18 ^ pa_oh19;
+  let v_3_6: u8 = pb_oh6 ^ pb_oh17;
+  let p_3_6: u8 = u_3_6 & v_3_6;
+  let u_3_7: u8 = pa_oh1 ^ pa_oh3 ^ pa_oh5 ^ pa_oh6 ^ pa_oh8 ^ pa_oh11 ^ pa_oh14 ^ pa_oh16 ^ pa_oh17;
+  let v_3_7: u8 = pb_oh7;
+  let p_3_7: u8 = u_3_7 & v_3_7;
+  let u_3_8: u8 = pa_oh0 ^ pa_oh3 ^ pa_oh7 ^ pa_oh8 ^ pa_oh11 ^ pa_oh12 ^ pa_oh13 ^ pa_oh14 ^ pa_oh15 ^ pa_oh16 ^ pa_oh17 ^ pa_oh18;
+  let v_3_8: u8 = pb_oh8;
+  let p_3_8: u8 = u_3_8 & v_3_8;
+  let u_3_9: u8 = pa_oh0 ^ pa_oh4 ^ pa_oh9 ^ pa_oh10 ^ pa_oh15 ^ pa_oh16 ^ pa_oh18 ^ pa_oh19;
+  let v_3_9: u8 = pb_oh9 ^ pb_oh19;
+  let p_3_9: u8 = u_3_9 & v_3_9;
+  let u_3_10: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh4 ^ pa_oh5 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh12 ^ pa_oh15 ^ pa_oh16 ^ pa_oh17 ^ pa_oh18;
+  let v_3_10: u8 = pb_oh10 ^ pb_oh19;
+  let p_3_10: u8 = u_3_10 & v_3_10;
+  let u_3_11: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh3 ^ pa_oh7 ^ pa_oh8 ^ pa_oh10 ^ pa_oh11 ^ pa_oh12 ^ pa_oh14 ^ pa_oh16 ^ pa_oh18 ^ pa_oh19;
+  let v_3_11: u8 = pb_oh11 ^ pb_oh17 ^ pb_oh19;
+  let p_3_11: u8 = u_3_11 & v_3_11;
+  let u_3_12: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh2 ^ pa_oh4 ^ pa_oh6 ^ pa_oh8 ^ pa_oh10 ^ pa_oh11 ^ pa_oh12 ^ pa_oh14 ^ pa_oh15 ^ pa_oh16 ^ pa_oh17 ^ pa_oh18;
+  let v_3_12: u8 = pb_oh12;
+  let p_3_12: u8 = u_3_12 & v_3_12;
+  let u_3_13: u8 = pa_oh0 ^ pa_oh4 ^ pa_oh8 ^ pa_oh15 ^ pa_oh16 ^ pa_oh18 ^ pa_oh19;
+  let v_3_13: u8 = pb_oh13 ^ pb_oh19;
+  let p_3_13: u8 = u_3_13 & v_3_13;
+  let u_3_14: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh2 ^ pa_oh3 ^ pa_oh5 ^ pa_oh6 ^ pa_oh7 ^ pa_oh8 ^ pa_oh11 ^ pa_oh12 ^ pa_oh15 ^ pa_oh16 ^ pa_oh19;
+  let v_3_14: u8 = pb_oh14 ^ pb_oh17;
+  let p_3_14: u8 = u_3_14 & v_3_14;
+  let u_3_15: u8 = pa_oh1 ^ pa_oh4 ^ pa_oh8 ^ pa_oh9 ^ pa_oh10 ^ pa_oh12 ^ pa_oh13 ^ pa_oh14 ^ pa_oh15 ^ pa_oh18 ^ pa_oh19;
+  let v_3_15: u8 = pb_oh15 ^ pb_oh19;
+  let p_3_15: u8 = u_3_15 & v_3_15;
+  let u_3_16: u8 = pa_oh1 ^ pa_oh3 ^ pa_oh4 ^ pa_oh5 ^ pa_oh6 ^ pa_oh7 ^ pa_oh8 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh12 ^ pa_oh13 ^ pa_oh14 ^ pa_oh16 ^ pa_oh17 ^ pa_oh18;
+  let v_3_16: u8 = pb_oh16 ^ pb_oh17;
+  let p_3_16: u8 = u_3_16 & v_3_16;
+  let u_3_17: u8 = pa_oh0 ^ pa_oh1 ^ pa_oh2 ^ pa_oh4 ^ pa_oh5 ^ pa_oh6 ^ pa_oh8 ^ pa_oh9 ^ pa_oh10 ^ pa_oh11 ^ pa_oh12 ^ pa_oh13 ^ pa_oh15 ^ pa_oh16 ^ pa_oh17 ^ pa_oh19;
+  let v_3_17: u8 = pb_oh18 ^ pb_oh19;
+  let p_3_17: u8 = u_3_17 & v_3_17;
+  let y3: u8 = p_3_0 ^ p_3_1 ^ p_3_2 ^ p_3_3 ^ p_3_4 ^ p_3_5 ^ p_3_6 ^ p_3_7 ^ p_3_8 ^ p_3_9 ^ p_3_10 ^ p_3_11 ^ p_3_12 ^ p_3_13 ^ p_3_14 ^ p_3_15 ^ p_3_16 ^ p_3_17;
+  let s0: u8 = y0;
+  let s1: u8 = y0 ^ y1;
+  let s2: u8 = y2;
+  let s3: u8 = s1 ^ y3;
+  s0 ^ (s1 << 1) ^ (s2 << 2) ^ (s3 << 3)
+}

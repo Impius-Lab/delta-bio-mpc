@@ -1,0 +1,60 @@
+mod packchem_ecfp2048_5lane_dice
+
+// PackChem-MPC: 5-lane ECFP4-2048 ABY3 A2B + Sorensen-Dice (Tversky alpha=beta=1/2, tau=0.85=17/20)
+// Linearized inequality: 2*q*c >= p*(a+b) <=> 40*c >= 17*(a+b).
+// Under --mpc-split: 17*a is P0-local (L0.bristol) and 17*b_r is P1-local (L1.bristol).
+// @party(u_share: 0, x2_share: 1, a_pop: 0, b_packed: 1)
+fn packchem_ecfp2048_5lane_dice(u_share: u64, x2_share: u64, a_pop: u64, b_packed: u64) -> u64 with [pure]
+  req a_pop <= 2048
+  req (b_packed & 0xFFF) <= 2048
+  req ((b_packed >> 12) & 0xFFF) <= 2048
+  req ((b_packed >> 24) & 0xFFF) <= 2048
+  req ((b_packed >> 36) & 0xFFF) <= 2048
+  req ((b_packed >> 48) & 0xFFF) <= 2048
+  ens (ret & 1) == (if ((((((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) & 0xFFF) << 2) + (((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) & 0xFFF)) << 3) >= (((a_pop << 4) + a_pop) + (((b_packed & 0xFFF) << 4) + (b_packed & 0xFFF))) then { 1 } else { 0 })
+  ens ((ret >> 1) & 1) == (if (((((((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) >> 12) & 0xFFF) << 2) + ((((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) >> 12) & 0xFFF)) << 3) >= (((a_pop << 4) + a_pop) + ((((b_packed >> 12) & 0xFFF) << 4) + ((b_packed >> 12) & 0xFFF))) then { 1 } else { 0 })
+  ens ((ret >> 2) & 1) == (if (((((((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) >> 24) & 0xFFF) << 2) + ((((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) >> 24) & 0xFFF)) << 3) >= (((a_pop << 4) + a_pop) + ((((b_packed >> 24) & 0xFFF) << 4) + ((b_packed >> 24) & 0xFFF))) then { 1 } else { 0 })
+  ens ((ret >> 3) & 1) == (if (((((((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) >> 36) & 0xFFF) << 2) + ((((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) >> 36) & 0xFFF)) << 3) >= (((a_pop << 4) + a_pop) + ((((b_packed >> 36) & 0xFFF) << 4) + ((b_packed >> 36) & 0xFFF))) then { 1 } else { 0 })
+  ens ((ret >> 4) & 1) == (if (((((((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) >> 48) & 0xFFF) << 2) + ((((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) >> 48) & 0xFFF)) << 3) >= (((a_pop << 4) + a_pop) + ((((b_packed >> 48) & 0xFFF) << 4) + ((b_packed >> 48) & 0xFFF))) then { 1 } else { 0 })
+  ens (ret >> 5) == 0 {
+  let p = ((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) & 0x0FFFFFFFFFFFFFFF;
+  let a12 = a_pop & 0xFFF;
+  let pa = (a12 << 4) + a12;
+
+  let c0 = p & 0xFFF;
+  let b0 = b_packed & 0xFFF;
+  let pb0 = (b0 << 4) + b0;
+  let lhs0 = ((c0 << 2) + c0) << 3;
+  let rhs0 = pa + pb0;
+  let h0: u64 = if lhs0 >= rhs0 then { 1 } else { 0 };
+
+  let c1 = (p >> 12) & 0xFFF;
+  let b1 = (b_packed >> 12) & 0xFFF;
+  let pb1 = (b1 << 4) + b1;
+  let lhs1 = ((c1 << 2) + c1) << 3;
+  let rhs1 = pa + pb1;
+  let h1: u64 = if lhs1 >= rhs1 then { 1 } else { 0 };
+
+  let c2 = (p >> 24) & 0xFFF;
+  let b2 = (b_packed >> 24) & 0xFFF;
+  let pb2 = (b2 << 4) + b2;
+  let lhs2 = ((c2 << 2) + c2) << 3;
+  let rhs2 = pa + pb2;
+  let h2: u64 = if lhs2 >= rhs2 then { 1 } else { 0 };
+
+  let c3 = (p >> 36) & 0xFFF;
+  let b3 = (b_packed >> 36) & 0xFFF;
+  let pb3 = (b3 << 4) + b3;
+  let lhs3 = ((c3 << 2) + c3) << 3;
+  let rhs3 = pa + pb3;
+  let h3: u64 = if lhs3 >= rhs3 then { 1 } else { 0 };
+
+  let c4 = (p >> 48) & 0xFFF;
+  let b4 = (b_packed >> 48) & 0xFFF;
+  let pb4 = (b4 << 4) + b4;
+  let lhs4 = ((c4 << 2) + c4) << 3;
+  let rhs4 = pa + pb4;
+  let h4: u64 = if lhs4 >= rhs4 then { 1 } else { 0 };
+
+  h0 ^ (h1 << 1) ^ (h2 << 2) ^ (h3 << 3) ^ (h4 << 4)
+}

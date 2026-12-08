@@ -1,0 +1,214 @@
+{
+  "artifact_blake3": "blake3:99fd677bed56b1edd4ea41a2ac8e39f5a360d91ca56fdb68d118065984ef5e16",
+  "artifact_path": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5a_packchem_mpc\\circuits\\packchem_maccs166_8lane_tanimoto.bristol",
+  "binwire_fn_hash_hex": "1b85a7be17c28696453dc807b4a828fc7c5a489d0d9a896d5a6960b5e680e42a",
+  "certification_scope": "netlist_translation_validated",
+  "diagnostics": [],
+  "lrat_function": "packchem_maccs166_8lane_tanimoto",
+  "lrat_receipt_path": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5a_packchem_mpc\\circuits\\packchem_maccs166_8lane_tanimoto.bristol.lrat.json",
+  "lrat_status": "VERIFIED_LRAT",
+  "mpc_protocol": "three-halves",
+  "mpc_split": {
+    "all_bristol_strict_valid": true,
+    "enabled": true,
+    "files": {
+      "joint": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5a_packchem_mpc\\circuits\\packchem_maccs166_8lane_tanimoto.joint.bristol",
+      "local": {
+        "0": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5a_packchem_mpc\\circuits\\packchem_maccs166_8lane_tanimoto.L0.bristol",
+        "1": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5a_packchem_mpc\\circuits\\packchem_maccs166_8lane_tanimoto.L1.bristol"
+      },
+      "monolithic": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5a_packchem_mpc\\circuits\\packchem_maccs166_8lane_tanimoto.bristol"
+    },
+    "frontier_party_order": [
+      0,
+      1
+    ],
+    "function": "packchem_maccs166_8lane_tanimoto",
+    "half_gates_bytes_saved": 1664,
+    "half_gates_monolithic_bytes": 17376,
+    "half_gates_reduction_pct": 9.576427255985267,
+    "half_gates_split_bytes": 15712,
+    "joint_blake3_hex": "034b44441b35699e1439153a16df8e305561d0ed190a5fa7f3c6739410a70468",
+    "local_blake3_hex": {
+      "0": "f08021232e283ae718a3f2810b863d70e03e74372f076c4c0464cde9e88560c7",
+      "1": "cf7392676b84668677411a7ac335e55571626c5991bcf5f1c43ae4f228851387"
+    },
+    "monolithic_blake3_hex": "99fd677bed56b1edd4ea41a2ac8e39f5a360d91ca56fdb68d118065984ef5e16",
+    "party_assignments": {
+      "0": 0,
+      "1": 1,
+      "2": 0,
+      "3": 1
+    },
+    "protocol": "three-halves",
+    "protocol_bytes": {
+      "bgv-depth": 3424.0,
+      "half-gates": 15712.0,
+      "malicious-mt": 106898.0,
+      "malicious-vole": 32010.0,
+      "tetrad-4": 229.1875,
+      "tfhe-4bit-lut": 6596.0,
+      "three-halves": 12710.375
+    },
+    "rep3_monolithic": {
+      "free_xors": 1545,
+      "joint_ands": 479,
+      "local_ands": 0,
+      "rep3_bits_per_party": 479,
+      "rep3_online_rounds": 70,
+      "rep3_simd_batch_width": 1,
+      "rep3_total_bits": 1437
+    },
+    "rep3_split": {
+      "free_xors": 1356,
+      "joint_ands": 407,
+      "local_ands": 72,
+      "rep3_bits_per_party": 407,
+      "rep3_online_rounds": 70,
+      "rep3_simd_batch_width": 1,
+      "rep3_total_bits": 1221
+    },
+    "report": {
+      "eval_frontier_bits": 168,
+      "evaluator_party": 1,
+      "frontier_bits_per_party": {
+        "0": 77,
+        "1": 168
+      },
+      "function_name": "packchem_maccs166_8lane_tanimoto",
+      "half_gates_bytes_saved": 1664,
+      "half_gates_monolithic_bytes": 17376,
+      "half_gates_reduction_pct": 9.576427255985267,
+      "half_gates_split_bytes": 15712,
+      "joint_and_count": 407,
+      "joint_and_depth": 70,
+      "joint_inv_count": 177,
+      "joint_xor_count": 1356,
+      "local_and_counts": {
+        "0": 8,
+        "1": 64
+      },
+      "monolithic_and_depth": 70,
+      "protocol_bytes": {
+        "bgv-depth": 3424.0,
+        "half-gates": 15712.0,
+        "malicious-mt": 106898.0,
+        "malicious-vole": 32010.0,
+        "tetrad-4": 229.1875,
+        "tfhe-4bit-lut": 6596.0,
+        "three-halves": 12710.375
+      },
+      "rep3_monolithic": {
+        "free_xors": 1545,
+        "joint_ands": 479,
+        "local_ands": 0,
+        "rep3_bits_per_party": 479,
+        "rep3_online_rounds": 70,
+        "rep3_simd_batch_width": 1,
+        "rep3_total_bits": 1437
+      },
+      "rep3_split": {
+        "free_xors": 1356,
+        "joint_ands": 407,
+        "local_ands": 72,
+        "rep3_bits_per_party": 407,
+        "rep3_online_rounds": 70,
+        "rep3_simd_batch_width": 1,
+        "rep3_total_bits": 1221
+      },
+      "tetrad4_4in_gates": 407,
+      "tetrad4_online_rounds": 70,
+      "tetrad4_or_tree": {
+        "binary_or_gates": 0,
+        "binary_or_rounds": 0,
+        "gates_2in": 0,
+        "gates_3in": 0,
+        "gates_4in": 0,
+        "input_leaves": 0,
+        "online_bits_ell1": 0,
+        "online_rounds": 0,
+        "prep_bits_ell1": 0,
+        "total_gates": 0
+      },
+      "tfhe_4bit_pbs_count": 407,
+      "total_ands_monolithic": 479,
+      "total_eval_input_bits": 128,
+      "total_frontier_bits": 245,
+      "total_local_ands": 72
+    },
+    "selected_protocol_breakdown": {
+      "comm_depth": 70,
+      "composite_score": 12712.451,
+      "effective_and_gates": 407,
+      "effective_online_rounds": 70,
+      "eval_frontier_wires": 168,
+      "free_xors": 1356,
+      "joint_ands": 407,
+      "local_ands": 72,
+      "local_consistency_bits": 0.0,
+      "params": {
+        "c_and_bits": 197.0,
+        "c_in_bits": 128.0,
+        "c_local_bits": 0.0,
+        "depth_weight": 0.0,
+        "max_fanin_and": 2,
+        "symmetric_inputs": false
+      },
+      "preset": "ThreeHalves",
+      "raw_comm_bits": 101683.0,
+      "total_bits": 101683.0,
+      "total_bytes": 12710.375,
+      "total_frontier_wires": 245
+    },
+    "split_vs_monolithic_verified": true,
+    "tetrad4_4in_gates": 407,
+    "tetrad4_online_rounds": 70,
+    "tetrad4_or_tree": {
+      "binary_or_gates": 0,
+      "binary_or_rounds": 0,
+      "gates_2in": 0,
+      "gates_3in": 0,
+      "gates_4in": 0,
+      "input_leaves": 0,
+      "online_bits_ell1": 0,
+      "online_rounds": 0,
+      "prep_bits_ell1": 0,
+      "total_gates": 0
+    },
+    "tfhe_4bit_pbs_count": 407,
+    "vectors_checked": 32,
+    "verified_split_vs_monolithic": true
+  },
+  "netlist_format": "bristol",
+  "netlist_receipt_blake3_hex": "ad0f0337e32441ccbb03cfec53c19e375bf8c5b644cf3e59e0cf6973b18aca80",
+  "netlist_translation_verified": true,
+  "obligations_certified": 9,
+  "opt_summary": {
+    "cost_reduction_pct": 22.707919026332387,
+    "function_summaries": [
+      {
+        "applied_lemmas": [
+          "f2_xor_parity_canonicalize",
+          "xor_depth_reassoc_4"
+        ],
+        "cost_after": 9840.73,
+        "cost_before": 9840.73,
+        "cost_reduction_pct": 0.0,
+        "func_name": "packchem_maccs166_8lane_tanimoto"
+      }
+    ],
+    "functions_optimized": 1,
+    "total_cost_after": 7606.1050000000005,
+    "total_cost_before": 9840.73
+  },
+  "receipt_blake3_hex": "7075dd450e519e88992c6d565c88d48668f51ad453a3e7f8f7e1a1ae3cb23f3b",
+  "solver_used": "cadical_lrat",
+  "source_blake3": "blake3:3bd64d852018141bd738d7797918bda5f90679997809e664b2ddaad211873fa3",
+  "source_certification_scope": "source_contract_only",
+  "status": "SUCCESS",
+  "success": true,
+  "target": "bristol",
+  "total_rat_steps": 0,
+  "total_rup_steps": 251401,
+  "compile_wall_s": 18.614
+}

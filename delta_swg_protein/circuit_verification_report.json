@@ -1,0 +1,670 @@
+{
+  "axiom_version": "axiom 12.0.1",
+  "zero_z3_zero_cadical_verified": true,
+  "tamper_1b_atomic_closed": true,
+  "circuits": {
+    "dna_local_swg_minimap2_1x1": {
+      "kind": "dna_swg_1x1",
+      "num_gates": 169,
+      "num_wires": 265,
+      "in_widths": [
+        32,
+        32,
+        32
+      ],
+      "out_widths": [
+        32
+      ],
+      "and_count": 39,
+      "xor_count": 107,
+      "inv_count": 23,
+      "ands_per_cell": 39.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "f21fdbfef55dfc4359b51469a576df2f0735939e9004bb6e00e705d3acf08f18",
+      "byte_exact_recompile": true,
+      "atomic_combined_verified": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_rup_steps": 79864,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "tcb_verify_latency_us": 382972,
+      "netlist_tv_latency_us": 275,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_atomic_rejected": true,
+      "functional_check": {
+        "mode": "differential_textbook_swg_2000",
+        "checks_passed": 2000
+      },
+      "mpc_split_enabled": true
+    },
+    "dna_local_swg_minimap2_2x2": {
+      "kind": "dna_swg_2x2",
+      "num_gates": 628,
+      "num_wires": 820,
+      "in_widths": [
+        64,
+        64,
+        64
+      ],
+      "out_widths": [
+        64
+      ],
+      "and_count": 156,
+      "xor_count": 386,
+      "inv_count": 86,
+      "ands_per_cell": 39.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "aab5e5042de71972cd09dc383ac8d453153b7c3edc05fd4828a9ea81da45cdb2",
+      "byte_exact_recompile": true,
+      "atomic_combined_verified": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_rup_steps": 874989,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "tcb_verify_latency_us": 4657320,
+      "netlist_tv_latency_us": 1523,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_atomic_rejected": true,
+      "functional_check": {
+        "mode": "differential_textbook_swg_2x2_500",
+        "checks_passed": 500
+      },
+      "mpc_split_enabled": false
+    },
+    "dna_local_swg_minimap2_wave4_u128": {
+      "kind": "dna_swg_wave4",
+      "num_gates": 673,
+      "num_wires": 1057,
+      "in_widths": [
+        128,
+        128,
+        128
+      ],
+      "out_widths": [
+        128
+      ],
+      "and_count": 156,
+      "xor_count": 425,
+      "inv_count": 92,
+      "ands_per_cell": 39.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "5a2307cf2155119785495319be236645847912ba2c96900474a82e3bd2a2d9e3",
+      "byte_exact_recompile": true,
+      "atomic_combined_verified": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_rup_steps": 447795,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "tcb_verify_latency_us": 1084209,
+      "netlist_tv_latency_us": 1527,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_atomic_rejected": true,
+      "functional_check": {
+        "mode": "differential_4lane_u128_500",
+        "checks_passed": 500
+      },
+      "mpc_split_enabled": false
+    },
+    "protein_blosum62_o9_1x1": {
+      "kind": "prot_o9_1x1",
+      "num_gates": 252,
+      "num_wires": 348,
+      "in_widths": [
+        32,
+        32,
+        32
+      ],
+      "out_widths": [
+        32
+      ],
+      "and_count": 49,
+      "xor_count": 182,
+      "inv_count": 21,
+      "ands_per_cell": 49.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "112f4b54df20e512e5cbdedf36b91a703340fd65d9eef0b499f295d4830ca776",
+      "byte_exact_recompile": true,
+      "atomic_combined_verified": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_rup_steps": 58543,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "tcb_verify_latency_us": 119260,
+      "netlist_tv_latency_us": 309,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_atomic_rejected": true,
+      "functional_check": {
+        "mode": "differential_textbook_gotoh_o9_2000",
+        "checks_passed": 2000
+      },
+      "mpc_split_enabled": true
+    },
+    "protein_blosum62_o11_1x1": {
+      "kind": "prot_o11_1x1",
+      "num_gates": 295,
+      "num_wires": 391,
+      "in_widths": [
+        32,
+        32,
+        32
+      ],
+      "out_widths": [
+        32
+      ],
+      "and_count": 59,
+      "xor_count": 214,
+      "inv_count": 22,
+      "ands_per_cell": 59.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "508bca456cf14d60b7de8f5e511c5da7ea61626b67153f82dbe98708b8d8b97f",
+      "byte_exact_recompile": true,
+      "atomic_combined_verified": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_rup_steps": 58012,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "tcb_verify_latency_us": 115917,
+      "netlist_tv_latency_us": 355,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_atomic_rejected": true,
+      "functional_check": {
+        "mode": "differential_textbook_gotoh_o11_2000",
+        "checks_passed": 2000
+      },
+      "mpc_split_enabled": false
+    },
+    "protein_blosum62_local_swg_k6_1x1": {
+      "kind": "prot_swg_k6_1x1",
+      "num_gates": 324,
+      "num_wires": 420,
+      "in_widths": [
+        32,
+        32,
+        32
+      ],
+      "out_widths": [
+        32
+      ],
+      "and_count": 67,
+      "xor_count": 223,
+      "inv_count": 34,
+      "ands_per_cell": 67.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "376de856d9e4ce4f070b93b22e14776db34b28dfd82d80ead99a9f4a1ab7c054",
+      "byte_exact_recompile": true,
+      "atomic_combined_verified": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_rup_steps": 448908,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "tcb_verify_latency_us": 1484468,
+      "netlist_tv_latency_us": 421,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_atomic_rejected": true,
+      "functional_check": {
+        "mode": "differential_textbook_swg_k6_2000",
+        "checks_passed": 2000
+      },
+      "mpc_split_enabled": true
+    },
+    "protein_blosum62_local_swg_k7_1x1": {
+      "kind": "prot_swg_k7_1x1",
+      "num_gates": 330,
+      "num_wires": 426,
+      "in_widths": [
+        32,
+        32,
+        32
+      ],
+      "out_widths": [
+        32
+      ],
+      "and_count": 69,
+      "xor_count": 226,
+      "inv_count": 35,
+      "ands_per_cell": 69.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "ba5fc8b25f6a511ac805891873658125e1bd22fa79660dd3f0afe9f61ad0c0f3",
+      "byte_exact_recompile": true,
+      "atomic_combined_verified": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_rup_steps": 451889,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "tcb_verify_latency_us": 1296110,
+      "netlist_tv_latency_us": 459,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_atomic_rejected": true,
+      "functional_check": {
+        "mode": "differential_textbook_swg_k7_2000",
+        "checks_passed": 2000
+      },
+      "mpc_split_enabled": false
+    },
+    "protein_blosum62_o9_wave4_u128": {
+      "kind": "prot_o9_wave4",
+      "num_gates": 1005,
+      "num_wires": 1389,
+      "in_widths": [
+        128,
+        128,
+        128
+      ],
+      "out_widths": [
+        128
+      ],
+      "and_count": 196,
+      "xor_count": 725,
+      "inv_count": 84,
+      "ands_per_cell": 49.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "c125948c68f69439394ace0d7f12528417251f723aafa1df0413cd987d2189b6",
+      "byte_exact_recompile": true,
+      "atomic_combined_verified": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_rup_steps": 479979,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "tcb_verify_latency_us": 1189898,
+      "netlist_tv_latency_us": 1913,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_atomic_rejected": true,
+      "functional_check": {
+        "mode": "differential_4lane_u128_500",
+        "checks_passed": 500
+      },
+      "mpc_split_enabled": false
+    },
+    "protein_blosum62_local_swg_wave4_u128": {
+      "kind": "prot_swg_wave4_u128",
+      "num_gates": 1296,
+      "num_wires": 1680,
+      "in_widths": [
+        128,
+        128,
+        128
+      ],
+      "out_widths": [
+        128
+      ],
+      "and_count": 268,
+      "xor_count": 892,
+      "inv_count": 136,
+      "ands_per_cell": 67.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "e842ec73cfabe613f82c1f5fe210a5930f1b8e6193decb62982ce85c13e7cf6e",
+      "byte_exact_recompile": true,
+      "atomic_combined_verified": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_rup_steps": 692674,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "tcb_verify_latency_us": 1381193,
+      "netlist_tv_latency_us": 2335,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_atomic_rejected": true,
+      "functional_check": {
+        "mode": "differential_4lane_u128_500",
+        "checks_passed": 500
+      },
+      "mpc_split_enabled": false
+    },
+    "protein_blosum62_o9_wave2_u256": {
+      "kind": "prot_o9_wave2_u256",
+      "num_gates": 695,
+      "num_wires": 1463,
+      "in_widths": [
+        256,
+        256,
+        256
+      ],
+      "out_widths": [
+        256
+      ],
+      "and_count": 98,
+      "xor_count": 555,
+      "inv_count": 42,
+      "ands_per_cell": 49.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "13aaf19d2e2d010520f06f7bf3e9a74277dd43df035935a36147eff7657a4554",
+      "byte_exact_recompile": true,
+      "atomic_combined_verified": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_rup_steps": 497184,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "tcb_verify_latency_us": 1114276,
+      "netlist_tv_latency_us": 1729,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_atomic_rejected": true,
+      "functional_check": {
+        "mode": "differential_2lane_u256_500",
+        "checks_passed": 500
+      },
+      "mpc_split_enabled": false
+    },
+    "blosum62_lut_split_demo": {
+      "kind": "blosum62_lut",
+      "num_gates": 768,
+      "num_wires": 784,
+      "in_widths": [
+        8,
+        8
+      ],
+      "out_widths": [
+        8
+      ],
+      "and_count": 132,
+      "xor_count": 626,
+      "inv_count": 10,
+      "ands_per_cell": 132.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "29de0bf9e62f24eb2976d1bcd42d11499a17c61e4747534ec06c6039d2d5beea",
+      "byte_exact_recompile": true,
+      "atomic_combined_verified": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_rup_steps": 27981,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "tcb_verify_latency_us": 54058,
+      "netlist_tv_latency_us": 523,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_atomic_rejected": true,
+      "functional_check": {
+        "mode": "exhaustive_20x20_blosum62",
+        "checks_passed": 400
+      },
+      "mpc_split_enabled": true
+    }
+  },
+  "mpc_split": {
+    "dna_local_swg_minimap2_1x1": {
+      "party_map": "a:0,b:1,state:0",
+      "local_and_counts": {
+        "0": 13,
+        "1": 0
+      },
+      "total_local_ands": 13,
+      "joint_and_count": 26,
+      "joint_and_depth": 12,
+      "joint_xor_count": 83,
+      "joint_inv_count": 14,
+      "half_gates_monolithic_bytes": 1760,
+      "half_gates_split_bytes": 864,
+      "half_gates_reduction_pct": 50.90909090909091,
+      "protocol_bytes": {
+        "bgv-depth": 210.0,
+        "half-gates": 864.0,
+        "malicious-mt": 6691.25,
+        "malicious-vole": 1907.25,
+        "tetrad-4": 18.5,
+        "tfhe-4bit-lut": 417.0,
+        "three-halves": 672.25
+      },
+      "rep3_split": {
+        "free_xors": 83,
+        "joint_ands": 26,
+        "local_ands": 13,
+        "rep3_bits_per_party": 26,
+        "rep3_online_rounds": 12,
+        "rep3_simd_batch_width": 1,
+        "rep3_total_bits": 78
+      },
+      "tetrad4_or_tree": {
+        "binary_or_gates": 1,
+        "binary_or_rounds": 1,
+        "gates_2in": 1,
+        "gates_3in": 0,
+        "gates_4in": 0,
+        "input_leaves": 2,
+        "online_bits_ell1": 3,
+        "online_rounds": 1,
+        "prep_bits_ell1": 2,
+        "total_gates": 1
+      },
+      "split_vs_monolithic_verified": true,
+      "l0_ands": 13,
+      "l1_ands": 0,
+      "joint_ands_parsed": 26
+    },
+    "protein_blosum62_o9_1x1": {
+      "party_map": "r_share:0,y_share:1,state:0",
+      "local_and_counts": {
+        "0": 8,
+        "1": 0
+      },
+      "total_local_ands": 8,
+      "joint_and_count": 41,
+      "joint_and_depth": 19,
+      "joint_xor_count": 153,
+      "joint_inv_count": 21,
+      "half_gates_monolithic_bytes": 2080,
+      "half_gates_split_bytes": 1376,
+      "half_gates_reduction_pct": 33.84615384615385,
+      "protocol_bytes": {
+        "bgv-depth": 332.0,
+        "half-gates": 1376.0,
+        "malicious-mt": 10562.0,
+        "malicious-vole": 3018.0,
+        "tetrad-4": 24.4375,
+        "tfhe-4bit-lut": 658.0,
+        "three-halves": 1073.625
+      },
+      "rep3_split": {
+        "free_xors": 153,
+        "joint_ands": 41,
+        "local_ands": 8,
+        "rep3_bits_per_party": 41,
+        "rep3_online_rounds": 19,
+        "rep3_simd_batch_width": 1,
+        "rep3_total_bits": 123
+      },
+      "tetrad4_or_tree": {
+        "binary_or_gates": 0,
+        "binary_or_rounds": 0,
+        "gates_2in": 0,
+        "gates_3in": 0,
+        "gates_4in": 0,
+        "input_leaves": 0,
+        "online_bits_ell1": 0,
+        "online_rounds": 0,
+        "prep_bits_ell1": 0,
+        "total_gates": 0
+      },
+      "split_vs_monolithic_verified": true,
+      "l0_ands": 8,
+      "l1_ands": 0,
+      "joint_ands_parsed": 41
+    },
+    "protein_blosum62_local_swg_k6_1x1": {
+      "party_map": "r_share:0,y_share:1,state:0",
+      "local_and_counts": {
+        "0": 11,
+        "1": 0
+      },
+      "total_local_ands": 11,
+      "joint_and_count": 56,
+      "joint_and_depth": 23,
+      "joint_xor_count": 194,
+      "joint_inv_count": 28,
+      "half_gates_monolithic_bytes": 2656,
+      "half_gates_split_bytes": 1856,
+      "half_gates_reduction_pct": 30.120481927710845,
+      "protocol_bytes": {
+        "bgv-depth": 452.0,
+        "half-gates": 1856.0,
+        "malicious-mt": 14402.75,
+        "malicious-vole": 4098.75,
+        "tetrad-4": 32.5,
+        "tfhe-4bit-lut": 898.0,
+        "three-halves": 1443.0
+      },
+      "rep3_split": {
+        "free_xors": 194,
+        "joint_ands": 56,
+        "local_ands": 11,
+        "rep3_bits_per_party": 56,
+        "rep3_online_rounds": 23,
+        "rep3_simd_batch_width": 1,
+        "rep3_total_bits": 168
+      },
+      "tetrad4_or_tree": {
+        "binary_or_gates": 1,
+        "binary_or_rounds": 1,
+        "gates_2in": 1,
+        "gates_3in": 0,
+        "gates_4in": 0,
+        "input_leaves": 2,
+        "online_bits_ell1": 3,
+        "online_rounds": 1,
+        "prep_bits_ell1": 2,
+        "total_gates": 1
+      },
+      "split_vs_monolithic_verified": true,
+      "l0_ands": 11,
+      "l1_ands": 0,
+      "joint_ands_parsed": 56
+    },
+    "blosum62_lut_split_demo": {
+      "party_map": "a:0,b:1",
+      "local_and_counts": {
+        "0": 30,
+        "1": 30
+      },
+      "total_local_ands": 60,
+      "joint_and_count": 72,
+      "joint_and_depth": 1,
+      "joint_xor_count": 77,
+      "joint_inv_count": 0,
+      "half_gates_monolithic_bytes": 4352,
+      "half_gates_split_bytes": 3264,
+      "half_gates_reduction_pct": 25.0,
+      "protocol_bytes": {
+        "bgv-depth": 636.0,
+        "half-gates": 3264.0,
+        "malicious-mt": 19407.0,
+        "malicious-vole": 6159.0,
+        "tetrad-4": 68.25,
+        "tfhe-4bit-lut": 1182.0,
+        "three-halves": 2733.0
+      },
+      "rep3_split": {
+        "free_xors": 77,
+        "joint_ands": 72,
+        "local_ands": 60,
+        "rep3_bits_per_party": 72,
+        "rep3_online_rounds": 1,
+        "rep3_simd_batch_width": 1,
+        "rep3_total_bits": 216
+      },
+      "tetrad4_or_tree": {
+        "binary_or_gates": 0,
+        "binary_or_rounds": 0,
+        "gates_2in": 0,
+        "gates_3in": 0,
+        "gates_4in": 0,
+        "input_leaves": 0,
+        "online_bits_ell1": 0,
+        "online_rounds": 0,
+        "prep_bits_ell1": 0,
+        "total_gates": 0
+      },
+      "split_vs_monolithic_verified": true,
+      "l0_ands": 30,
+      "l1_ands": 30,
+      "joint_ands_parsed": 72
+    }
+  },
+  "lemmas": {
+    "lemma_blosum62_o9_inductive_range": {
+      "lrat_status": "VERIFIED_LRAT",
+      "rup_steps": 33016,
+      "rat_steps": 0,
+      "tcb_verify_latency_us": 63295,
+      "tamper_3way_rejected": true,
+      "a11_mpc_security": "CLEAN"
+    },
+    "lemma_blosum62_o11_inductive_range": {
+      "lrat_status": "VERIFIED_LRAT",
+      "rup_steps": 38129,
+      "rat_steps": 0,
+      "tcb_verify_latency_us": 92613,
+      "tamper_3way_rejected": true,
+      "a11_mpc_security": "CLEAN"
+    },
+    "lemma_dna_local_swg_saturation_soundness": {
+      "lrat_status": "VERIFIED_LRAT",
+      "rup_steps": 9585,
+      "rat_steps": 0,
+      "tcb_verify_latency_us": 12443,
+      "tamper_3way_rejected": true,
+      "a11_mpc_security": "CLEAN"
+    },
+    "lemma_protein_local_swg_threshold_soundness": {
+      "lrat_status": "VERIFIED_LRAT",
+      "rup_steps": 9949,
+      "rat_steps": 0,
+      "tcb_verify_latency_us": 15609,
+      "tamper_3way_rejected": true,
+      "a11_mpc_security": "CLEAN"
+    },
+    "lemma_universal_2km1_max_soundness": {
+      "lrat_status": "VERIFIED_LRAT",
+      "rup_steps": 2889,
+      "rat_steps": 0,
+      "tcb_verify_latency_us": 4049,
+      "tamper_3way_rejected": true,
+      "a11_mpc_security": "CLEAN"
+    },
+    "lemma_blosum62_packed_ring_zero_carry": {
+      "lrat_status": "VERIFIED_LRAT",
+      "rup_steps": 59795,
+      "rat_steps": 0,
+      "tcb_verify_latency_us": 111385,
+      "tamper_3way_rejected": true,
+      "a11_mpc_security": "CLEAN"
+    }
+  },
+  "semantic_mutants_rejected": [
+    {
+      "function": "dna_local_swg_minimap2_1x1",
+      "mutation": "let hcell: u32 = ch5 ^ sg; -> let hcell: u32 = ch5 & sg;",
+      "rejected": true
+    },
+    {
+      "function": "protein_blosum62_local_swg_k6_1x1",
+      "mutation": "let qo0: u32 = fpw ^ (cq_ok & (df0 ^ c1)); -> let qo0: u32 = fpw & (cq_ok & (df0 ^ c1));",
+      "rejected": true
+    }
+  ],
+  "summary": {
+    "circuits_certified": 11,
+    "mpc_split_certified": 4,
+    "lemmas_certified": 6,
+    "total_receipts": 17,
+    "zero_z3_zero_cadical_replay": true,
+    "all_atomic_combined_verified": true,
+    "all_netlist_translation_validated": true,
+    "all_a11_clean_zero_z3": true,
+    "circuit_source_rup_steps": 4117818,
+    "lemma_source_rup_steps": 153363,
+    "total_source_rup_steps": 4271181,
+    "total_netlist_tv_rup_steps": 11,
+    "total_rat_steps": 0,
+    "tamper_checks_passed": 73,
+    "tamper_checks_total": 73,
+    "semantic_mutants_rejected": 2,
+    "elapsed_s": 103.87
+  }
+}

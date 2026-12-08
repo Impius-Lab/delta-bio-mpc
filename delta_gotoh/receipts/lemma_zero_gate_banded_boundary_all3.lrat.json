@@ -1,0 +1,35 @@
+{
+  "binwire_fn_hash_hex": "5bb108d23f245d7211f6f4c0d85728703a74214139d52e284ea9b3d3000943f2",
+  "certification_level": "Tier3BvLratZeroTrust",
+  "file": "c:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave3c_delta_gotoh\\specs\\delta_gotoh_lemmas.axiom",
+  "function": "lemma_zero_gate_banded_boundary_all3",
+  "hash_verified": true,
+  "mode": "certify",
+  "obligations_certified": 1,
+  "ok": true,
+  "receipt_blake3_hex": "1facce2260d7999ea9736b25faa9e6f7e7aaae140ba3c4207244cc06be1059d3",
+  "receipt_checked": false,
+  "receipts": [
+    {
+      "binwire_fn_hash_hex": "5bb108d23f245d7211f6f4c0d85728703a74214139d52e284ea9b3d3000943f2",
+      "clauses_added": 16857,
+      "cnf_hash_hex": "156e1488d45747cb37a926468a46d851aa3b13bacb175d311a8c1dc8a29a3230",
+      "fn_name": "lemma_zero_gate_banded_boundary_all3::lemma_zero_gate_banded_boundary_all3_ensures_0",
+      "lrat_hash_hex": "bbdbbc258dfeac49102c6f1d817e379c35b3dfa15290fb5feb711bcd57326f82",
+      "num_orig_clauses": 40578,
+      "num_vars": 12349,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "f5b0d703b699e4d360cf66d49d9e45f8fb4b2f6f696eac0a5093870848a298dc",
+      "rup_steps": 16857,
+      "vc_hash_hex": "a68125ae2662bea83a5c528ed474ca4776ce9629a93758cc78712fde933d667e"
+    }
+  ],
+  "solver_used": "cadical_lrat",
+  "status": "VERIFIED_LRAT",
+  "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+  "tcb_verify_latency_us": 27368,
+  "total_orig_clauses": 40578,
+  "total_rat_steps": 0,
+  "total_rup_steps": 16857,
+  "total_vars": 12349
+}

@@ -1,0 +1,183 @@
+mod packchem_lemmas
+
+// PackChem-MPC Formal Mathematical Lemmas (7 u128 zero-trust BV-LRAT theorems, RAT = 0)
+// 1. 5-lane 12-bit zero-carry lane isolation (ECFP4-2048 & ECFP4-1024, max c = 2048 < 4096 = 2^12)
+// 2. 8-lane 8-bit zero-carry lane isolation (MACCS-166, max c = 166 < 256 = 2^8)
+// 3. ABY3 A2B exact mod 2^64 recovery via overflow-free 63+1 and 60-bit splits
+// 4. Division-free Tanimoto equivalence across all 5 standard thresholds {0.5, 0.7, 0.75, 0.8, 0.85}
+// 5. Universal rational Tversky linearization (order preservation & exact cancellation over u128)
+// 6. Tversky/Tanimoto/Dice/Asymmetric denominator & coefficient specializations over u128
+// 7. Exact Substructure (A subset B <=> c == a) & shift-add circuit arithmetic identity bridge
+
+fn lemma_5lane_12bit_zero_carry_isolation(
+  c0: u64, c1: u64, c2: u64, c3: u64, c4: u64
+) -> u64 with [pure]
+  req c0 <= 2048
+  req c1 <= 2048
+  req c2 <= 2048
+  req c3 <= 2048
+  req c4 <= 2048
+  ens ret == 1 {
+  let w0: u128 = u64_to_u128(c0);
+  let w1: u128 = u64_to_u128(c1) << 12;
+  let w2: u128 = u64_to_u128(c2) << 24;
+  let w3: u128 = u64_to_u128(c3) << 36;
+  let w4: u128 = u64_to_u128(c4) << 48;
+  let p_sum: u128 = w0 + w1 + w2 + w3 + w4;
+  let p_xor: u128 = w0 ^ w1 ^ w2 ^ w3 ^ w4;
+  let p64: u64 = u128_to_u64_trunc(p_sum);
+  let ok_lt60: bool = (p_sum >> 60) == 0u128;
+  let ok_nocry: bool = p_sum == p_xor;
+  let ok_l0: bool = (p64 & 0xFFF) == c0;
+  let ok_l1: bool = ((p64 >> 12) & 0xFFF) == c1;
+  let ok_l2: bool = ((p64 >> 24) & 0xFFF) == c2;
+  let ok_l3: bool = ((p64 >> 36) & 0xFFF) == c3;
+  let ok_l4: bool = ((p64 >> 48) & 0xFFF) == c4;
+  if ok_lt60 && ok_nocry && ok_l0 && ok_l1 && ok_l2 && ok_l3 && ok_l4 then { 1 } else { 0 }
+}
+
+fn lemma_8lane_8bit_zero_carry_isolation(
+  c0: u64, c1: u64, c2: u64, c3: u64, c4: u64, c5: u64, c6: u64, c7: u64
+) -> u64 with [pure]
+  req c0 <= 166
+  req c1 <= 166
+  req c2 <= 166
+  req c3 <= 166
+  req c4 <= 166
+  req c5 <= 166
+  req c6 <= 166
+  req c7 <= 166
+  ens ret == 1 {
+  let w0: u128 = u64_to_u128(c0);
+  let w1: u128 = u64_to_u128(c1) << 8;
+  let w2: u128 = u64_to_u128(c2) << 16;
+  let w3: u128 = u64_to_u128(c3) << 24;
+  let w4: u128 = u64_to_u128(c4) << 32;
+  let w5: u128 = u64_to_u128(c5) << 40;
+  let w6: u128 = u64_to_u128(c6) << 48;
+  let w7: u128 = u64_to_u128(c7) << 56;
+  let p_sum: u128 = w0 + w1 + w2 + w3 + w4 + w5 + w6 + w7;
+  let p_xor: u128 = w0 ^ w1 ^ w2 ^ w3 ^ w4 ^ w5 ^ w6 ^ w7;
+  let p64: u64 = u128_to_u64_trunc(p_sum);
+  let ok_lt64: bool = (p_sum >> 64) == 0u128;
+  let ok_nocry: bool = p_sum == p_xor;
+  let ok03: bool = ((p64 & 0xFF) == c0) && (((p64 >> 8) & 0xFF) == c1) && (((p64 >> 16) & 0xFF) == c2) && (((p64 >> 24) & 0xFF) == c3);
+  let ok47: bool = (((p64 >> 32) & 0xFF) == c4) && (((p64 >> 40) & 0xFF) == c5) && (((p64 >> 48) & 0xFF) == c6) && (((p64 >> 56) & 0xFF) == c7);
+  if ok_lt64 && ok_nocry && ok03 && ok47 then { 1 } else { 0 }
+}
+
+fn lemma_aby3_a2b_mod64_equivalence(u_share: u64, x2_share: u64) -> u64 with [pure]
+  ens ret == 1 {
+  let exact_mod64: u64 = u128_to_u64_trunc(u64_to_u128(u_share) + u64_to_u128(x2_share));
+  let lo63: u64 = (u_share & 0x7FFFFFFFFFFFFFFF) + (x2_share & 0x7FFFFFFFFFFFFFFF);
+  let split64: u64 = (lo63 & 0x7FFFFFFFFFFFFFFF) ^ (((u_share >> 63) ^ (x2_share >> 63) ^ (lo63 >> 63)) << 63);
+  let split60: u64 = ((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) & 0x0FFFFFFFFFFFFFFF;
+  let ok64: bool = split64 == exact_mod64;
+  let ok60: bool = split60 == (exact_mod64 & 0x0FFFFFFFFFFFFFFF);
+  if ok64 && ok60 then { 1 } else { 0 }
+}
+
+fn lemma_tanimoto_linearization_all5(a: u64, b: u64, c: u64) -> u64 with [pure]
+  req a <= 2048
+  req b <= 2048
+  req c <= a
+  req c <= b
+  ens ret == 1 {
+  let au: u128 = u64_to_u128(a);
+  let bu: u128 = u64_to_u128(b);
+  let cu: u128 = u64_to_u128(c);
+  let denom: u128 = (au + bu) - cu;
+  let sum_ab: u128 = au + bu;
+
+  // tau = 0.50 (p=1, q=2): 2*c >= 1*(a+b-c) <=> 3*c >= a+b
+  let e50: bool = ((2u128 * cu) >= denom) == ((3u128 * cu) >= sum_ab);
+  // tau = 0.70 (p=7, q=10): 10*c >= 7*(a+b-c) <=> 17*c >= 7*(a+b)
+  let e70: bool = ((10u128 * cu) >= (7u128 * denom)) == ((17u128 * cu) >= (7u128 * sum_ab));
+  // tau = 0.75 (p=3, q=4): 4*c >= 3*(a+b-c) <=> 7*c >= 3*(a+b)
+  let e75: bool = ((4u128 * cu) >= (3u128 * denom)) == ((7u128 * cu) >= (3u128 * sum_ab));
+  // tau = 0.80 (p=4, q=5): 5*c >= 4*(a+b-c) <=> 9*c >= 4*(a+b)
+  let e80: bool = ((5u128 * cu) >= (4u128 * denom)) == ((9u128 * cu) >= (4u128 * sum_ab));
+  // tau = 0.85 (p=17, q=20): 20*c >= 17*(a+b-c) <=> 37*c >= 17*(a+b)
+  let e85: bool = ((20u128 * cu) >= (17u128 * denom)) == ((37u128 * cu) >= (17u128 * sum_ab));
+
+  if e50 && e70 && e75 && e80 && e85 then { 1 } else { 0 }
+}
+
+fn lemma_general_tversky_linearization(
+  x_qdc: u64, y_pdc: u64, pa_a: u64, pb_b: u64, pa_c: u64, pb_c: u64
+) -> u64 with [pure]
+  req x_qdc <= 1048575
+  req y_pdc <= 1048575
+  req pa_a <= 1048575
+  req pb_b <= 1048575
+  req pa_c <= pa_a
+  req pb_c <= pb_b
+  req y_pdc <= (pa_c + pb_c)
+  ens ret == 1 {
+  // Universal rational Tversky linearization over u128 covering all drug-screening weights <= 2^20 - 1:
+  // Let x_qdc = q*d*c, y_pdc = p*d*c, pa_a = p*alpha_n*a, pb_b = p*beta_n*b, pa_c = p*alpha_n*c, pb_c = p*beta_n*c.
+  // Proves BOTH exact cancellation identity (rhs + delta == pa_a + pb_b) AND exact order preservation
+  // (x_qdc >= rhs <=> x_qdc + delta >= pa_a + pb_b), where delta = p*(alpha_n + beta_n - d)*c.
+  let xu: u128 = u64_to_u128(x_qdc);
+  let yu: u128 = u64_to_u128(y_pdc);
+  let paa: u128 = u64_to_u128(pa_a);
+  let pbb: u128 = u64_to_u128(pb_b);
+  let pac: u128 = u64_to_u128(pa_c);
+  let pbc: u128 = u64_to_u128(pb_c);
+  let rhs: u128 = yu + (paa - pac) + (pbb - pbc);
+  let delta: u128 = (pac + pbc) - yu;
+  let ok_id: bool = (rhs + delta) == (paa + pbb);
+  let ok_ord: bool = (xu >= rhs) == ((xu + delta) >= (rhs + delta));
+  if ok_id && ok_ord then { 1 } else { 0 }
+}
+
+fn lemma_tversky_dice_specializations(a: u64, b: u64, c: u64) -> u64 with [pure]
+  req a <= 2048
+  req b <= 2048
+  req c <= a
+  req c <= b
+  ens (ret & 1) == 1
+  ens ((ret >> 1) & 1) == 1
+  ens ((ret >> 2) & 1) == 1
+  ens ((ret >> 3) & 1) == 1 {
+  // Exact u128 denominator & coefficient specializations unifying Tanimoto (1,1,1),
+  // Sorensen-Dice (1,1,2), Asymmetric Scaffold-Hopping Tversky (9,1,10), and Non-Convex Tversky (2,1,2):
+  let au: u128 = u64_to_u128(a);
+  let bu: u128 = u64_to_u128(b);
+  let cu: u128 = u64_to_u128(c);
+
+  // 1. Tanimoto (alpha=1, beta=1): c + (a-c) + (b-c) == (a + b) - c
+  let ok_tan: u64 = if ((cu + (au - cu) + (bu - cu)) == ((au + bu) - cu)) then { 1 } else { 0 };
+  // 2. Sorensen-Dice (alpha=1/2, beta=1/2): 2*c + (a-c) + (b-c) == a + b => 40*c >= 17*(a+b)
+  let ok_dice: u64 = if (((2u128 * cu) + (au - cu) + (bu - cu)) == (au + bu)) then { 1 } else { 0 };
+  // 3. Asymmetric Tversky (alpha=0.9, beta=0.1, tau=17/20): 10*c + 9*(a-c) + (b-c) == 9*a + b, and 17*(9*a + b) == 153*a + 17*b
+  let asym91_d: u128 = (10u128 * cu) + (9u128 * (au - cu)) + (bu - cu);
+  let ok_asym91: u64 = if (asym91_d == ((9u128 * au) + bu)) && ((17u128 * ((9u128 * au) + bu)) == ((153u128 * au) + (17u128 * bu))) then { 1 } else { 0 };
+  // 4. Non-convex Tversky (alpha=1, beta=0.5, d=2): (2*c + 2*(a-c) + (b-c)) + c == 2*a + b
+  let asym21_d: u128 = (2u128 * cu) + (2u128 * (au - cu)) + (bu - cu);
+  let ok_asym21: u64 = if ((asym21_d + cu) == ((2u128 * au) + bu)) then { 1 } else { 0 };
+
+  ok_tan ^ (ok_dice << 1) ^ (ok_asym91 << 2) ^ (ok_asym21 << 3)
+}
+
+fn lemma_exact_substructure_and_shift_add_equiv(a: u64, b: u64, c: u64) -> u64 with [pure]
+  req a <= 2048
+  req b <= 2048
+  req c <= a
+  req c <= b
+  ens ret == 1 {
+  // 1. Exact substructure: A subset B <=> |A \ B| = a - c == 0 <=> c == a
+  let ok_sub: bool = ((a - c) == 0) == (c == a);
+  // 2. Shift-add identities used inside Bristol circuits (zero gap between circuit ens and linear algebra!)
+  let c37_sh: u64 = (c << 5) + ((c << 2) + c);
+  let a17_sh: u64 = (a << 4) + a;
+  let b17_sh: u64 = (b << 4) + b;
+  let c40_sh: u64 = ((c << 2) + c) << 3;
+  let c200_sh: u64 = (((c << 4) + (c << 3)) + c) << 3;
+  let a153_sh: u64 = (a17_sh << 3) + a17_sh;
+
+  let ok_tan: bool = (c37_sh == (37 * c)) && ((a17_sh + b17_sh) == (17 * (a + b)));
+  let ok_dice: bool = c40_sh == (40 * c);
+  let ok_tv: bool = (c200_sh == (200 * c)) && ((a153_sh + b17_sh) == ((153 * a) + (17 * b)));
+  if ok_sub && ok_tan && ok_dice && ok_tv then { 1 } else { 0 }
+}

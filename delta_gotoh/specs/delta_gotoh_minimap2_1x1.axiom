@@ -1,0 +1,119 @@
+mod delta_gotoh_minimap2_1x1
+
+fn spec_max2_u16(x: u16, y: u16) -> u16 with [pure] {
+  if x >= y then { x } else { y }
+}
+
+fn spec_gotoh_minimap2_1x1(a: u16, b: u16, state: u16) -> u16 with [pure] {
+  let z0c: u16 = a & 0;
+  let u_l: u16 = state & (z0c + 7);
+  let p_l: u16 = (state >> 3) & (z0c + 3);
+  let v_t: u16 = (state >> 5) & (z0c + 7);
+  let q_t: u16 = (state >> 8) & (z0c + 3);
+  let ep: u16 = u_l + p_l;
+  let fp: u16 = v_t + q_t;
+  let sp: u16 = if (a & (z0c + 3)) == (b & (z0c + 3)) then { z0c + 7 } else { z0c + 4 };
+  let z: u16 = spec_max2_u16(sp, spec_max2_u16(ep, fp));
+  let u_out: u16 = z - v_t;
+  let v_out: u16 = z - u_l;
+  let p_out: u16 = if ep + (z0c + 2) >= z then { ep + (z0c + 2) - z } else { z0c };
+  let q_out: u16 = if fp + (z0c + 2) >= z then { fp + (z0c + 2) - z } else { z0c };
+  let z_lo: u16 = z - (z0c + 4);
+  u_out + (p_out << 3) + (v_out << 5) + (q_out << 8) + (z_lo << 10)
+}
+
+fn delta_gotoh_minimap2_1x1(a: u16 @party0, b: u16 @party1, state: u16) -> u16 with [pure]
+  req a <= (a & 0) + 3 && b <= (b & 0) + 3 && state <= (state & 0) + 1023
+      && ((state >> 3) & ((state & 0) + 3)) <= (state & 0) + 2
+      && ((state >> 8) & ((state & 0) + 3)) <= (state & 0) + 2
+      && ((state & ((state & 0) + 7)) + ((state >> 3) & ((state & 0) + 3))) <= (state & 0) + 7
+      && (((state >> 5) & ((state & 0) + 7)) + ((state >> 8) & ((state & 0) + 3))) <= (state & 0) + 7
+  ens ret == spec_gotoh_minimap2_1x1(a, b, state) {
+  let c0: u16 = a & 0;
+  let c1: u16 = c0 + 1;
+  let a0: u16 = a & c1;
+  let a1: u16 = (a >> 1) & c1;
+  let b0: u16 = b & c1;
+  let b1: u16 = (b >> 1) & c1;
+  let eq: u16 = ((a0 ^ b0) ^ c1) & ((a1 ^ b1) ^ c1);
+
+  let u0: u16 = state & c1;
+  let u1: u16 = (state >> 1) & c1;
+  let u2: u16 = (state >> 2) & c1;
+  let pl0: u16 = (state >> 3) & c1;
+  let pl1: u16 = (state >> 4) & c1;
+  let v0: u16 = (state >> 5) & c1;
+  let v1: u16 = (state >> 6) & c1;
+  let v2: u16 = (state >> 7) & c1;
+  let qt0: u16 = (state >> 8) & c1;
+  let qt1: u16 = (state >> 9) & c1;
+
+  // Ep = u_l + p_l (2 ANDs)
+  let e0: u16 = u0 ^ pl0;
+  let ce0: u16 = u0 & pl0;
+  let eac: u16 = u1 ^ ce0;
+  let ebc: u16 = pl1 ^ ce0;
+  let e1: u16 = eac ^ pl1;
+  let ce1: u16 = ce0 ^ (eac & ebc);
+  let e2: u16 = u2 ^ ce1;
+
+  // Fp = v_t + q_t (2 ANDs)
+  let f0: u16 = v0 ^ qt0;
+  let cf0: u16 = v0 & qt0;
+  let fac: u16 = v1 ^ cf0;
+  let fbc: u16 = qt1 ^ cf0;
+  let f1: u16 = fac ^ qt1;
+  let cf1: u16 = cf0 ^ (fac & fbc);
+  let f2: u16 = v2 ^ cf1;
+
+  // M = max(Ep, Fp) (6 ANDs)
+  let lt0: u16 = (e0 ^ c1) & f0;
+  let lt1: u16 = lt0 ^ (((e1 ^ c1) ^ lt0) & (f1 ^ lt0));
+  let lt2: u16 = lt1 ^ (((e2 ^ c1) ^ lt1) & (f2 ^ lt1));
+  let m0: u16 = e0 ^ (lt2 & (e0 ^ f0));
+  let m1: u16 = e1 ^ (lt2 & (e1 ^ f1));
+  let m2: u16 = ((e2 ^ c1) & (f2 ^ c1)) ^ c1;
+
+  // Z = max(eq ? 7 : 4, M) (3 ANDs; Z[2] = 1 constant!)
+  let k: u16 = (eq ^ c1) & m2;
+  let z0: u16 = eq ^ (k & m0);
+  let z1: u16 = eq ^ (k & m1);
+
+  // U = Z - v_t (2 ANDs; Z[2] = 1)
+  let uo0: u16 = z0 ^ v0;
+  let bu0: u16 = (z0 ^ c1) & v0;
+  let uo1: u16 = z1 ^ v1 ^ bu0;
+  let bu1: u16 = bu0 ^ (((z1 ^ c1) ^ bu0) & (v1 ^ bu0));
+  let uo2: u16 = (v2 ^ bu1) ^ c1;
+
+  // V = Z - u_l (2 ANDs; Z[2] = 1)
+  let vo0: u16 = z0 ^ u0;
+  let bv0: u16 = (z0 ^ c1) & u0;
+  let vo1: u16 = z1 ^ u1 ^ bv0;
+  let bv1: u16 = bv0 ^ (((z1 ^ c1) ^ bv0) & (u1 ^ bv0));
+  let vo2: u16 = (u2 ^ bv1) ^ c1;
+
+  // P = max(Ep + 2 - Z, 0) (4 ANDs — proven optimal: k=3 UNSAT!)
+  let de0: u16 = z0 ^ e0;
+  let bpe0: u16 = (z0 ^ c1) & e0;
+  let de1: u16 = z1 ^ e1 ^ bpe0;
+  let bpe1: u16 = bpe0 ^ (((z1 ^ c1) ^ bpe0) & (e1 ^ bpe0));
+  let de2: u16 = (e2 ^ bpe1) ^ c1;
+  let sme: u16 = (de2 ^ c1) & (de1 ^ c1);
+  let po1: u16 = sme & (de0 ^ c1);
+  let po0: u16 = sme ^ po1;
+
+  // Q = max(Fp + 2 - Z, 0) (4 ANDs — proven optimal: k=3 UNSAT!)
+  let df0: u16 = z0 ^ f0;
+  let bqf0: u16 = (z0 ^ c1) & f0;
+  let df1: u16 = z1 ^ f1 ^ bqf0;
+  let bqf1: u16 = bqf0 ^ (((z1 ^ c1) ^ bqf0) & (f1 ^ bqf0));
+  let df2: u16 = (f2 ^ bqf1) ^ c1;
+  let smf: u16 = (df2 ^ c1) & (df1 ^ c1);
+  let qo1: u16 = smf & (df0 ^ c1);
+  let qo0: u16 = smf ^ qo1;
+
+  uo0 + (uo1 << 1) + (uo2 << 2) + (po0 << 3) + (po1 << 4)
+    + (vo0 << 5) + (vo1 << 6) + (vo2 << 7) + (qo0 << 8) + (qo1 << 9)
+    + (z0 << 10) + (z1 << 11)
+}

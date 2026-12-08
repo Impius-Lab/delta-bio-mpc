@@ -1,0 +1,353 @@
+{
+  "axiom_version": "axiom 11.0.0",
+  "circuits": {
+    "delta_gotoh_affine1_1x1": {
+      "matrix": "affine1",
+      "kind": "1x1",
+      "num_gates": 95,
+      "num_wires": 143,
+      "in_widths": [
+        16,
+        16,
+        16
+      ],
+      "out_widths": [
+        16
+      ],
+      "and_count": 18,
+      "xor_count": 63,
+      "inv_count": 14,
+      "ands_per_cell": 18,
+      "has_blank_line_4": true,
+      "bristol_sha256": "8942afa1813efe3b482d020ca667d20e4a3bc4fd09ddd6080dff9c9735b058a0",
+      "byte_exact_recompile": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_lrat_replayed": true,
+      "source_rup_steps": 7409,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "obligations_certified": 1,
+      "source_tcb_verify_latency_us": 11226,
+      "tcb_verify_latency_us": 89,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_rejected": true,
+      "functional_check": {
+        "mode": "exhaustive",
+        "checks_passed": 968
+      }
+    },
+    "delta_gotoh_minimap2_1x1": {
+      "matrix": "minimap2",
+      "kind": "1x1",
+      "num_gates": 107,
+      "num_wires": 155,
+      "in_widths": [
+        16,
+        16,
+        16
+      ],
+      "out_widths": [
+        16
+      ],
+      "and_count": 26,
+      "xor_count": 65,
+      "inv_count": 16,
+      "ands_per_cell": 26,
+      "has_blank_line_4": true,
+      "bristol_sha256": "407890290f9eb1eaa1c4c1607b392b262ef9a32cd59060dddfe8f81dd0825c5d",
+      "byte_exact_recompile": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_lrat_replayed": true,
+      "source_rup_steps": 9365,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "obligations_certified": 1,
+      "source_tcb_verify_latency_us": 14880,
+      "tcb_verify_latency_us": 100,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_rejected": true,
+      "functional_check": {
+        "mode": "exhaustive",
+        "checks_passed": 3528
+      }
+    },
+    "delta_gotoh_bwamem_1x1": {
+      "matrix": "bwamem",
+      "kind": "1x1",
+      "num_gates": 200,
+      "num_wires": 296,
+      "in_widths": [
+        32,
+        32,
+        32
+      ],
+      "out_widths": [
+        32
+      ],
+      "and_count": 40,
+      "xor_count": 139,
+      "inv_count": 21,
+      "ands_per_cell": 40,
+      "has_blank_line_4": true,
+      "bristol_sha256": "61d31f4fb7f2cd90e3a5f053d3308ab3f0396fd1402344c96177d609b7cbeccb",
+      "byte_exact_recompile": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_lrat_replayed": true,
+      "source_rup_steps": 124629,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "obligations_certified": 6,
+      "source_tcb_verify_latency_us": 155304,
+      "tcb_verify_latency_us": 190,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_rejected": true,
+      "functional_check": {
+        "mode": "exhaustive_state_space_plus_1k_bases",
+        "checks_passed": 17562
+      }
+    },
+    "delta_gotoh_affine1_2x2": {
+      "matrix": "affine1",
+      "kind": "2x2",
+      "num_gates": 361,
+      "num_wires": 457,
+      "in_widths": [
+        32,
+        32,
+        32
+      ],
+      "out_widths": [
+        32
+      ],
+      "and_count": 72,
+      "xor_count": 233,
+      "inv_count": 56,
+      "ands_per_cell": 18.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "597c390d13ae239670cb893cb1ae873412f8b409a43e086f0426690690e776f0",
+      "byte_exact_recompile": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_lrat_replayed": true,
+      "source_rup_steps": 525131,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "obligations_certified": 6,
+      "source_tcb_verify_latency_us": 1021125,
+      "tcb_verify_latency_us": 393,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_rejected": true,
+      "functional_check": {
+        "mode": "differential_textbook_gotoh_2x2_500",
+        "checks_passed": 500
+      }
+    },
+    "delta_gotoh_minimap2_2x2": {
+      "matrix": "minimap2",
+      "kind": "2x2",
+      "num_gates": 409,
+      "num_wires": 505,
+      "in_widths": [
+        32,
+        32,
+        32
+      ],
+      "out_widths": [
+        32
+      ],
+      "and_count": 104,
+      "xor_count": 241,
+      "inv_count": 64,
+      "ands_per_cell": 26.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "6d6a8195cf629d89d68c3de80138b099b2b3eca86e400959821a65d569bb0d44",
+      "byte_exact_recompile": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_lrat_replayed": true,
+      "source_rup_steps": 671544,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "obligations_certified": 6,
+      "source_tcb_verify_latency_us": 1237586,
+      "tcb_verify_latency_us": 455,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_rejected": true,
+      "functional_check": {
+        "mode": "differential_textbook_gotoh_2x2_500",
+        "checks_passed": 500
+      }
+    },
+    "delta_gotoh_bwamem_2x2": {
+      "matrix": "bwamem",
+      "kind": "2x2",
+      "num_gates": 761,
+      "num_wires": 953,
+      "in_widths": [
+        64,
+        64,
+        64
+      ],
+      "out_widths": [
+        64
+      ],
+      "and_count": 160,
+      "xor_count": 517,
+      "inv_count": 84,
+      "ands_per_cell": 40.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "e03ecac017291e176ec7916b7d46cd518e93a1c4080593bc4eaa6ccb513254e6",
+      "byte_exact_recompile": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_lrat_replayed": true,
+      "source_rup_steps": 2199038,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "obligations_certified": 6,
+      "source_tcb_verify_latency_us": 4294427,
+      "tcb_verify_latency_us": 845,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_rejected": true,
+      "functional_check": {
+        "mode": "differential_textbook_gotoh_2x2_500",
+        "checks_passed": 500
+      }
+    },
+    "delta_gotoh_minimap2_wave4_u128": {
+      "matrix": "minimap2",
+      "kind": "wave4_u128",
+      "num_gates": 489,
+      "num_wires": 873,
+      "in_widths": [
+        128,
+        128,
+        128
+      ],
+      "out_widths": [
+        128
+      ],
+      "and_count": 104,
+      "xor_count": 321,
+      "inv_count": 64,
+      "ands_per_cell": 26.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "3c5a3a8b98867ebd40a30c1f64b6c831616d1b84d99cdea8e24d7a9cc4567961",
+      "byte_exact_recompile": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_lrat_replayed": true,
+      "source_rup_steps": 1279566,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "obligations_certified": 5,
+      "source_tcb_verify_latency_us": 2225720,
+      "tcb_verify_latency_us": 964,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_rejected": true,
+      "functional_check": {
+        "mode": "differential_4lane_u128_500",
+        "checks_passed": 500
+      }
+    },
+    "delta_gotoh_bwamem_wave4_u128": {
+      "matrix": "bwamem",
+      "kind": "wave4_u128",
+      "num_gates": 797,
+      "num_wires": 1181,
+      "in_widths": [
+        128,
+        128,
+        128
+      ],
+      "out_widths": [
+        128
+      ],
+      "and_count": 160,
+      "xor_count": 553,
+      "inv_count": 84,
+      "ands_per_cell": 40.0,
+      "has_blank_line_4": true,
+      "bristol_sha256": "2747df07cd971d6f368395aa953d55c4bb56a243fd537d7c5bfa6bcea9b6b6c5",
+      "byte_exact_recompile": true,
+      "certification_scope": "netlist_translation_validated",
+      "lrat_status": "VERIFIED_LRAT",
+      "source_lrat_replayed": true,
+      "source_rup_steps": 1893662,
+      "netlist_tv_rup_steps": 1,
+      "total_rat_steps": 0,
+      "obligations_certified": 5,
+      "source_tcb_verify_latency_us": 3456836,
+      "tcb_verify_latency_us": 1301,
+      "a11_mpc_security": "CLEAN",
+      "tamper_5way_rejected": true,
+      "functional_check": {
+        "mode": "differential_4lane_u128_500",
+        "checks_passed": 500
+      }
+    }
+  },
+  "lemmas": {
+    "lemma_inductive_range_invariant_affine1": {
+      "lrat_status": "VERIFIED_LRAT",
+      "rup_steps": 10540,
+      "rat_steps": 0,
+      "tcb_verify_latency_us": 14847,
+      "tamper_3way_rejected": true,
+      "a11_mpc_security": "CLEAN"
+    },
+    "lemma_inductive_range_invariant_minimap2": {
+      "lrat_status": "VERIFIED_LRAT",
+      "rup_steps": 9920,
+      "rat_steps": 0,
+      "tcb_verify_latency_us": 17416,
+      "tamper_3way_rejected": true,
+      "a11_mpc_security": "CLEAN"
+    },
+    "lemma_inductive_range_invariant_bwamem": {
+      "lrat_status": "VERIFIED_LRAT",
+      "rup_steps": 10389,
+      "rat_steps": 0,
+      "tcb_verify_latency_us": 39603,
+      "tamper_3way_rejected": true,
+      "a11_mpc_security": "CLEAN"
+    },
+    "lemma_zero_gate_banded_boundary_all3": {
+      "lrat_status": "VERIFIED_LRAT",
+      "rup_steps": 16857,
+      "rat_steps": 0,
+      "tcb_verify_latency_us": 25121,
+      "tamper_3way_rejected": true,
+      "a11_mpc_security": "CLEAN"
+    },
+    "lemma_semiglobal_telescoping_all3": {
+      "lrat_status": "VERIFIED_LRAT",
+      "rup_steps": 18375,
+      "rat_steps": 0,
+      "tcb_verify_latency_us": 38347,
+      "tamper_3way_rejected": true,
+      "a11_mpc_security": "CLEAN"
+    }
+  },
+  "semantic_mutant_rejected": true,
+  "summary": {
+    "circuits_certified": 8,
+    "lemmas_certified": 5,
+    "total_receipts": 13,
+    "all_source_lrat_replayed": true,
+    "all_netlist_translation_validated": true,
+    "all_a11_clean_zero_z3": true,
+    "circuit_source_rup_steps": 6710344,
+    "lemma_source_rup_steps": 66081,
+    "total_source_rup_steps": 6776425,
+    "total_netlist_tv_rup_steps": 8,
+    "total_rat_steps": 0,
+    "tamper_checks_passed": 55,
+    "tamper_checks_total": 55,
+    "semantic_mutant_rejected": true,
+    "elapsed_s": 257.22
+  }
+}

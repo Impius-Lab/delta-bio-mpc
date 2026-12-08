@@ -1,0 +1,89 @@
+mod delta_gotoh_affine1_1x1
+
+fn spec_max2_u16(x: u16, y: u16) -> u16 with [pure] {
+  if x >= y then { x } else { y }
+}
+
+fn spec_gotoh_affine1_1x1(a: u16, b: u16, state: u16) -> u16 with [pure] {
+  let z0c: u16 = a & 0;
+  let u_l: u16 = state & (z0c + 7);
+  let p_l: u16 = (state >> 3) & (z0c + 1);
+  let v_t: u16 = (state >> 4) & (z0c + 7);
+  let q_t: u16 = (state >> 7) & (z0c + 1);
+  let ep: u16 = u_l + p_l;
+  let fp: u16 = v_t + q_t;
+  let sp: u16 = if (a & (z0c + 3)) == (b & (z0c + 3)) then { z0c + 5 } else { z0c + 3 };
+  let z: u16 = spec_max2_u16(sp, spec_max2_u16(ep, fp));
+  let u_out: u16 = z - v_t;
+  let v_out: u16 = z - u_l;
+  let p_out: u16 = if ep + (z0c + 1) >= z then { ep + (z0c + 1) - z } else { z0c };
+  let q_out: u16 = if fp + (z0c + 1) >= z then { fp + (z0c + 1) - z } else { z0c };
+  u_out + (p_out << 3) + (v_out << 4) + (q_out << 7) + (z << 8)
+}
+
+fn delta_gotoh_affine1_1x1(a: u16 @party0, b: u16 @party1, state: u16) -> u16 with [pure]
+  req a <= (a & 0) + 3 && b <= (b & 0) + 3 && state <= (state & 0) + 255
+      && ((state & ((state & 0) + 7)) + ((state >> 3) & ((state & 0) + 1))) <= (state & 0) + 5
+      && (((state >> 4) & ((state & 0) + 7)) + ((state >> 7) & ((state & 0) + 1))) <= (state & 0) + 5
+  ens ret == spec_gotoh_affine1_1x1(a, b, state) {
+  let c0: u16 = a & 0;
+  let c1: u16 = c0 + 1;
+  let a0: u16 = a & c1;
+  let a1: u16 = (a >> 1) & c1;
+  let b0: u16 = b & c1;
+  let b1: u16 = (b >> 1) & c1;
+  let eq: u16 = ((a0 ^ b0) ^ c1) & ((a1 ^ b1) ^ c1);
+
+  let u0: u16 = state & c1;
+  let u1: u16 = (state >> 1) & c1;
+  let u2: u16 = (state >> 2) & c1;
+  let pl0: u16 = (state >> 3) & c1;
+  let v0: u16 = (state >> 4) & c1;
+  let v1: u16 = (state >> 5) & c1;
+  let v2: u16 = (state >> 6) & c1;
+  let qt0: u16 = (state >> 7) & c1;
+
+  let e0: u16 = u0 ^ pl0;
+  let ce0: u16 = u0 & pl0;
+  let e1: u16 = u1 ^ ce0;
+  let ce1: u16 = u1 & ce0;
+  let e2: u16 = u2 ^ ce1;
+
+  let f0: u16 = v0 ^ qt0;
+  let cf0: u16 = v0 & qt0;
+  let f1: u16 = v1 ^ cf0;
+  let cf1: u16 = v1 & cf0;
+  let f2: u16 = v2 ^ cf1;
+
+  // Z3-synthesized exact 5-AND Z = max(eq ? 5 : 3, Ep, Fp)
+  let g0: u16 = (c1 ^ e2) & (eq ^ e2);
+  let g1: u16 = (c1 ^ e0 ^ e1 ^ e2) & (c1 ^ eq ^ e2 ^ g0);
+  let g2: u16 = (c1 ^ f0 ^ g0) & (c1 ^ eq ^ f0 ^ f2 ^ g0);
+  let g3: u16 = (c1 ^ e0 ^ e1 ^ e2 ^ f2 ^ g1) & (c1 ^ eq ^ e0 ^ e1 ^ f0 ^ g1 ^ g2);
+  let g4: u16 = (eq ^ f2) & (e2 ^ f0);
+  let z0: u16 = c1 ^ eq ^ e2 ^ f2 ^ g0 ^ g3;
+  let z2: u16 = c1 ^ e2 ^ f0 ^ g2 ^ g4;
+  let z1: u16 = c1 ^ z2;
+
+  // U = Z - v_t (2 ANDs)
+  let uo0: u16 = z0 ^ v0;
+  let bu0: u16 = (z0 ^ c1) & v0;
+  let uo1: u16 = z1 ^ v1 ^ bu0;
+  let bu1: u16 = bu0 ^ (((z1 ^ c1) ^ bu0) & (v1 ^ bu0));
+  let uo2: u16 = z2 ^ v2 ^ bu1;
+
+  // V = Z - u_l (2 ANDs)
+  let vo0: u16 = z0 ^ u0;
+  let bv0: u16 = (z0 ^ c1) & u0;
+  let vo1: u16 = z1 ^ u1 ^ bv0;
+  let bv1: u16 = bv0 ^ (((z1 ^ c1) ^ bv0) & (u1 ^ bv0));
+  let vo2: u16 = z2 ^ u2 ^ bv1;
+
+  // P = (Z == Ep) (2 ANDs), Q = (Z == Fp) (2 ANDs)
+  let po0: u16 = (((z0 ^ e0) ^ c1) & ((z1 ^ e1) ^ c1)) & ((z2 ^ e2) ^ c1);
+  let qo0: u16 = (((z0 ^ f0) ^ c1) & ((z1 ^ f1) ^ c1)) & ((z2 ^ f2) ^ c1);
+
+  uo0 + (uo1 << 1) + (uo2 << 2) + (po0 << 3)
+    + (vo0 << 4) + (vo1 << 5) + (vo2 << 6) + (qo0 << 7)
+    + (z0 << 8) + (z1 << 9) + (z2 << 10)
+}

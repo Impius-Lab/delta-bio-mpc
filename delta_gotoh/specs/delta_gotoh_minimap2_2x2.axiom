@@ -1,0 +1,201 @@
+mod delta_gotoh_minimap2_2x2
+
+fn spec_max2_u32(x: u32, y: u32) -> u32 with [pure] {
+  if x >= y then { x } else { y }
+}
+
+// 100% genuine textbook Gotoh H, E, F DP on a 2x2 tile (H[0,0] = 64 so all scores >= 0, zero wraparound!)
+fn spec_gotoh_minimap2_2x2(a: u32, b: u32, state: u32) -> u32 with [pure] {
+  let c0: u32 = a & 0;
+  let q: u32 = c0 + 3;
+  let o: u32 = c0 + 2;
+  let e: u32 = c0 + 1;
+  let a0: u32 = a & (c0 + 3);
+  let a1: u32 = (a >> 2) & (c0 + 3);
+  let b0: u32 = b & (c0 + 3);
+  let b1: u32 = (b >> 2) & (c0 + 3);
+
+  let u10: u32 = state & (c0 + 7);
+  let p10: u32 = (state >> 3) & (c0 + 3);
+  let u20: u32 = (state >> 5) & (c0 + 7);
+  let p20: u32 = (state >> 8) & (c0 + 3);
+  let v01: u32 = (state >> 10) & (c0 + 7);
+  let q01: u32 = (state >> 13) & (c0 + 3);
+  let v02: u32 = (state >> 15) & (c0 + 7);
+  let q02: u32 = (state >> 18) & (c0 + 3);
+
+  let h00: u32 = c0 + 64;
+  let h01: u32 = h00 + v01 - q;
+  let h02: u32 = h01 + v02 - q;
+  let h10: u32 = h00 + u10 - q;
+  let h20: u32 = h10 + u20 - q;
+  let e10: u32 = h10 + p10 - o;
+  let e20: u32 = h20 + p20 - o;
+  let f01: u32 = h01 + q01 - o;
+  let f02: u32 = h02 + q02 - o;
+
+  let e11: u32 = spec_max2_u32(e10 - e, h10 - q);
+  let f11: u32 = spec_max2_u32(f01 - e, h01 - q);
+  let h11: u32 = spec_max2_u32(if a0 == b0 then { h00 + (c0 + 1) } else { h00 - (c0 + 2) }, spec_max2_u32(e11, f11));
+
+  let e12: u32 = spec_max2_u32(e11 - e, h11 - q);
+  let f12: u32 = spec_max2_u32(f02 - e, h02 - q);
+  let h12: u32 = spec_max2_u32(if a0 == b1 then { h01 + (c0 + 1) } else { h01 - (c0 + 2) }, spec_max2_u32(e12, f12));
+
+  let e21: u32 = spec_max2_u32(e20 - e, h20 - q);
+  let f21: u32 = spec_max2_u32(f11 - e, h11 - q);
+  let h21: u32 = spec_max2_u32(if a1 == b0 then { h10 + (c0 + 1) } else { h10 - (c0 + 2) }, spec_max2_u32(e21, f21));
+
+  let e22: u32 = spec_max2_u32(e21 - e, h21 - q);
+  let f22: u32 = spec_max2_u32(f12 - e, h12 - q);
+  let h22: u32 = spec_max2_u32(if a1 == b1 then { h11 + (c0 + 1) } else { h11 - (c0 + 2) }, spec_max2_u32(e22, f22));
+
+  let u12: u32 = h12 + q - h02;
+  let p12: u32 = if e12 + o >= h12 then { e12 + o - h12 } else { c0 };
+  let u22: u32 = h22 + q - h12;
+  let p22: u32 = if e22 + o >= h22 then { e22 + o - h22 } else { c0 };
+  let v21: u32 = h21 + q - h20;
+  let q21: u32 = if f21 + o >= h21 then { f21 + o - h21 } else { c0 };
+  let v22: u32 = h22 + q - h21;
+  let q22: u32 = if f22 + o >= h22 then { f22 + o - h22 } else { c0 };
+  let z11_lo: u32 = (h11 + q + q - h00) - (c0 + 4);
+  let z22_lo: u32 = (h22 + q + q - h11) - (c0 + 4);
+
+  u12 ^ (p12 << 3) ^ (u22 << 5) ^ (p22 << 8)
+    ^ (v21 << 10) ^ (q21 << 13) ^ (v22 << 15) ^ (q22 << 18)
+    ^ (z11_lo << 20) ^ (z22_lo << 22)
+}
+
+fn cell_minimap2_u32(a_base: u32, b_base: u32, up: u32, vq: u32) -> u32 with [pure] {
+  let c0: u32 = a_base & 0;
+  let c1: u32 = c0 + 1;
+  let a0: u32 = a_base & c1;
+  let a1: u32 = (a_base >> 1) & c1;
+  let b0: u32 = b_base & c1;
+  let b1: u32 = (b_base >> 1) & c1;
+  let eq: u32 = ((a0 ^ b0) ^ c1) & ((a1 ^ b1) ^ c1);
+
+  let u0: u32 = up & c1;
+  let u1: u32 = (up >> 1) & c1;
+  let u2: u32 = (up >> 2) & c1;
+  let pl0: u32 = (up >> 3) & c1;
+  let pl1: u32 = (up >> 4) & c1;
+  let v0: u32 = vq & c1;
+  let v1: u32 = (vq >> 1) & c1;
+  let v2: u32 = (vq >> 2) & c1;
+  let qt0: u32 = (vq >> 3) & c1;
+  let qt1: u32 = (vq >> 4) & c1;
+
+  let e0: u32 = u0 ^ pl0;
+  let ce0: u32 = u0 & pl0;
+  let eac: u32 = u1 ^ ce0;
+  let e1: u32 = eac ^ pl1;
+  let ce1: u32 = ce0 ^ (eac & (pl1 ^ ce0));
+  let e2: u32 = u2 ^ ce1;
+
+  let f0: u32 = v0 ^ qt0;
+  let cf0: u32 = v0 & qt0;
+  let fac: u32 = v1 ^ cf0;
+  let f1: u32 = fac ^ qt1;
+  let cf1: u32 = cf0 ^ (fac & (qt1 ^ cf0));
+  let f2: u32 = v2 ^ cf1;
+
+  let lt0: u32 = (e0 ^ c1) & f0;
+  let lt1: u32 = lt0 ^ (((e1 ^ c1) ^ lt0) & (f1 ^ lt0));
+  let lt2: u32 = lt1 ^ (((e2 ^ c1) ^ lt1) & (f2 ^ lt1));
+  let m0: u32 = e0 ^ (lt2 & (e0 ^ f0));
+  let m1: u32 = e1 ^ (lt2 & (e1 ^ f1));
+  let m2: u32 = ((e2 ^ c1) & (f2 ^ c1)) ^ c1;
+
+  let k: u32 = (eq ^ c1) & m2;
+  let z0: u32 = eq ^ (k & m0);
+  let z1: u32 = eq ^ (k & m1);
+
+  let uo0: u32 = z0 ^ v0;
+  let bu0: u32 = (z0 ^ c1) & v0;
+  let uo1: u32 = z1 ^ v1 ^ bu0;
+  let bu1: u32 = bu0 ^ (((z1 ^ c1) ^ bu0) & (v1 ^ bu0));
+  let uo2: u32 = (v2 ^ bu1) ^ c1;
+
+  let vo0: u32 = z0 ^ u0;
+  let bv0: u32 = (z0 ^ c1) & u0;
+  let vo1: u32 = z1 ^ u1 ^ bv0;
+  let bv1: u32 = bv0 ^ (((z1 ^ c1) ^ bv0) & (u1 ^ bv0));
+  let vo2: u32 = (u2 ^ bv1) ^ c1;
+
+  let de0: u32 = z0 ^ e0;
+  let bpe0: u32 = (z0 ^ c1) & e0;
+  let de1: u32 = z1 ^ e1 ^ bpe0;
+  let bpe1: u32 = bpe0 ^ (((z1 ^ c1) ^ bpe0) & (e1 ^ bpe0));
+  let de2: u32 = (e2 ^ bpe1) ^ c1;
+  let sme: u32 = (de2 ^ c1) & (de1 ^ c1);
+  let po1: u32 = sme & (de0 ^ c1);
+  let po0: u32 = sme ^ po1;
+
+  let df0: u32 = z0 ^ f0;
+  let bqf0: u32 = (z0 ^ c1) & f0;
+  let df1: u32 = z1 ^ f1 ^ bqf0;
+  let bqf1: u32 = bqf0 ^ (((z1 ^ c1) ^ bqf0) & (f1 ^ bqf0));
+  let df2: u32 = (f2 ^ bqf1) ^ c1;
+  let smf: u32 = (df2 ^ c1) & (df1 ^ c1);
+  let qo1: u32 = smf & (df0 ^ c1);
+  let qo0: u32 = smf ^ qo1;
+
+  uo0 ^ (uo1 << 1) ^ (uo2 << 2) ^ (po0 << 3) ^ (po1 << 4)
+    ^ (vo0 << 5) ^ (vo1 << 6) ^ (vo2 << 7) ^ (qo0 << 8) ^ (qo1 << 9)
+    ^ (z0 << 10) ^ (z1 << 11)
+}
+
+fn delta_gotoh_minimap2_2x2(a: u32 @party0, b: u32 @party1, state: u32) -> u32 with [pure]
+  req a <= (a & 0) + 15 && b <= (b & 0) + 15 && state <= (state & 0) + 1048575
+      && ((state >> 3) & ((state & 0) + 3)) <= (state & 0) + 2
+      && ((state >> 8) & ((state & 0) + 3)) <= (state & 0) + 2
+      && ((state >> 13) & ((state & 0) + 3)) <= (state & 0) + 2
+      && ((state >> 18) & ((state & 0) + 3)) <= (state & 0) + 2
+      && ((state & ((state & 0) + 7)) + ((state >> 3) & ((state & 0) + 3))) <= (state & 0) + 7
+      && (((state >> 5) & ((state & 0) + 7)) + ((state >> 8) & ((state & 0) + 3))) <= (state & 0) + 7
+      && (((state >> 10) & ((state & 0) + 7)) + ((state >> 13) & ((state & 0) + 3))) <= (state & 0) + 7
+      && (((state >> 15) & ((state & 0) + 7)) + ((state >> 18) & ((state & 0) + 3))) <= (state & 0) + 7
+      && ((state & ((state & 0) + 7)) + ((state >> 3) & ((state & 0) + 3)) + ((state & 0) + 2)) <= ((state & 0) + 7) + ((state >> 10) & ((state & 0) + 7))
+      && (((state >> 10) & ((state & 0) + 7)) + ((state >> 13) & ((state & 0) + 3)) + ((state & 0) + 2)) <= ((state & 0) + 7) + (state & ((state & 0) + 7))
+      && (((state >> 5) & ((state & 0) + 7)) + ((state >> 8) & ((state & 0) + 3))) <= ((state & 0) + 5) + ((state >> 3) & ((state & 0) + 3))
+      && (((state >> 15) & ((state & 0) + 7)) + ((state >> 18) & ((state & 0) + 3))) <= ((state & 0) + 5) + ((state >> 13) & ((state & 0) + 3))
+  ens (ret & ((a & 0) + 31)) == (spec_gotoh_minimap2_2x2(a, b, state) & ((a & 0) + 31))
+  ens ((ret >> 5) & ((a & 0) + 31)) == ((spec_gotoh_minimap2_2x2(a, b, state) >> 5) & ((a & 0) + 31))
+  ens ((ret >> 10) & ((a & 0) + 31)) == ((spec_gotoh_minimap2_2x2(a, b, state) >> 10) & ((a & 0) + 31))
+  ens ((ret >> 15) & ((a & 0) + 31)) == ((spec_gotoh_minimap2_2x2(a, b, state) >> 15) & ((a & 0) + 31))
+  ens ((ret >> 20) & ((a & 0) + 15)) == ((spec_gotoh_minimap2_2x2(a, b, state) >> 20) & ((a & 0) + 15))
+  ens (ret >> 24) == (a & 0) {
+  let c0: u32 = a & 0;
+  let m3: u32 = c0 + 3;
+  let m31: u32 = c0 + 31;
+  let a0: u32 = a & m3;
+  let a1: u32 = (a >> 2) & m3;
+  let b0: u32 = b & m3;
+  let b1: u32 = (b >> 2) & m3;
+
+  let up10: u32 = state & m31;
+  let up20: u32 = (state >> 5) & m31;
+  let vq01: u32 = (state >> 10) & m31;
+  let vq02: u32 = (state >> 15) & m31;
+
+  let r11: u32 = cell_minimap2_u32(a0, b0, up10, vq01);
+  let up11: u32 = r11 & m31;
+  let vq11: u32 = (r11 >> 5) & m31;
+  let z11: u32 = (r11 >> 10) & m3;
+
+  let r12: u32 = cell_minimap2_u32(a0, b1, up11, vq02);
+  let up12: u32 = r12 & m31;
+  let vq12: u32 = (r12 >> 5) & m31;
+
+  let r21: u32 = cell_minimap2_u32(a1, b0, up20, vq11);
+  let up21: u32 = r21 & m31;
+  let vq21: u32 = (r21 >> 5) & m31;
+
+  let r22: u32 = cell_minimap2_u32(a1, b1, up21, vq12);
+  let up22: u32 = r22 & m31;
+  let vq22: u32 = (r22 >> 5) & m31;
+  let z22: u32 = (r22 >> 10) & m3;
+
+  up12 ^ (up22 << 5) ^ (vq21 << 10) ^ (vq22 << 15) ^ (z11 << 20) ^ (z22 << 22)
+}

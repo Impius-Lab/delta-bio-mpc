@@ -1,0 +1,188 @@
+{
+  "znf717_global": {
+    "1000": {
+      "half_band": 50,
+      "gotoh_scores": {
+        "DNA_Affine1": 862,
+        "DNA_minimap2_2": 797,
+        "DNA_BWAMEM": 635
+      }
+    },
+    "2000": {
+      "half_band": 100,
+      "gotoh_scores": {
+        "DNA_Affine1": 1780,
+        "DNA_minimap2_2": 1678,
+        "DNA_BWAMEM": 1416
+      }
+    },
+    "4000": {
+      "half_band": 200,
+      "gotoh_scores": {
+        "DNA_Affine1": 3461,
+        "DNA_minimap2_2": 3210,
+        "DNA_BWAMEM": 2572
+      }
+    },
+    "10000": {
+      "half_band": 500,
+      "gotoh_scores": {
+        "DNA_Affine1": 8739,
+        "DNA_minimap2_2": 8146,
+        "DNA_BWAMEM": 6660
+      }
+    }
+  },
+  "clinvar_indels_global": {
+    "1000": {
+      "half_band": 50,
+      "gotoh_scores": {
+        "DNA_Affine1": 879,
+        "DNA_minimap2_2": 856,
+        "DNA_BWAMEM": 800
+      },
+      "events": [
+        {
+          "pos": 760,
+          "type": "DEL",
+          "len": 9,
+          "seq": "GGGACCAAT"
+        },
+        {
+          "pos": 520,
+          "type": "INS_DUP",
+          "len": 12,
+          "seq": "TAAATTTTGCTC"
+        },
+        {
+          "pos": 180,
+          "type": "DEL",
+          "len": 18,
+          "seq": "AGGATTCATCAACAGACC"
+        },
+        {
+          "type": "SNPS",
+          "count": 19
+        }
+      ]
+    },
+    "2000": {
+      "half_band": 100,
+      "gotoh_scores": {
+        "DNA_Affine1": 1783,
+        "DNA_minimap2_2": 1726,
+        "DNA_BWAMEM": 1602
+      },
+      "events": [
+        {
+          "pos": 1680,
+          "type": "INS_DUP",
+          "len": 12,
+          "seq": "AATTTGCATTTC"
+        },
+        {
+          "pos": 1250,
+          "type": "DEL",
+          "len": 12,
+          "seq": "TCTTCAATCCCA"
+        },
+        {
+          "pos": 710,
+          "type": "INS_DUP",
+          "len": 18,
+          "seq": "TCTGCTTTTATCTCTTTC"
+        },
+        {
+          "pos": 240,
+          "type": "DEL",
+          "len": 24,
+          "seq": "GCACAGACGAGGAGAGGTCCCATG"
+        },
+        {
+          "type": "SNPS",
+          "count": 52
+        }
+      ]
+    },
+    "4000": {
+      "half_band": 200,
+      "gotoh_scores": {
+        "DNA_Affine1": 3595,
+        "DNA_minimap2_2": 3479,
+        "DNA_BWAMEM": 3233
+      },
+      "events": [
+        {
+          "pos": 3510,
+          "type": "INS_DUP",
+          "len": 12,
+          "seq": "TCTTCTTGGTGC"
+        },
+        {
+          "pos": 2940,
+          "type": "DEL",
+          "len": 12,
+          "seq": "TGGCTAGCCAGT"
+        },
+        {
+          "pos": 2310,
+          "type": "INS_DUP",
+          "len": 18,
+          "seq": "AACCCAACAGCAAATGCA"
+        },
+        {
+          "pos": 1650,
+          "type": "DEL",
+          "len": 18,
+          "seq": "GAGAGTAAGGTGGTATCA"
+        },
+        {
+          "pos": 980,
+          "type": "INS_DUP",
+          "len": 24,
+          "seq": "AGGTTTTAGGACAACAGGTGGCAT"
+        },
+        {
+          "pos": 320,
+          "type": "DEL",
+          "len": 30,
+          "seq": "GGCCCGGTCATGAAAGCCCTTCCTGACTGG"
+        },
+        {
+          "type": "SNPS",
+          "count": 112
+        }
+      ]
+    }
+  },
+  "semiglobal_read_to_locus": {
+    "m150_n1000": {
+      "read_len": 150,
+      "locus_len": 1000,
+      "scores": {
+        "DNA_Affine1": 129,
+        "DNA_minimap2_2": 124,
+        "DNA_BWAMEM": 112
+      },
+      "best_ends": {
+        "DNA_Affine1": 542,
+        "DNA_minimap2_2": 542,
+        "DNA_BWAMEM": 542
+      }
+    },
+    "m250_n1000": {
+      "read_len": 250,
+      "locus_len": 1000,
+      "scores": {
+        "DNA_Affine1": 221,
+        "DNA_minimap2_2": 213,
+        "DNA_BWAMEM": 194
+      },
+      "best_ends": {
+        "DNA_Affine1": 675,
+        "DNA_minimap2_2": 675,
+        "DNA_BWAMEM": 675
+      }
+    }
+  }
+}

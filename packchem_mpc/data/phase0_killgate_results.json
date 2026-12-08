@@ -1,0 +1,270 @@
+{
+  "ecfp4_2048_5lane": {
+    "random_1000_plus_adv": {
+      "D": 2048,
+      "lanes": 5,
+      "lane_bits": 12,
+      "compounds_checked": 1010,
+      "packed_words": 202,
+      "max_c_verified": 1003,
+      "mismatches": 0,
+      "carry_bleed": 0,
+      "compile_time_s": 0.1,
+      "wall_time_s": 0.110272,
+      "p0_data_mb": 0.019616,
+      "rounds": 419,
+      "global_data_mb": 3.33565
+    },
+    "adversarial_all_ones": {
+      "D": 2048,
+      "lanes": 5,
+      "lane_bits": 12,
+      "compounds_checked": 10,
+      "packed_words": 2,
+      "max_c_verified": 2048,
+      "mismatches": 0,
+      "carry_bleed": 0,
+      "compile_time_s": 0.072,
+      "wall_time_s": 0.00213373,
+      "p0_data_mb": 0.016416,
+      "rounds": 10,
+      "global_data_mb": 0.049248
+    }
+  },
+  "ecfp4_1024_5lane": {
+    "random_1000_plus_adv": {
+      "D": 1024,
+      "lanes": 5,
+      "lane_bits": 12,
+      "compounds_checked": 1010,
+      "packed_words": 202,
+      "max_c_verified": 517,
+      "mismatches": 0,
+      "carry_bleed": 0,
+      "compile_time_s": 0.083,
+      "wall_time_s": 0.0424443,
+      "p0_data_mb": 0.011424,
+      "rounds": 211,
+      "global_data_mb": 1.67267
+    },
+    "adversarial_all_ones": {
+      "D": 1024,
+      "lanes": 5,
+      "lane_bits": 12,
+      "compounds_checked": 10,
+      "packed_words": 2,
+      "max_c_verified": 1024,
+      "mismatches": 0,
+      "carry_bleed": 0,
+      "compile_time_s": 0.073,
+      "wall_time_s": 0.00149407,
+      "p0_data_mb": 0.008224,
+      "rounds": 7,
+      "global_data_mb": 0.024672
+    }
+  },
+  "maccs_166_8lane": {
+    "random_1000_plus_adv": {
+      "D": 166,
+      "lanes": 8,
+      "lane_bits": 8,
+      "compounds_checked": 1016,
+      "packed_words": 127,
+      "max_c_verified": 88,
+      "mismatches": 0,
+      "carry_bleed": 0,
+      "compile_time_s": 0.084,
+      "wall_time_s": 0.00780727,
+      "p0_data_mb": 0.00336,
+      "rounds": 25,
+      "global_data_mb": 0.17608
+    },
+    "adversarial_all_ones": {
+      "D": 166,
+      "lanes": 8,
+      "lane_bits": 8,
+      "compounds_checked": 16,
+      "packed_words": 2,
+      "max_c_verified": 166,
+      "mismatches": 0,
+      "carry_bleed": 0,
+      "compile_time_s": 0.093,
+      "wall_time_s": 0.00108509,
+      "p0_data_mb": 0.00136,
+      "rounds": 4,
+      "global_data_mb": 0.00408
+    }
+  },
+  "e2e_a2b_bristol": {
+    "circuit_name": "w5a_p0_tanimoto_5lane",
+    "cases_checked": 20,
+    "all_exact": true,
+    "compile_time_s": 0.215,
+    "wall_time_s": 0.0108435,
+    "p0_data_mb": 0.016733,
+    "rounds": 83,
+    "global_data_mb": 0.082919,
+    "cases": [
+      {
+        "idx": 0,
+        "a": 200,
+        "b": 207,
+        "c": 187,
+        "got_hit": 1,
+        "exp_hit": 1
+      },
+      {
+        "idx": 1,
+        "a": 200,
+        "b": 207,
+        "c": 186,
+        "got_hit": 0,
+        "exp_hit": 0
+      },
+      {
+        "idx": 2,
+        "a": 200,
+        "b": 200,
+        "c": 184,
+        "got_hit": 1,
+        "exp_hit": 1
+      },
+      {
+        "idx": 3,
+        "a": 200,
+        "b": 200,
+        "c": 183,
+        "got_hit": 0,
+        "exp_hit": 0
+      },
+      {
+        "idx": 4,
+        "a": 200,
+        "b": 170,
+        "c": 170,
+        "got_hit": 1,
+        "exp_hit": 1
+      },
+      {
+        "idx": 5,
+        "a": 200,
+        "b": 170,
+        "c": 169,
+        "got_hit": 0,
+        "exp_hit": 0
+      },
+      {
+        "idx": 6,
+        "a": 200,
+        "b": 200,
+        "c": 200,
+        "got_hit": 1,
+        "exp_hit": 1
+      },
+      {
+        "idx": 7,
+        "a": 200,
+        "b": 200,
+        "c": 0,
+        "got_hit": 0,
+        "exp_hit": 0
+      },
+      {
+        "idx": 8,
+        "a": 200,
+        "b": 2048,
+        "c": 200,
+        "got_hit": 0,
+        "exp_hit": 0
+      },
+      {
+        "idx": 9,
+        "a": 200,
+        "b": 171,
+        "c": 171,
+        "got_hit": 1,
+        "exp_hit": 1
+      },
+      {
+        "idx": 10,
+        "a": 200,
+        "b": 171,
+        "c": 170,
+        "got_hit": 0,
+        "exp_hit": 0
+      },
+      {
+        "idx": 11,
+        "a": 200,
+        "b": 235,
+        "c": 200,
+        "got_hit": 1,
+        "exp_hit": 1
+      },
+      {
+        "idx": 12,
+        "a": 200,
+        "b": 235,
+        "c": 199,
+        "got_hit": 0,
+        "exp_hit": 0
+      },
+      {
+        "idx": 13,
+        "a": 200,
+        "b": 236,
+        "c": 200,
+        "got_hit": 0,
+        "exp_hit": 0
+      },
+      {
+        "idx": 14,
+        "a": 200,
+        "b": 185,
+        "c": 177,
+        "got_hit": 1,
+        "exp_hit": 1
+      },
+      {
+        "idx": 15,
+        "a": 200,
+        "b": 185,
+        "c": 176,
+        "got_hit": 0,
+        "exp_hit": 0
+      },
+      {
+        "idx": 16,
+        "a": 200,
+        "b": 220,
+        "c": 193,
+        "got_hit": 1,
+        "exp_hit": 1
+      },
+      {
+        "idx": 17,
+        "a": 200,
+        "b": 220,
+        "c": 192,
+        "got_hit": 0,
+        "exp_hit": 0
+      },
+      {
+        "idx": 18,
+        "a": 200,
+        "b": 190,
+        "c": 180,
+        "got_hit": 1,
+        "exp_hit": 1
+      },
+      {
+        "idx": 19,
+        "a": 200,
+        "b": 190,
+        "c": 179,
+        "got_hit": 0,
+        "exp_hit": 0
+      }
+    ]
+  }
+}

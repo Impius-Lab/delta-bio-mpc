@@ -1,0 +1,167 @@
+mod delta_gotoh_bwamem_1x1
+
+fn spec_max2_u32(x: u32, y: u32) -> u32 with [pure] {
+  if x >= y then { x } else { y }
+}
+
+fn spec_z_bwamem(a: u32, b: u32, state: u32) -> u32 with [pure] {
+  let z0c: u32 = a & 0;
+  let u_l: u32 = state & (z0c + 15);
+  let p_l: u32 = (state >> 4) & (z0c + 7);
+  let v_t: u32 = (state >> 7) & (z0c + 15);
+  let q_t: u32 = (state >> 11) & (z0c + 7);
+  let ep: u32 = u_l + p_l;
+  let fp: u32 = v_t + q_t;
+  let sp: u32 = if (a & (z0c + 3)) == (b & (z0c + 3)) then { z0c + 15 } else { z0c + 10 };
+  spec_max2_u32(sp, spec_max2_u32(ep, fp))
+}
+
+fn spec_u_bwamem(a: u32, b: u32, state: u32) -> u32 with [pure] {
+  let z0c: u32 = a & 0;
+  let v_t: u32 = (state >> 7) & (z0c + 15);
+  spec_z_bwamem(a, b, state) - v_t
+}
+
+fn spec_v_bwamem(a: u32, b: u32, state: u32) -> u32 with [pure] {
+  let z0c: u32 = a & 0;
+  let u_l: u32 = state & (z0c + 15);
+  spec_z_bwamem(a, b, state) - u_l
+}
+
+fn spec_p_bwamem(a: u32, b: u32, state: u32) -> u32 with [pure] {
+  let z0c: u32 = a & 0;
+  let ep: u32 = (state & (z0c + 15)) + ((state >> 4) & (z0c + 7));
+  let z: u32 = spec_z_bwamem(a, b, state);
+  if ep + (z0c + 6) >= z then { ep + (z0c + 6) - z } else { z0c }
+}
+
+fn spec_q_bwamem(a: u32, b: u32, state: u32) -> u32 with [pure] {
+  let z0c: u32 = a & 0;
+  let fp: u32 = ((state >> 7) & (z0c + 15)) + ((state >> 11) & (z0c + 7));
+  let z: u32 = spec_z_bwamem(a, b, state);
+  if fp + (z0c + 6) >= z then { fp + (z0c + 6) - z } else { z0c }
+}
+
+fn clamp6_u32(d0: u32, d1: u32, d2: u32, d3: u32) -> u32 with [pure] {
+  let c1: u32 = (d0 & 0) + 1;
+  let g0: u32 = (c1 ^ d1) & (d0 ^ d1 ^ d3);
+  let g1: u32 = (c1 ^ d1 ^ d2 ^ g0) & (c1 ^ d3);
+  let g2: u32 = (d0 ^ g0) & (d1 ^ d3 ^ g0 ^ g1);
+  let g3: u32 = (d3 ^ g0 ^ g1) & (c1 ^ d0 ^ d3 ^ g1);
+  let r0: u32 = d0 ^ g3;
+  let r1: u32 = c1 ^ d1 ^ g0 ^ g2;
+  let r2: u32 = d1 ^ d3 ^ g0 ^ g1 ^ g2;
+  r0 ^ (r1 << 1) ^ (r2 << 2)
+}
+
+fn delta_gotoh_bwamem_1x1(a: u32 @party0, b: u32 @party1, state: u32) -> u32 with [pure]
+  req a <= (a & 0) + 3 && b <= (b & 0) + 3 && state <= (state & 0) + 16383
+      && ((state >> 4) & ((state & 0) + 7)) <= (state & 0) + 6
+      && ((state >> 11) & ((state & 0) + 7)) <= (state & 0) + 6
+      && ((state & ((state & 0) + 15)) + ((state >> 4) & ((state & 0) + 7))) <= (state & 0) + 15
+      && (((state >> 7) & ((state & 0) + 15)) + ((state >> 11) & ((state & 0) + 7))) <= (state & 0) + 15
+  ens (ret & ((a & 0) + 15)) == spec_u_bwamem(a, b, state)
+  ens ((ret >> 4) & ((a & 0) + 7)) == spec_p_bwamem(a, b, state)
+  ens ((ret >> 7) & ((a & 0) + 15)) == spec_v_bwamem(a, b, state)
+  ens ((ret >> 11) & ((a & 0) + 7)) == spec_q_bwamem(a, b, state)
+  ens ((ret >> 14) & ((a & 0) + 7)) == (spec_z_bwamem(a, b, state) - ((a & 0) + 8))
+  ens (ret >> 17) == (a & 0) {
+  let c0: u32 = a & 0;
+  let c1: u32 = c0 + 1;
+  let a0: u32 = a & c1;
+  let a1: u32 = (a >> 1) & c1;
+  let b0: u32 = b & c1;
+  let b1: u32 = (b >> 1) & c1;
+  let eq: u32 = ((a0 ^ b0) ^ c1) & ((a1 ^ b1) ^ c1);
+
+  let u0: u32 = state & c1;
+  let u1: u32 = (state >> 1) & c1;
+  let u2: u32 = (state >> 2) & c1;
+  let u3: u32 = (state >> 3) & c1;
+  let pl0: u32 = (state >> 4) & c1;
+  let pl1: u32 = (state >> 5) & c1;
+  let pl2: u32 = (state >> 6) & c1;
+  let v0: u32 = (state >> 7) & c1;
+  let v1: u32 = (state >> 8) & c1;
+  let v2: u32 = (state >> 9) & c1;
+  let v3: u32 = (state >> 10) & c1;
+  let qt0: u32 = (state >> 11) & c1;
+  let qt1: u32 = (state >> 12) & c1;
+  let qt2: u32 = (state >> 13) & c1;
+
+  let e0: u32 = u0 ^ pl0;
+  let ce0: u32 = u0 & pl0;
+  let eac1: u32 = u1 ^ ce0;
+  let e1: u32 = eac1 ^ pl1;
+  let ce1: u32 = ce0 ^ (eac1 & (pl1 ^ ce0));
+  let eac2: u32 = u2 ^ ce1;
+  let e2: u32 = eac2 ^ pl2;
+  let ce2: u32 = ce1 ^ (eac2 & (pl2 ^ ce1));
+  let e3: u32 = u3 ^ ce2;
+
+  let f0: u32 = v0 ^ qt0;
+  let cf0: u32 = v0 & qt0;
+  let fac1: u32 = v1 ^ cf0;
+  let f1: u32 = fac1 ^ qt1;
+  let cf1: u32 = cf0 ^ (fac1 & (qt1 ^ cf0));
+  let fac2: u32 = v2 ^ cf1;
+  let f2: u32 = fac2 ^ qt2;
+  let cf2: u32 = cf1 ^ (fac2 & (qt2 ^ cf1));
+  let f3: u32 = v3 ^ cf2;
+
+  let lt0: u32 = (e0 ^ c1) & f0;
+  let lt1: u32 = lt0 ^ (((e1 ^ c1) ^ lt0) & (f1 ^ lt0));
+  let lt2: u32 = lt1 ^ (((e2 ^ c1) ^ lt1) & (f2 ^ lt1));
+  let lt3: u32 = lt2 ^ (((e3 ^ c1) ^ lt2) & (f3 ^ lt2));
+  let m0: u32 = e0 ^ (lt3 & (e0 ^ f0));
+  let m1: u32 = e1 ^ (lt3 & (e1 ^ f1));
+  let m2: u32 = e2 ^ (lt3 & (e2 ^ f2));
+  let m3: u32 = ((e3 ^ c1) & (f3 ^ c1)) ^ c1;
+
+  let gn: u32 = (eq ^ c1) & m3;
+  let m2s: u32 = gn & m2;
+  let z2: u32 = eq ^ m2s;
+  let z1z: u32 = m2s & (m1 ^ c1);
+  let z1: u32 = z1z ^ c1;
+  let gm1: u32 = gn & m1;
+  let usem: u32 = z1z ^ gm1;
+  let z0: u32 = eq ^ (usem & m0);
+
+  let uo0: u32 = z0 ^ v0;
+  let bu0: u32 = (z0 ^ c1) & v0;
+  let uo1: u32 = z1 ^ v1 ^ bu0;
+  let bu1: u32 = bu0 ^ (((z1 ^ c1) ^ bu0) & (v1 ^ bu0));
+  let uo2: u32 = z2 ^ v2 ^ bu1;
+  let bu2: u32 = bu1 ^ (((z2 ^ c1) ^ bu1) & (v2 ^ bu1));
+  let uo3: u32 = (v3 ^ bu2) ^ c1;
+
+  let vo0: u32 = z0 ^ u0;
+  let bv0: u32 = (z0 ^ c1) & u0;
+  let vo1: u32 = z1 ^ u1 ^ bv0;
+  let bv1: u32 = bv0 ^ (((z1 ^ c1) ^ bv0) & (u1 ^ bv0));
+  let vo2: u32 = z2 ^ u2 ^ bv1;
+  let bv2: u32 = bv1 ^ (((z2 ^ c1) ^ bv1) & (u2 ^ bv1));
+  let vo3: u32 = (u3 ^ bv2) ^ c1;
+
+  let de0: u32 = z0 ^ e0;
+  let bpe0: u32 = (z0 ^ c1) & e0;
+  let de1: u32 = z1 ^ e1 ^ bpe0;
+  let bpe1: u32 = bpe0 ^ (((z1 ^ c1) ^ bpe0) & (e1 ^ bpe0));
+  let de2: u32 = z2 ^ e2 ^ bpe1;
+  let bpe2: u32 = bpe1 ^ (((z2 ^ c1) ^ bpe1) & (e2 ^ bpe1));
+  let de3: u32 = (e3 ^ bpe2) ^ c1;
+  let po: u32 = clamp6_u32(de0, de1, de2, de3);
+
+  let df0: u32 = z0 ^ f0;
+  let bqf0: u32 = (z0 ^ c1) & f0;
+  let df1: u32 = z1 ^ f1 ^ bqf0;
+  let bqf1: u32 = bqf0 ^ (((z1 ^ c1) ^ bqf0) & (f1 ^ bqf0));
+  let df2: u32 = z2 ^ f2 ^ bqf1;
+  let bqf2: u32 = bqf1 ^ (((z2 ^ c1) ^ bqf1) & (f2 ^ bqf1));
+  let df3: u32 = (f3 ^ bqf2) ^ c1;
+  let qo: u32 = clamp6_u32(df0, df1, df2, df3);
+
+  uo0 ^ (uo1 << 1) ^ (uo2 << 2) ^ (uo3 << 3) ^ (po << 4)
+    ^ (vo0 << 7) ^ (vo1 << 8) ^ (vo2 << 9) ^ (vo3 << 10) ^ (qo << 11)
+    ^ (z0 << 14) ^ (z1 << 15) ^ (z2 << 16)
+}

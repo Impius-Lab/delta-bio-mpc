@@ -1,0 +1,30 @@
+mod packchem_ecfp2048_5lane_substruct
+
+// PackChem-MPC: 5-lane ECFP4-2048 ABY3 A2B + Exact Substructure (Q subset L <=> c == a)
+// Party 0 owns u_share = (x_0 + x_1) mod 2^64 and scalar query popcount a_pop (<= 2048).
+// Party 1 owns x2_share = x_2.
+// SIMD 5-lane 12-bit NOR equality tree executes in 55 ANDs (11 ANDs/compound) + 59 ANDs A2B = 114 ANDs total (22.8 ANDs/compound).
+// @party(u_share: 0, x2_share: 1, a_pop: 0)
+fn packchem_ecfp2048_5lane_substruct(u_share: u64, x2_share: u64, a_pop: u64) -> u64 with [pure]
+  req a_pop <= 2048
+  ens (ret & 1) == (if ((((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) & 0xFFF) == a_pop) then { 1 } else { 0 })
+  ens ((ret >> 1) & 1) == (if (((((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) >> 12) & 0xFFF) == a_pop) then { 1 } else { 0 })
+  ens ((ret >> 2) & 1) == (if (((((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) >> 24) & 0xFFF) == a_pop) then { 1 } else { 0 })
+  ens ((ret >> 3) & 1) == (if (((((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) >> 36) & 0xFFF) == a_pop) then { 1 } else { 0 })
+  ens ((ret >> 4) & 1) == (if (((((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) >> 48) & 0xFFF) == a_pop) then { 1 } else { 0 })
+  ens (ret >> 5) == 0 {
+  let p = ((u_share & 0x0FFFFFFFFFFFFFFF) + (x2_share & 0x0FFFFFFFFFFFFFFF)) & 0x0FFFFFFFFFFFFFFF;
+  let a12 = a_pop & 0xFFF;
+  let a_rep = a12 ^ (a12 << 12) ^ (a12 << 24) ^ (a12 << 36) ^ (a12 << 48);
+  let nd = (p ^ a_rep) ^ 0x0FFFFFFFFFFFFFFF;
+  let m0 = (nd & (nd >> 1)) & 0x0555555555555555;
+  let m1 = (m0 & (m0 >> 2)) & 0x0111111111111111;
+  let m2 = (m1 & (m1 >> 4)) & 0x0001001001001001;
+  let m3 = (m2 & (m1 >> 8)) & 0x0001001001001001;
+  let h0 = m3 & 1;
+  let h1 = (m3 >> 12) & 1;
+  let h2 = (m3 >> 24) & 1;
+  let h3 = (m3 >> 36) & 1;
+  let h4 = (m3 >> 48) & 1;
+  h0 ^ (h1 << 1) ^ (h2 << 2) ^ (h3 << 3) ^ (h4 << 4)
+}

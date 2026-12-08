@@ -1,0 +1,1111 @@
+{
+  "track": "Wave 3 Track 3C: Delta-Gotoh (Netlist-TV Certified Affine-Gap 2PC/3PC Biological Sequence Alignment)",
+  "date": "2026-12-07",
+  "toolchain": {
+    "axiom_version": "axiom 11.0.0",
+    "netlist_tv_tcb": "axiom-netlist-lrat-tcb + axiom-bv-lrat-tcb + axiom-lrat-tcb (0 Z3 in TCB)",
+    "mpc_engine": "MP-SPDZ v0.4.4 (bin/Linux-adx/yao-party.x & replicated-bin-party.x in WSL2 Ubuntu-24.04)",
+    "network_measurement_disclosure": "WSL2 unprivileged user lacks CAP_NET_ADMIN (`tc netem` returns EPERM). All wall_time_s, p0_data_mb, global_data_mb, and rounds are LIVE measured localhost MP-SPDZ executions; LAN (1ms RTT / 2 Gbps) and WAN (40ms RTT / 200 Mbps) latencies are analytically derived via T_net = T_local + (Global_MB * 8 / BW_Mbps) + rounds * RTT."
+  },
+  "kill_gates": {
+    "KG-3C-0a": {
+      "verdict": "PASS"
+    },
+    "KG-3C-0b": {
+      "verdict": "PASS"
+    },
+    "KG-3C-0c": {
+      "verdict": "PASS"
+    }
+  },
+  "circuit_certification": {
+    "axiom_version": "axiom 11.0.0",
+    "circuits": {
+      "delta_gotoh_affine1_1x1": {
+        "matrix": "affine1",
+        "kind": "1x1",
+        "num_gates": 95,
+        "num_wires": 143,
+        "in_widths": [
+          16,
+          16,
+          16
+        ],
+        "out_widths": [
+          16
+        ],
+        "and_count": 18,
+        "xor_count": 63,
+        "inv_count": 14,
+        "ands_per_cell": 18,
+        "has_blank_line_4": true,
+        "bristol_sha256": "8942afa1813efe3b482d020ca667d20e4a3bc4fd09ddd6080dff9c9735b058a0",
+        "byte_exact_recompile": true,
+        "certification_scope": "netlist_translation_validated",
+        "lrat_status": "VERIFIED_LRAT",
+        "source_lrat_replayed": true,
+        "source_rup_steps": 7409,
+        "netlist_tv_rup_steps": 1,
+        "total_rat_steps": 0,
+        "obligations_certified": 1,
+        "source_tcb_verify_latency_us": 11226,
+        "tcb_verify_latency_us": 89,
+        "a11_mpc_security": "CLEAN",
+        "tamper_5way_rejected": true,
+        "functional_check": {
+          "mode": "exhaustive",
+          "checks_passed": 968
+        }
+      },
+      "delta_gotoh_minimap2_1x1": {
+        "matrix": "minimap2",
+        "kind": "1x1",
+        "num_gates": 107,
+        "num_wires": 155,
+        "in_widths": [
+          16,
+          16,
+          16
+        ],
+        "out_widths": [
+          16
+        ],
+        "and_count": 26,
+        "xor_count": 65,
+        "inv_count": 16,
+        "ands_per_cell": 26,
+        "has_blank_line_4": true,
+        "bristol_sha256": "407890290f9eb1eaa1c4c1607b392b262ef9a32cd59060dddfe8f81dd0825c5d",
+        "byte_exact_recompile": true,
+        "certification_scope": "netlist_translation_validated",
+        "lrat_status": "VERIFIED_LRAT",
+        "source_lrat_replayed": true,
+        "source_rup_steps": 9365,
+        "netlist_tv_rup_steps": 1,
+        "total_rat_steps": 0,
+        "obligations_certified": 1,
+        "source_tcb_verify_latency_us": 14880,
+        "tcb_verify_latency_us": 100,
+        "a11_mpc_security": "CLEAN",
+        "tamper_5way_rejected": true,
+        "functional_check": {
+          "mode": "exhaustive",
+          "checks_passed": 3528
+        }
+      },
+      "delta_gotoh_bwamem_1x1": {
+        "matrix": "bwamem",
+        "kind": "1x1",
+        "num_gates": 200,
+        "num_wires": 296,
+        "in_widths": [
+          32,
+          32,
+          32
+        ],
+        "out_widths": [
+          32
+        ],
+        "and_count": 40,
+        "xor_count": 139,
+        "inv_count": 21,
+        "ands_per_cell": 40,
+        "has_blank_line_4": true,
+        "bristol_sha256": "61d31f4fb7f2cd90e3a5f053d3308ab3f0396fd1402344c96177d609b7cbeccb",
+        "byte_exact_recompile": true,
+        "certification_scope": "netlist_translation_validated",
+        "lrat_status": "VERIFIED_LRAT",
+        "source_lrat_replayed": true,
+        "source_rup_steps": 124629,
+        "netlist_tv_rup_steps": 1,
+        "total_rat_steps": 0,
+        "obligations_certified": 6,
+        "source_tcb_verify_latency_us": 155304,
+        "tcb_verify_latency_us": 190,
+        "a11_mpc_security": "CLEAN",
+        "tamper_5way_rejected": true,
+        "functional_check": {
+          "mode": "exhaustive_state_space_plus_1k_bases",
+          "checks_passed": 17562
+        }
+      },
+      "delta_gotoh_affine1_2x2": {
+        "matrix": "affine1",
+        "kind": "2x2",
+        "num_gates": 361,
+        "num_wires": 457,
+        "in_widths": [
+          32,
+          32,
+          32
+        ],
+        "out_widths": [
+          32
+        ],
+        "and_count": 72,
+        "xor_count": 233,
+        "inv_count": 56,
+        "ands_per_cell": 18.0,
+        "has_blank_line_4": true,
+        "bristol_sha256": "597c390d13ae239670cb893cb1ae873412f8b409a43e086f0426690690e776f0",
+        "byte_exact_recompile": true,
+        "certification_scope": "netlist_translation_validated",
+        "lrat_status": "VERIFIED_LRAT",
+        "source_lrat_replayed": true,
+        "source_rup_steps": 525131,
+        "netlist_tv_rup_steps": 1,
+        "total_rat_steps": 0,
+        "obligations_certified": 6,
+        "source_tcb_verify_latency_us": 1021125,
+        "tcb_verify_latency_us": 393,
+        "a11_mpc_security": "CLEAN",
+        "tamper_5way_rejected": true,
+        "functional_check": {
+          "mode": "differential_textbook_gotoh_2x2_500",
+          "checks_passed": 500
+        }
+      },
+      "delta_gotoh_minimap2_2x2": {
+        "matrix": "minimap2",
+        "kind": "2x2",
+        "num_gates": 409,
+        "num_wires": 505,
+        "in_widths": [
+          32,
+          32,
+          32
+        ],
+        "out_widths": [
+          32
+        ],
+        "and_count": 104,
+        "xor_count": 241,
+        "inv_count": 64,
+        "ands_per_cell": 26.0,
+        "has_blank_line_4": true,
+        "bristol_sha256": "6d6a8195cf629d89d68c3de80138b099b2b3eca86e400959821a65d569bb0d44",
+        "byte_exact_recompile": true,
+        "certification_scope": "netlist_translation_validated",
+        "lrat_status": "VERIFIED_LRAT",
+        "source_lrat_replayed": true,
+        "source_rup_steps": 671544,
+        "netlist_tv_rup_steps": 1,
+        "total_rat_steps": 0,
+        "obligations_certified": 6,
+        "source_tcb_verify_latency_us": 1237586,
+        "tcb_verify_latency_us": 455,
+        "a11_mpc_security": "CLEAN",
+        "tamper_5way_rejected": true,
+        "functional_check": {
+          "mode": "differential_textbook_gotoh_2x2_500",
+          "checks_passed": 500
+        }
+      },
+      "delta_gotoh_bwamem_2x2": {
+        "matrix": "bwamem",
+        "kind": "2x2",
+        "num_gates": 761,
+        "num_wires": 953,
+        "in_widths": [
+          64,
+          64,
+          64
+        ],
+        "out_widths": [
+          64
+        ],
+        "and_count": 160,
+        "xor_count": 517,
+        "inv_count": 84,
+        "ands_per_cell": 40.0,
+        "has_blank_line_4": true,
+        "bristol_sha256": "e03ecac017291e176ec7916b7d46cd518e93a1c4080593bc4eaa6ccb513254e6",
+        "byte_exact_recompile": true,
+        "certification_scope": "netlist_translation_validated",
+        "lrat_status": "VERIFIED_LRAT",
+        "source_lrat_replayed": true,
+        "source_rup_steps": 2199038,
+        "netlist_tv_rup_steps": 1,
+        "total_rat_steps": 0,
+        "obligations_certified": 6,
+        "source_tcb_verify_latency_us": 4294427,
+        "tcb_verify_latency_us": 845,
+        "a11_mpc_security": "CLEAN",
+        "tamper_5way_rejected": true,
+        "functional_check": {
+          "mode": "differential_textbook_gotoh_2x2_500",
+          "checks_passed": 500
+        }
+      },
+      "delta_gotoh_minimap2_wave4_u128": {
+        "matrix": "minimap2",
+        "kind": "wave4_u128",
+        "num_gates": 489,
+        "num_wires": 873,
+        "in_widths": [
+          128,
+          128,
+          128
+        ],
+        "out_widths": [
+          128
+        ],
+        "and_count": 104,
+        "xor_count": 321,
+        "inv_count": 64,
+        "ands_per_cell": 26.0,
+        "has_blank_line_4": true,
+        "bristol_sha256": "3c5a3a8b98867ebd40a30c1f64b6c831616d1b84d99cdea8e24d7a9cc4567961",
+        "byte_exact_recompile": true,
+        "certification_scope": "netlist_translation_validated",
+        "lrat_status": "VERIFIED_LRAT",
+        "source_lrat_replayed": true,
+        "source_rup_steps": 1279566,
+        "netlist_tv_rup_steps": 1,
+        "total_rat_steps": 0,
+        "obligations_certified": 5,
+        "source_tcb_verify_latency_us": 2225720,
+        "tcb_verify_latency_us": 964,
+        "a11_mpc_security": "CLEAN",
+        "tamper_5way_rejected": true,
+        "functional_check": {
+          "mode": "differential_4lane_u128_500",
+          "checks_passed": 500
+        }
+      },
+      "delta_gotoh_bwamem_wave4_u128": {
+        "matrix": "bwamem",
+        "kind": "wave4_u128",
+        "num_gates": 797,
+        "num_wires": 1181,
+        "in_widths": [
+          128,
+          128,
+          128
+        ],
+        "out_widths": [
+          128
+        ],
+        "and_count": 160,
+        "xor_count": 553,
+        "inv_count": 84,
+        "ands_per_cell": 40.0,
+        "has_blank_line_4": true,
+        "bristol_sha256": "2747df07cd971d6f368395aa953d55c4bb56a243fd537d7c5bfa6bcea9b6b6c5",
+        "byte_exact_recompile": true,
+        "certification_scope": "netlist_translation_validated",
+        "lrat_status": "VERIFIED_LRAT",
+        "source_lrat_replayed": true,
+        "source_rup_steps": 1893662,
+        "netlist_tv_rup_steps": 1,
+        "total_rat_steps": 0,
+        "obligations_certified": 5,
+        "source_tcb_verify_latency_us": 3456836,
+        "tcb_verify_latency_us": 1301,
+        "a11_mpc_security": "CLEAN",
+        "tamper_5way_rejected": true,
+        "functional_check": {
+          "mode": "differential_4lane_u128_500",
+          "checks_passed": 500
+        }
+      }
+    },
+    "lemmas": {
+      "lemma_inductive_range_invariant_affine1": {
+        "lrat_status": "VERIFIED_LRAT",
+        "rup_steps": 10540,
+        "rat_steps": 0,
+        "tcb_verify_latency_us": 14847,
+        "tamper_3way_rejected": true,
+        "a11_mpc_security": "CLEAN"
+      },
+      "lemma_inductive_range_invariant_minimap2": {
+        "lrat_status": "VERIFIED_LRAT",
+        "rup_steps": 9920,
+        "rat_steps": 0,
+        "tcb_verify_latency_us": 17416,
+        "tamper_3way_rejected": true,
+        "a11_mpc_security": "CLEAN"
+      },
+      "lemma_inductive_range_invariant_bwamem": {
+        "lrat_status": "VERIFIED_LRAT",
+        "rup_steps": 10389,
+        "rat_steps": 0,
+        "tcb_verify_latency_us": 39603,
+        "tamper_3way_rejected": true,
+        "a11_mpc_security": "CLEAN"
+      },
+      "lemma_zero_gate_banded_boundary_all3": {
+        "lrat_status": "VERIFIED_LRAT",
+        "rup_steps": 16857,
+        "rat_steps": 0,
+        "tcb_verify_latency_us": 25121,
+        "tamper_3way_rejected": true,
+        "a11_mpc_security": "CLEAN"
+      },
+      "lemma_semiglobal_telescoping_all3": {
+        "lrat_status": "VERIFIED_LRAT",
+        "rup_steps": 18375,
+        "rat_steps": 0,
+        "tcb_verify_latency_us": 38347,
+        "tamper_3way_rejected": true,
+        "a11_mpc_security": "CLEAN"
+      }
+    },
+    "semantic_mutant_rejected": true,
+    "summary": {
+      "circuits_certified": 8,
+      "lemmas_certified": 5,
+      "total_receipts": 13,
+      "all_source_lrat_replayed": true,
+      "all_netlist_translation_validated": true,
+      "all_a11_clean_zero_z3": true,
+      "circuit_source_rup_steps": 6710344,
+      "lemma_source_rup_steps": 66081,
+      "total_source_rup_steps": 6776425,
+      "total_netlist_tv_rup_steps": 8,
+      "total_rat_steps": 0,
+      "tamper_checks_passed": 55,
+      "tamper_checks_total": 55,
+      "semantic_mutant_rejected": true,
+      "elapsed_s": 257.22
+    }
+  },
+  "bristol_native_interop": {
+    "circuits_loaded": 8,
+    "exact_total_bit_triples": 684,
+    "expected_bit_triples": 684,
+    "output_line": "A1=1315 M1=3205 B1=115979 A2=2972764 M2=15979765 B2=16944613353 MW4_L0=3205 BW4_L0=115979",
+    "wall_time_s": 0.00195152,
+    "global_data_mb": 0.02648
+  },
+  "baselines_yao": {
+    "textbook_sbitint16_banded": {
+      "DNA_Affine1_n1000": {
+        "score": 862,
+        "wall_time_s": 7.75381,
+        "p0_data_mb": 2199.02,
+        "rounds": 2073,
+        "global_data_mb": 2199.06,
+        "compile_time_s": 0.463,
+        "bit_triples": null,
+        "expected_score": 862,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 16.552,
+        "derived_wan_40ms_200mbps_s": 95.7962,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_minimap2_2_n1000": {
+        "score": 797,
+        "wall_time_s": 7.80081,
+        "p0_data_mb": 2199.02,
+        "rounds": 2073,
+        "global_data_mb": 2199.06,
+        "compile_time_s": 0.468,
+        "bit_triples": null,
+        "expected_score": 797,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 16.599,
+        "derived_wan_40ms_200mbps_s": 95.8432,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_BWAMEM_n1000": {
+        "score": 635,
+        "wall_time_s": 7.78038,
+        "p0_data_mb": 2199.02,
+        "rounds": 2073,
+        "global_data_mb": 2199.06,
+        "compile_time_s": 0.495,
+        "bit_triples": null,
+        "expected_score": 635,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 16.5786,
+        "derived_wan_40ms_200mbps_s": 95.8228,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_minimap2_2_n2000": {
+        "score": 1678,
+        "wall_time_s": 29.2454,
+        "p0_data_mb": 8753.57,
+        "rounds": 8217,
+        "global_data_mb": 8753.64,
+        "compile_time_s": 0.597,
+        "bit_triples": null,
+        "expected_score": 1678,
+        "length": 2000,
+        "half_band": 100,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 64.262,
+        "derived_wan_40ms_200mbps_s": 379.471,
+        "analytical_interactive_rounds": 2
+      }
+    },
+    "ripple16_simd_banded": {
+      "DNA_Affine1_n1000": {
+        "score": 862,
+        "wall_time_s": 0.649474,
+        "p0_data_mb": 639.657,
+        "rounds": 613,
+        "global_data_mb": 639.698,
+        "compile_time_s": 5.023,
+        "bit_triples": 19988100,
+        "expected_score": 862,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 3.2103,
+        "derived_wan_40ms_200mbps_s": 26.3174,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_minimap2_2_n1000": {
+        "score": 797,
+        "wall_time_s": 0.676251,
+        "p0_data_mb": 646.118,
+        "rounds": 616,
+        "global_data_mb": 646.159,
+        "compile_time_s": 5.008,
+        "bit_triples": 20190000,
+        "expected_score": 797,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 3.2629,
+        "derived_wan_40ms_200mbps_s": 26.6026,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_BWAMEM_n1000": {
+        "score": 635,
+        "wall_time_s": 0.670884,
+        "p0_data_mb": 646.118,
+        "rounds": 616,
+        "global_data_mb": 646.159,
+        "compile_time_s": 4.996,
+        "bit_triples": 20190000,
+        "expected_score": 635,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 3.2575,
+        "derived_wan_40ms_200mbps_s": 26.5972,
+        "analytical_interactive_rounds": 2
+      }
+    },
+    "textbook_sbitint16_semiglobal": {
+      "DNA_minimap2_2_m150_n1000": {
+        "score": 124,
+        "wall_time_s": 10.9739,
+        "p0_data_mb": 3351.95,
+        "rounds": 3153,
+        "global_data_mb": 3351.99,
+        "compile_time_s": 0.293,
+        "bit_triples": 104747000,
+        "expected_score": 124,
+        "read_len": 150,
+        "locus_len": 1000,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 24.3839,
+        "derived_wan_40ms_200mbps_s": 145.1335,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_BWAMEM_m150_n1000": {
+        "score": 112,
+        "wall_time_s": 11.0206,
+        "p0_data_mb": 3351.95,
+        "rounds": 3153,
+        "global_data_mb": 3351.99,
+        "compile_time_s": 0.294,
+        "bit_triples": 104747000,
+        "expected_score": 112,
+        "read_len": 150,
+        "locus_len": 1000,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 24.4306,
+        "derived_wan_40ms_200mbps_s": 145.1802,
+        "analytical_interactive_rounds": 2
+      }
+    }
+  },
+  "delta_gotoh_yao": {
+    "znf717_banded": {
+      "DNA_Affine1_n1000": {
+        "score": 862,
+        "wall_time_s": 0.0699156,
+        "p0_data_mb": 58.2794,
+        "rounds": 70,
+        "global_data_mb": 58.3204,
+        "compile_time_s": 1.685,
+        "bit_triples": 1820093,
+        "expected_score": 862,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 0.3052,
+        "derived_wan_40ms_200mbps_s": 2.4827,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_minimap2_2_n1000": {
+        "score": 797,
+        "wall_time_s": 0.089044,
+        "p0_data_mb": 84.0906,
+        "rounds": 94,
+        "global_data_mb": 84.1316,
+        "compile_time_s": 1.621,
+        "bit_triples": 2626693,
+        "expected_score": 797,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 0.4276,
+        "derived_wan_40ms_200mbps_s": 3.5343,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_BWAMEM_n1000": {
+        "score": 635,
+        "wall_time_s": 0.142416,
+        "p0_data_mb": 129.348,
+        "rounds": 136,
+        "global_data_mb": 129.389,
+        "compile_time_s": 2.322,
+        "bit_triples": 4040993,
+        "expected_score": 635,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 0.662,
+        "derived_wan_40ms_200mbps_s": 5.398,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_Affine1_n2000": {
+        "score": 1780,
+        "wall_time_s": 0.229532,
+        "p0_data_mb": 231.755,
+        "rounds": 232,
+        "global_data_mb": 231.829,
+        "compile_time_s": 4.309,
+        "bit_triples": 7240193,
+        "expected_score": 1780,
+        "length": 2000,
+        "half_band": 100,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 1.1588,
+        "derived_wan_40ms_200mbps_s": 9.5827,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_minimap2_2_n2000": {
+        "score": 1678,
+        "wall_time_s": 0.288377,
+        "p0_data_mb": 334.578,
+        "rounds": 328,
+        "global_data_mb": 334.651,
+        "compile_time_s": 3.909,
+        "bit_triples": 10453393,
+        "expected_score": 1678,
+        "length": 2000,
+        "half_band": 100,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 1.629,
+        "derived_wan_40ms_200mbps_s": 13.7544,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_BWAMEM_n2000": {
+        "score": 1416,
+        "wall_time_s": 0.458375,
+        "p0_data_mb": 514.693,
+        "rounds": 496,
+        "global_data_mb": 514.767,
+        "compile_time_s": 5.613,
+        "bit_triples": 16081993,
+        "expected_score": 1416,
+        "length": 2000,
+        "half_band": 100,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 2.5194,
+        "derived_wan_40ms_200mbps_s": 21.1291,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_Affine1_n4000": {
+        "score": 3461,
+        "wall_time_s": 0.838338,
+        "p0_data_mb": 924.307,
+        "rounds": 880,
+        "global_data_mb": 924.446,
+        "compile_time_s": 11.691,
+        "bit_triples": 28880393,
+        "expected_score": 3461,
+        "length": 4000,
+        "half_band": 200,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 4.5381,
+        "derived_wan_40ms_200mbps_s": 37.8962,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_minimap2_2_n4000": {
+        "score": 3210,
+        "wall_time_s": 1.07896,
+        "p0_data_mb": 1334.75,
+        "rounds": 1261,
+        "global_data_mb": 1334.89,
+        "compile_time_s": 11.766,
+        "bit_triples": 41706793,
+        "expected_score": 3210,
+        "length": 4000,
+        "half_band": 200,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 6.4205,
+        "derived_wan_40ms_200mbps_s": 54.5546,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_BWAMEM_n4000": {
+        "score": 2572,
+        "wall_time_s": 1.72846,
+        "p0_data_mb": 2053.39,
+        "rounds": 1936,
+        "global_data_mb": 2053.52,
+        "compile_time_s": 16.654,
+        "bit_triples": 64163993,
+        "expected_score": 2572,
+        "length": 4000,
+        "half_band": 200,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 9.9445,
+        "derived_wan_40ms_200mbps_s": 83.9493,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_Affine1_n10000": {
+        "score": 8739,
+        "wall_time_s": 6.94498,
+        "p0_data_mb": 5766.77,
+        "rounds": 5383,
+        "global_data_mb": 5767.1,
+        "compile_time_s": 56.289,
+        "bit_triples": 180200994,
+        "expected_score": 8739,
+        "length": 10000,
+        "half_band": 500,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 30.0154,
+        "derived_wan_40ms_200mbps_s": 237.709,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_minimap2_2_n10000": {
+        "score": 8146,
+        "wall_time_s": 10.1649,
+        "p0_data_mb": 8328.89,
+        "rounds": 7789,
+        "global_data_mb": 8329.22,
+        "compile_time_s": 61.475,
+        "bit_triples": 260266993,
+        "expected_score": 8146,
+        "length": 10000,
+        "half_band": 500,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 43.4838,
+        "derived_wan_40ms_200mbps_s": 343.4137,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_BWAMEM_n10000": {
+        "score": 6660,
+        "wall_time_s": 16.3722,
+        "p0_data_mb": 12813.5,
+        "rounds": 12007,
+        "global_data_mb": 12813.8,
+        "compile_time_s": 85.137,
+        "bit_triples": 400409994,
+        "expected_score": 6660,
+        "length": 10000,
+        "half_band": 500,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 67.6294,
+        "derived_wan_40ms_200mbps_s": 529.0042,
+        "analytical_interactive_rounds": 2
+      }
+    },
+    "clinvar_indels_banded": {
+      "DNA_Affine1_n1000": {
+        "score": 879,
+        "wall_time_s": 0.0687801,
+        "p0_data_mb": 58.2794,
+        "rounds": 70,
+        "global_data_mb": 58.3204,
+        "expected_score": 879,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 0.3041,
+        "derived_wan_40ms_200mbps_s": 2.4816,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_minimap2_2_n1000": {
+        "score": 856,
+        "wall_time_s": 0.0854437,
+        "p0_data_mb": 84.0906,
+        "rounds": 94,
+        "global_data_mb": 84.1316,
+        "expected_score": 856,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 0.424,
+        "derived_wan_40ms_200mbps_s": 3.5307,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_BWAMEM_n1000": {
+        "score": 800,
+        "wall_time_s": 0.12821,
+        "p0_data_mb": 129.348,
+        "rounds": 136,
+        "global_data_mb": 129.389,
+        "expected_score": 800,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 0.6478,
+        "derived_wan_40ms_200mbps_s": 5.3838,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_minimap2_2_n2000": {
+        "score": 1726,
+        "wall_time_s": 0.289687,
+        "p0_data_mb": 334.578,
+        "rounds": 328,
+        "global_data_mb": 334.651,
+        "expected_score": 1726,
+        "length": 2000,
+        "half_band": 100,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 1.6303,
+        "derived_wan_40ms_200mbps_s": 13.7557,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_BWAMEM_n2000": {
+        "score": 1602,
+        "wall_time_s": 0.450451,
+        "p0_data_mb": 514.693,
+        "rounds": 496,
+        "global_data_mb": 514.767,
+        "expected_score": 1602,
+        "length": 2000,
+        "half_band": 100,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 2.5115,
+        "derived_wan_40ms_200mbps_s": 21.1211,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_minimap2_2_n4000": {
+        "score": 3479,
+        "wall_time_s": 1.07784,
+        "p0_data_mb": 1334.75,
+        "rounds": 1261,
+        "global_data_mb": 1334.89,
+        "expected_score": 3479,
+        "length": 4000,
+        "half_band": 200,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 6.4194,
+        "derived_wan_40ms_200mbps_s": 54.5534,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_BWAMEM_n4000": {
+        "score": 3233,
+        "wall_time_s": 1.68573,
+        "p0_data_mb": 2053.39,
+        "rounds": 1936,
+        "global_data_mb": 2053.52,
+        "expected_score": 3233,
+        "length": 4000,
+        "half_band": 200,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 9.9018,
+        "derived_wan_40ms_200mbps_s": 83.9065,
+        "analytical_interactive_rounds": 2
+      }
+    },
+    "semiglobal_read_to_locus": {
+      "DNA_Affine1_m150_n1000": {
+        "score": 129,
+        "wall_time_s": 0.132043,
+        "p0_data_mb": 105.838,
+        "rounds": 114,
+        "global_data_mb": 105.879,
+        "compile_time_s": 4.162,
+        "bit_triples": 3306300,
+        "expected_score": 129,
+        "read_len": 150,
+        "locus_len": 1000,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 0.5576,
+        "derived_wan_40ms_200mbps_s": 4.4472,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_minimap2_2_m150_n1000": {
+        "score": 124,
+        "wall_time_s": 0.155999,
+        "p0_data_mb": 149.96,
+        "rounds": 153,
+        "global_data_mb": 150.001,
+        "compile_time_s": 4.948,
+        "bit_triples": 4685100,
+        "expected_score": 124,
+        "read_len": 150,
+        "locus_len": 1000,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 0.758,
+        "derived_wan_40ms_200mbps_s": 6.236,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_BWAMEM_m150_n1000": {
+        "score": 112,
+        "wall_time_s": 0.222983,
+        "p0_data_mb": 227.173,
+        "rounds": 225,
+        "global_data_mb": 227.214,
+        "compile_time_s": 7.258,
+        "bit_triples": 7098000,
+        "expected_score": 112,
+        "read_len": 150,
+        "locus_len": 1000,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 1.1338,
+        "derived_wan_40ms_200mbps_s": 9.3915,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_Affine1_m250_n1000": {
+        "score": 221,
+        "wall_time_s": 0.194134,
+        "p0_data_mb": 186.421,
+        "rounds": 189,
+        "global_data_mb": 186.462,
+        "compile_time_s": 10.391,
+        "bit_triples": 5824500,
+        "expected_score": 221,
+        "read_len": 250,
+        "locus_len": 1000,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 0.942,
+        "derived_wan_40ms_200mbps_s": 7.7326,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_minimap2_2_m250_n1000": {
+        "score": 213,
+        "wall_time_s": 0.241674,
+        "p0_data_mb": 266.357,
+        "rounds": 264,
+        "global_data_mb": 266.398,
+        "compile_time_s": 13.219,
+        "bit_triples": 8322500,
+        "expected_score": 213,
+        "read_len": 250,
+        "locus_len": 1000,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 1.3093,
+        "derived_wan_40ms_200mbps_s": 10.9776,
+        "analytical_interactive_rounds": 2
+      },
+      "DNA_BWAMEM_m250_n1000": {
+        "score": 194,
+        "wall_time_s": 0.353857,
+        "p0_data_mb": 406.245,
+        "rounds": 393,
+        "global_data_mb": 406.286,
+        "compile_time_s": 18.974,
+        "bit_triples": 12694000,
+        "expected_score": 194,
+        "read_len": 250,
+        "locus_len": 1000,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 1.981,
+        "derived_wan_40ms_200mbps_s": 16.6853,
+        "analytical_interactive_rounds": 2
+      }
+    }
+  },
+  "rep3_3pc_live": {
+    "textbook_sbitint16_banded": {
+      "DNA_minimap2_2_n1000": {
+        "score": 797,
+        "wall_time_s": 422.723,
+        "p0_data_mb": 10.8298,
+        "rounds": 6103906,
+        "global_data_mb": 32.4892,
+        "expected_score": 797,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 6526.759,
+        "derived_wan_40ms_200mbps_s": 244580.2626,
+        "analytical_interactive_rounds": 6103906
+      }
+    },
+    "delta_gotoh_znf717_banded": {
+      "DNA_Affine1_n1000": {
+        "score": 862,
+        "wall_time_s": 0.928559,
+        "p0_data_mb": 0.252638,
+        "rounds": 14015,
+        "global_data_mb": 0.757634,
+        "expected_score": 862,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 14.9466,
+        "derived_wan_40ms_200mbps_s": 561.5589,
+        "analytical_interactive_rounds": 14015
+      },
+      "DNA_minimap2_2_n1000": {
+        "score": 797,
+        "wall_time_s": 1.20123,
+        "p0_data_mb": 0.364456,
+        "rounds": 18010,
+        "global_data_mb": 1.09309,
+        "expected_score": 797,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 19.2156,
+        "derived_wan_40ms_200mbps_s": 721.645,
+        "analytical_interactive_rounds": 18010
+      },
+      "DNA_BWAMEM_n1000": {
+        "score": 635,
+        "wall_time_s": 1.85459,
+        "p0_data_mb": 0.560484,
+        "rounds": 28004,
+        "global_data_mb": 1.68117,
+        "expected_score": 635,
+        "length": 1000,
+        "half_band": 50,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 29.8653,
+        "derived_wan_40ms_200mbps_s": 1122.0818,
+        "analytical_interactive_rounds": 28004
+      },
+      "DNA_minimap2_2_n4000": {
+        "score": 3210,
+        "wall_time_s": 4.99208,
+        "p0_data_mb": 5.30558,
+        "rounds": 72012,
+        "global_data_mb": 15.9156,
+        "expected_score": 3210,
+        "length": 4000,
+        "half_band": 200,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 77.0677,
+        "derived_wan_40ms_200mbps_s": 2886.1087,
+        "analytical_interactive_rounds": 72012
+      },
+      "DNA_BWAMEM_n4000": {
+        "score": 2572,
+        "wall_time_s": 8.02013,
+        "p0_data_mb": 8.16173,
+        "rounds": 112006,
+        "global_data_mb": 24.4841,
+        "expected_score": 2572,
+        "length": 4000,
+        "half_band": 200,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 120.1241,
+        "derived_wan_40ms_200mbps_s": 4489.2395,
+        "analytical_interactive_rounds": 112006
+      }
+    },
+    "delta_gotoh_semiglobal": {
+      "DNA_minimap2_2_m150_n1000": {
+        "score": 124,
+        "wall_time_s": 1.98217,
+        "p0_data_mb": 0.602736,
+        "rounds": 29351,
+        "global_data_mb": 1.8084,
+        "expected_score": 124,
+        "read_len": 150,
+        "locus_len": 1000,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 31.3404,
+        "derived_wan_40ms_200mbps_s": 1176.0945,
+        "analytical_interactive_rounds": 29351
+      },
+      "DNA_BWAMEM_m150_n1000": {
+        "score": 112,
+        "wall_time_s": 2.34992,
+        "p0_data_mb": 0.90837,
+        "rounds": 35096,
+        "global_data_mb": 2.72531,
+        "expected_score": 112,
+        "read_len": 150,
+        "locus_len": 1000,
+        "leakage_bits": 0,
+        "derived_lan_1ms_2gbps_s": 37.4568,
+        "derived_wan_40ms_200mbps_s": 1406.2989,
+        "analytical_interactive_rounds": 35096
+      }
+    }
+  },
+  "head_to_head_ratios": {
+    "n1000_affine1_vs_sbitint16": {
+      "comm_cut_x": 37.71,
+      "localhost_speedup_x": 110.9,
+      "lan_speedup_x": 54.23,
+      "wan_speedup_x": 38.59
+    },
+    "n1000_minimap2_vs_sbitint16": {
+      "comm_cut_x": 26.14,
+      "localhost_speedup_x": 87.61,
+      "lan_speedup_x": 38.82,
+      "wan_speedup_x": 27.12
+    },
+    "n1000_bwamem_vs_sbitint16": {
+      "comm_cut_x": 17.0,
+      "localhost_speedup_x": 54.63,
+      "lan_speedup_x": 25.04,
+      "wan_speedup_x": 17.75
+    },
+    "n2000_minimap2_vs_sbitint16": {
+      "comm_cut_x": 26.16,
+      "localhost_speedup_x": 101.41,
+      "lan_speedup_x": 39.45,
+      "wan_speedup_x": 27.59
+    },
+    "n1000_affine1_vs_ripple16_simd": {
+      "comm_cut_x": 10.97,
+      "localhost_speedup_x": 9.29,
+      "lan_speedup_x": 10.52,
+      "wan_speedup_x": 10.6
+    },
+    "n1000_minimap2_vs_ripple16_simd": {
+      "comm_cut_x": 7.68,
+      "localhost_speedup_x": 7.59,
+      "lan_speedup_x": 7.63,
+      "wan_speedup_x": 7.53
+    },
+    "n1000_bwamem_vs_ripple16_simd": {
+      "comm_cut_x": 4.99,
+      "localhost_speedup_x": 4.71,
+      "lan_speedup_x": 4.92,
+      "wan_speedup_x": 4.93
+    },
+    "semiglobal_150x1000_minimap2_vs_sbitint16": {
+      "comm_cut_x": 22.35,
+      "localhost_speedup_x": 70.35,
+      "lan_speedup_x": 32.17,
+      "wan_speedup_x": 23.27
+    },
+    "semiglobal_150x1000_bwamem_vs_sbitint16": {
+      "comm_cut_x": 14.75,
+      "localhost_speedup_x": 49.42,
+      "lan_speedup_x": 21.55,
+      "wan_speedup_x": 15.46
+    },
+    "rep3_n1000_minimap2_vs_sbitint16": {
+      "comm_cut_x": 29.72,
+      "localhost_speedup_x": 351.91,
+      "lan_speedup_x": 339.66,
+      "wan_speedup_x": 338.92
+    },
+    "rep3_vs_yao_n1000_minimap2_comm_cut_x": 76.97
+  }
+}

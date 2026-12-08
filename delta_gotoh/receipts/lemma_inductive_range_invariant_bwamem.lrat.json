@@ -1,0 +1,35 @@
+{
+  "binwire_fn_hash_hex": "5bb108d23f245d7211f6f4c0d85728703a74214139d52e284ea9b3d3000943f2",
+  "certification_level": "Tier3BvLratZeroTrust",
+  "file": "c:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave3c_delta_gotoh\\specs\\delta_gotoh_lemmas.axiom",
+  "function": "lemma_inductive_range_invariant_bwamem",
+  "hash_verified": true,
+  "mode": "certify",
+  "obligations_certified": 1,
+  "ok": true,
+  "receipt_blake3_hex": "de72fe1c274cf33b0654a0efb8acd7cd573ed008917e66cbca67833e735316c8",
+  "receipt_checked": false,
+  "receipts": [
+    {
+      "binwire_fn_hash_hex": "5bb108d23f245d7211f6f4c0d85728703a74214139d52e284ea9b3d3000943f2",
+      "clauses_added": 10389,
+      "cnf_hash_hex": "321d01269018729f64c950607951222b01564eed17341c995b45c208fdcfa440",
+      "fn_name": "lemma_inductive_range_invariant_bwamem::lemma_inductive_range_invariant_bwamem_ensures_0",
+      "lrat_hash_hex": "4d882fa3517e75f6815e94d9bcdccf0bbb64ef590432f619a3f52e32367013c3",
+      "num_orig_clauses": 23939,
+      "num_vars": 7535,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "df6d620cd22fb953b1d497777871d4078d913bd8148db7d8397af4af812e0d69",
+      "rup_steps": 10389,
+      "vc_hash_hex": "ada20e9581f47e2edd70f9695958199e28b647c705acf371a579661c1e07eb3f"
+    }
+  ],
+  "solver_used": "cadical_lrat",
+  "status": "VERIFIED_LRAT",
+  "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+  "tcb_verify_latency_us": 42640,
+  "total_orig_clauses": 23939,
+  "total_rat_steps": 0,
+  "total_rup_steps": 10389,
+  "total_vars": 7535
+}

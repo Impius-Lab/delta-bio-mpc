@@ -1,0 +1,234 @@
+mod dna_local_swg_minimap2_2x2
+
+fn spec_max2_u64(x: u64, y: u64) -> u64 with [pure] {
+  if x >= y then { x } else { y }
+}
+
+fn cell_dna_swg_u64(a: u64, b: u64, state: u64) -> u64 with [pure] {
+  let c0: u64 = a & 0;
+  let c1: u64 = c0 + 1;
+  let a0: u64 = a & c1;
+  let a1: u64 = (a >> 1) & c1;
+  let b0: u64 = b & c1;
+  let b1: u64 = (b >> 1) & c1;
+  let eq: u64 = ((a0 ^ b0) ^ c1) & ((a1 ^ b1) ^ c1);
+  let u0: u64 = state & c1;
+  let u1: u64 = (state >> 1) & c1;
+  let u2: u64 = (state >> 2) & c1;
+  let pl0: u64 = (state >> 3) & c1;
+  let pl1: u64 = (state >> 4) & c1;
+  let v0: u64 = (state >> 5) & c1;
+  let v1: u64 = (state >> 6) & c1;
+  let v2: u64 = (state >> 7) & c1;
+  let qt0: u64 = (state >> 8) & c1;
+  let qt1: u64 = (state >> 9) & c1;
+  let h0: u64 = (state >> 10) & c1;
+  let h1: u64 = (state >> 11) & c1;
+  let h2: u64 = (state >> 12) & c1;
+  let h3: u64 = (state >> 13) & c1;
+  let h4: u64 = (state >> 14) & c1;
+  let h5: u64 = (state >> 15) & c1;
+  let hi_in: u64 = (state >> 16) & c1;
+  let e0: u64 = u0 ^ pl0;
+  let ce0: u64 = u0 & pl0;
+  let eac: u64 = u1 ^ ce0;
+  let e1: u64 = eac ^ pl1;
+  let ce1: u64 = ce0 ^ (eac & (pl1 ^ ce0));
+  let e2: u64 = u2 ^ ce1;
+  let f0: u64 = v0 ^ qt0;
+  let cf0: u64 = v0 & qt0;
+  let fac: u64 = v1 ^ cf0;
+  let f1: u64 = fac ^ qt1;
+  let cf1: u64 = cf0 ^ (fac & (qt1 ^ cf0));
+  let f2: u64 = v2 ^ cf1;
+  let bm1: u64 = f0 ^ (((e1 ^ c1) ^ f0) & (f1 ^ f0));
+  let bm2: u64 = bm1 ^ (((e2 ^ c1) ^ bm1) & (f2 ^ bm1));
+  let m0: u64 = e0 ^ (bm2 & (e0 ^ f0));
+  let m1: u64 = e1 ^ (bm2 & (e1 ^ f1));
+  let m2: u64 = e2 ^ (bm2 & (e2 ^ f2));
+  let km: u64 = (eq ^ c1) & m2;
+  let zr0: u64 = eq ^ (km & m0);
+  let zr1: u64 = eq ^ (km & m1);
+  let hz01: u64 = (h1 ^ c1) & (h2 ^ c1);
+  let hz23: u64 = (h3 ^ c1) & (h4 ^ c1);
+  let hz: u64 = (hz01 & hz23) & (h5 ^ c1);
+  let tf: u64 = hz & (zr1 ^ c1);
+  let z1: u64 = zr1 ^ (tf & (h0 ^ c1));
+  let z0: u64 = zr0 ^ (tf & (zr0 ^ h0));
+  let uo0: u64 = z0 ^ v0;
+  let bu0: u64 = (z0 ^ c1) & v0;
+  let uo1: u64 = z1 ^ v1 ^ bu0;
+  let bu1: u64 = bu0 ^ (((z1 ^ c1) ^ bu0) & (v1 ^ bu0));
+  let uo2: u64 = (v2 ^ bu1) ^ c1;
+  let vo0: u64 = z0 ^ u0;
+  let bv0: u64 = (z0 ^ c1) & u0;
+  let vo1: u64 = z1 ^ u1 ^ bv0;
+  let bv1: u64 = bv0 ^ (((z1 ^ c1) ^ bv0) & (u1 ^ bv0));
+  let vo2: u64 = (u2 ^ bv1) ^ c1;
+  let de0: u64 = z0 ^ e0;
+  let bpe0: u64 = (z0 ^ c1) & e0;
+  let de1: u64 = z1 ^ e1 ^ bpe0;
+  let bpe1: u64 = bpe0 ^ (((z1 ^ c1) ^ bpe0) & (e1 ^ bpe0));
+  let de2: u64 = (e2 ^ bpe1) ^ c1;
+  let sme: u64 = (de2 ^ c1) & (de1 ^ c1);
+  let po1: u64 = sme & (de0 ^ c1);
+  let po0: u64 = sme ^ po1;
+  let df0: u64 = z0 ^ f0;
+  let bqf0: u64 = (z0 ^ c1) & f0;
+  let df1: u64 = z1 ^ f1 ^ bqf0;
+  let bqf1: u64 = bqf0 ^ (((z1 ^ c1) ^ bqf0) & (f1 ^ bqf0));
+  let df2: u64 = (f2 ^ bqf1) ^ c1;
+  let smf: u64 = (df2 ^ c1) & (df1 ^ c1);
+  let qo1: u64 = smf & (df0 ^ c1);
+  let qo0: u64 = smf ^ qo1;
+  let sg: u64 = z1 ^ c1;
+  let ho0: u64 = h0 ^ z0;
+  let ch0: u64 = h0 & z0;
+  let ha1: u64 = h1 ^ ch0; let ho1: u64 = ha1 ^ sg; let ch1: u64 = ch0 ^ (ha1 & (sg ^ ch0));
+  let ha2: u64 = h2 ^ ch1; let ho2: u64 = ha2 ^ sg; let ch2: u64 = ch1 ^ (ha2 & (sg ^ ch1));
+  let ha3: u64 = h3 ^ ch2; let ho3: u64 = ha3 ^ sg; let ch3: u64 = ch2 ^ (ha3 & (sg ^ ch2));
+  let ha4: u64 = h4 ^ ch3; let ho4: u64 = ha4 ^ sg; let ch4: u64 = ch3 ^ (ha4 & (sg ^ ch3));
+  let ha5: u64 = h5 ^ ch4; let ho5: u64 = ha5 ^ sg; let ch5: u64 = ch4 ^ (ha5 & (sg ^ ch4));
+  let hcell: u64 = ch5 ^ sg;
+  let hs0: u64 = ho0 ^ hcell;
+  let hs1: u64 = ho1 ^ hcell;
+  let hs2: u64 = ho2 ^ hcell;
+  let hs3: u64 = ho3 ^ hcell;
+  let hs4: u64 = ho4 ^ hcell;
+  let hs5: u64 = ho5 ^ hcell;
+  let hito: u64 = ((hi_in ^ c1) & (hcell ^ c1)) ^ c1;
+  uo0 ^ (uo1 << 1) ^ (uo2 << 2) ^ (po0 << 3) ^ (po1 << 4) ^ (vo0 << 5) ^ (vo1 << 6) ^ (vo2 << 7) ^ (qo0 << 8) ^ (qo1 << 9) ^ (hs0 << 10) ^ (hs1 << 11) ^ (hs2 << 12) ^ (hs3 << 13) ^ (hs4 << 14) ^ (hs5 << 15) ^ (hito << 16)
+}
+
+fn spec_dna_local_swg_2x2(a: u64, b: u64, state: u64) -> u64 with [pure] {
+  let c0: u64 = a & 0;
+  let u10: u64 = state & (c0 + 7);
+  let p10: u64 = (state >> 3) & (c0 + 3);
+  let u20: u64 = (state >> 5) & (c0 + 7);
+  let p20: u64 = (state >> 8) & (c0 + 3);
+  let v01: u64 = (state >> 10) & (c0 + 7);
+  let q01: u64 = (state >> 13) & (c0 + 3);
+  let v02: u64 = (state >> 15) & (c0 + 7);
+  let q02: u64 = (state >> 18) & (c0 + 3);
+  let h00_raw: u64 = (state >> 20) & (c0 + 63);
+  let hit_in: u64 = (state >> 38) & (c0 + 1);
+  let a0: u64 = a & (c0 + 3);
+  let a1: u64 = (a >> 2) & (c0 + 3);
+  let b0: u64 = b & (c0 + 3);
+  let b1: u64 = (b >> 2) & (c0 + 3);
+
+  let base: u64 = c0 + 128;
+  let h00: u64 = base + h00_raw;
+  let h01: u64 = h00 + v01 - (c0 + 3);
+  let h02: u64 = h01 + v02 - (c0 + 3);
+  let h10: u64 = h00 + u10 - (c0 + 3);
+  let h20: u64 = h10 + u20 - (c0 + 3);
+  let e10: u64 = h10 + p10 - (c0 + 2);
+  let e20: u64 = h20 + p20 - (c0 + 2);
+  let f01: u64 = h01 + q01 - (c0 + 2);
+  let f02: u64 = h02 + q02 - (c0 + 2);
+
+  let e11: u64 = spec_max2_u64(e10 - (c0 + 1), h10 - (c0 + 3));
+  let f11: u64 = spec_max2_u64(f01 - (c0 + 1), h01 - (c0 + 3));
+  let d11: u64 = if a0 == b0 then { h00 + (c0 + 1) } else { h00 - (c0 + 2) };
+  let h11: u64 = spec_max2_u64(base, spec_max2_u64(d11, spec_max2_u64(e11, f11)));
+
+  let e12: u64 = spec_max2_u64(e11 - (c0 + 1), h11 - (c0 + 3));
+  let f12: u64 = spec_max2_u64(f02 - (c0 + 1), h02 - (c0 + 3));
+  let d12: u64 = if a0 == b1 then { h01 + (c0 + 1) } else { h01 - (c0 + 2) };
+  let h12: u64 = spec_max2_u64(base, spec_max2_u64(d12, spec_max2_u64(e12, f12)));
+
+  let e21: u64 = spec_max2_u64(e20 - (c0 + 1), h20 - (c0 + 3));
+  let f21: u64 = spec_max2_u64(f11 - (c0 + 1), h11 - (c0 + 3));
+  let d21: u64 = if a1 == b0 then { h10 + (c0 + 1) } else { h10 - (c0 + 2) };
+  let h21: u64 = spec_max2_u64(base, spec_max2_u64(d21, spec_max2_u64(e21, f21)));
+
+  let e22: u64 = spec_max2_u64(e21 - (c0 + 1), h21 - (c0 + 3));
+  let f22: u64 = spec_max2_u64(f12 - (c0 + 1), h12 - (c0 + 3));
+  let d22: u64 = if a1 == b1 then { h11 + (c0 + 1) } else { h11 - (c0 + 2) };
+  let h22: u64 = spec_max2_u64(base, spec_max2_u64(d22, spec_max2_u64(e22, f22)));
+
+  let u12: u64 = h12 + (c0 + 3) - h02;
+  let p12: u64 = if e12 + (c0 + 2) >= h12 then { e12 + (c0 + 2) - h12 } else { c0 };
+  let u22: u64 = h22 + (c0 + 3) - h12;
+  let p22: u64 = if e22 + (c0 + 2) >= h22 then { e22 + (c0 + 2) - h22 } else { c0 };
+  let v21: u64 = h21 + (c0 + 3) - h20;
+  let q21: u64 = if f21 + (c0 + 2) >= h21 then { f21 + (c0 + 2) - h21 } else { c0 };
+  let v22: u64 = h22 + (c0 + 3) - h21;
+  let q22: u64 = if f22 + (c0 + 2) >= h22 then { f22 + (c0 + 2) - h22 } else { c0 };
+
+  let hit_any: bool = (hit_in == (c0 + 1)) || (h11 >= base + (c0 + 64))
+    || (h12 >= base + (c0 + 64)) || (h21 >= base + (c0 + 64)) || (h22 >= base + (c0 + 64));
+  let hit_out: u64 = if hit_any then { c0 + 1 } else { c0 };
+  let h11_s: u64 = h11 - base;
+  let h12_s: u64 = h12 - base;
+  let h21_s: u64 = h21 - base;
+  let h22_s: u64 = h22 - base;
+  u12 ^ (p12 << 3) ^ (u22 << 5) ^ (p22 << 8) ^ (v21 << 10) ^ (q21 << 13) ^ (v22 << 15) ^ (q22 << 18)
+    ^ (h11_s << 20) ^ (h12_s << 26) ^ (h21_s << 32) ^ (h22_s << 38) ^ (hit_out << 44)
+}
+
+fn dna_local_swg_minimap2_2x2(a: u64 @party0, b: u64 @party1, state: u64) -> u64 with [pure]
+  req a <= (a & 0) + 15 && b <= (b & 0) + 15 && state <= (state & 0) + 549755813887
+      && ((state >> 3) & ((state & 0) + 3)) <= (state & 0) + 2
+      && ((state >> 8) & ((state & 0) + 3)) <= (state & 0) + 2
+      && ((state >> 13) & ((state & 0) + 3)) <= (state & 0) + 2
+      && ((state >> 18) & ((state & 0) + 3)) <= (state & 0) + 2
+      && ((state & ((state & 0) + 7)) + ((state >> 3) & ((state & 0) + 3))) <= (state & 0) + 7
+      && (((state >> 5) & ((state & 0) + 7)) + ((state >> 8) & ((state & 0) + 3))) <= (state & 0) + 7
+      && (((state >> 10) & ((state & 0) + 7)) + ((state >> 13) & ((state & 0) + 3))) <= (state & 0) + 7
+      && (((state >> 15) & ((state & 0) + 7)) + ((state >> 18) & ((state & 0) + 3))) <= (state & 0) + 7
+      && ((state >> 20) & ((state & 0) + 63)) >= (state & 0) + 3
+      && ((state >> 20) & ((state & 0) + 63)) <= (state & 0) + 55
+      && (((state >> 26) & ((state & 0) + 63)) + (state & 0) + 3) == (((state >> 20) & ((state & 0) + 63)) + ((state >> 10) & ((state & 0) + 7)))
+      && (((state >> 32) & ((state & 0) + 63)) + (state & 0) + 3) == (((state >> 20) & ((state & 0) + 63)) + (state & ((state & 0) + 7)))
+      && (((state >> 5) & ((state & 0) + 7)) + ((state >> 8) & ((state & 0) + 3))) <= ((state & 0) + 5) + ((state >> 3) & ((state & 0) + 3))
+      && (((state >> 15) & ((state & 0) + 7)) + ((state >> 18) & ((state & 0) + 3))) <= ((state & 0) + 5) + ((state >> 13) & ((state & 0) + 3))
+      && ((state & ((state & 0) + 7)) + ((state >> 3) & ((state & 0) + 3)) + (state & 0) + 2) <= ((state & 0) + 7) + ((state >> 10) & ((state & 0) + 7))
+      && (((state >> 10) & ((state & 0) + 7)) + ((state >> 13) & ((state & 0) + 3)) + (state & 0) + 2) <= ((state & 0) + 7) + (state & ((state & 0) + 7))
+  ens ret == spec_dna_local_swg_2x2(a, b, state) {
+  let c0: u64 = a & 0;
+  let a0: u64 = a & (c0 + 3);
+  let a1: u64 = (a >> 2) & (c0 + 3);
+  let b0: u64 = b & (c0 + 3);
+  let b1: u64 = (b >> 2) & (c0 + 3);
+  let up10: u64 = state & (c0 + 31);
+  let up20: u64 = (state >> 5) & (c0 + 31);
+  let vq01: u64 = (state >> 10) & (c0 + 31);
+  let vq02: u64 = (state >> 15) & (c0 + 31);
+  let h00: u64 = (state >> 20) & (c0 + 63);
+  let h01: u64 = (state >> 26) & (c0 + 63);
+  let h10: u64 = (state >> 32) & (c0 + 63);
+  let hit0: u64 = (state >> 38) & (c0 + 1);
+
+  let st11: u64 = up10 ^ (vq01 << 5) ^ (h00 << 10) ^ (hit0 << 16);
+  let r11: u64 = cell_dna_swg_u64(a0, b0, st11);
+  let up11: u64 = r11 & (c0 + 31);
+  let vq11: u64 = (r11 >> 5) & (c0 + 31);
+  let h11: u64 = (r11 >> 10) & (c0 + 63);
+  let hit1: u64 = (r11 >> 16) & (c0 + 1);
+
+  let st12: u64 = up11 ^ (vq02 << 5) ^ (h01 << 10) ^ (hit1 << 16);
+  let r12: u64 = cell_dna_swg_u64(a0, b1, st12);
+  let up12: u64 = r12 & (c0 + 31);
+  let vq12: u64 = (r12 >> 5) & (c0 + 31);
+  let h12: u64 = (r12 >> 10) & (c0 + 63);
+  let hit2: u64 = (r12 >> 16) & (c0 + 1);
+
+  let st21: u64 = up20 ^ (vq11 << 5) ^ (h10 << 10) ^ (hit2 << 16);
+  let r21: u64 = cell_dna_swg_u64(a1, b0, st21);
+  let up21: u64 = r21 & (c0 + 31);
+  let vq21: u64 = (r21 >> 5) & (c0 + 31);
+  let h21: u64 = (r21 >> 10) & (c0 + 63);
+  let hit3: u64 = (r21 >> 16) & (c0 + 1);
+
+  let st22: u64 = up21 ^ (vq12 << 5) ^ (h11 << 10) ^ (hit3 << 16);
+  let r22: u64 = cell_dna_swg_u64(a1, b1, st22);
+  let up22: u64 = r22 & (c0 + 31);
+  let vq22: u64 = (r22 >> 5) & (c0 + 31);
+  let h22: u64 = (r22 >> 10) & (c0 + 63);
+  let hit4: u64 = (r22 >> 16) & (c0 + 1);
+
+  up12 ^ (up22 << 5) ^ (vq21 << 10) ^ (vq22 << 15)
+    ^ (h11 << 20) ^ (h12 << 26) ^ (h21 << 32) ^ (h22 << 38) ^ (hit4 << 44)
+}

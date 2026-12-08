@@ -1,0 +1,35 @@
+{
+  "binwire_fn_hash_hex": "2dd35f6525fb00419090b6be256db9aeb1c84d335bfda431e8c2e035cb888905",
+  "certification_level": "Tier3BvLratZeroTrust",
+  "file": "C:\\Users\\Houssem\\Documents\\research\\axiom-science\\wave5a_packchem_mpc\\axiom_specs\\packchem_lemmas.axiom",
+  "function": "lemma_8lane_8bit_zero_carry_isolation",
+  "hash_verified": true,
+  "mode": "certify",
+  "obligations_certified": 1,
+  "ok": true,
+  "receipt_blake3_hex": "7606437c8ca7c188909730265244831cd9a12d875a5abcec48b49d4737bb3e5f",
+  "receipt_checked": false,
+  "receipts": [
+    {
+      "binwire_fn_hash_hex": "2dd35f6525fb00419090b6be256db9aeb1c84d335bfda431e8c2e035cb888905",
+      "clauses_added": 11222,
+      "cnf_hash_hex": "985eefe750c033c7d29f80b34bf2200b2a64da173e216e9d4d6439bccdb33bae",
+      "fn_name": "lemma_8lane_8bit_zero_carry_isolation::lemma_8lane_8bit_zero_carry_isolation_ensures_0",
+      "lrat_hash_hex": "8226f185933ffa067c83e0401c01b02342afd1dfaede76680062eee005f34f81",
+      "num_orig_clauses": 26677,
+      "num_vars": 8840,
+      "rat_steps": 0,
+      "receipt_blake3_hex": "5cd80a0daa2c63b9c9bc866fa014d9ba1f0f7e140afdfa3c15906c908320743a",
+      "rup_steps": 11222,
+      "vc_hash_hex": "9aa17cb521a682600318db68e6b93da3cb51a030991f77ada6d381b57f09b914"
+    }
+  ],
+  "solver_used": "cadical_lrat",
+  "status": "VERIFIED_LRAT",
+  "tcb_kernel": "axiom-bv-lrat-tcb+axiom-lrat-tcb",
+  "tcb_verify_latency_us": 24497,
+  "total_orig_clauses": 26677,
+  "total_rat_steps": 0,
+  "total_rup_steps": 11222,
+  "total_vars": 8840
+}
