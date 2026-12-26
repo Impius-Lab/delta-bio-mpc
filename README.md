@@ -38,6 +38,12 @@ Each subdirectory includes its own `RESULTS.md`, verified JSON datasets, `.brist
 - **Live MPC execution tests** require `MP-SPDZ v0.4.4` on Linux / WSL2 (`yao-party.x`, `replicated-bin-party.x`, `replicated-ring-party.x`).
 - **Zero-solver LRAT proof replay** verifies all `.lrat.json` receipts without any external SMT or SAT solver.
 
+## Open-Science Grant & Roadmap (Manifund)
+
+Development of WAN multi-host cloud benchmarks, multi-sequence batch screening pipelines, and open integration adapters for DNA synthesis biosecurity screening and virtual drug discovery is currently seeking open-science grant support on Manifund:
+
+- **Manifund Project:** [Fast Private Sequence Alignment and Drug Screening with MPC](https://manifund.org/projects/fast-private-sequence-alignment-and-drug-screening-with-mpc)
+
 ## License
 
 Apache License 2.0 — see [LICENSE](LICENSE).
